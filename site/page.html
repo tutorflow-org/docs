@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Документы</title>
+<link rel="icon" href="data:,">
+<style>/* STYLES */</style>
+</head>
+<body>
+<a class="skip-link" href="#content">К документу</a>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация по документам">
+    <div class="sidebar-heading">
+      <a href="#folder=" class="sidebar-title">Docs</a>
+
+      <div class="sidebar-toolbar">
+      <button id="search-button" class="icon-button" type="button" aria-label="Поиск по документам" aria-haspopup="dialog" title="Поиск по документам · Ctrl K"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.5 12.5 4 4"/></svg></button>
+      <div class="sort-control">
+        <button id="sort-button" class="icon-button" type="button" aria-label="Сортировка" aria-haspopup="menu" aria-expanded="false" aria-controls="sort-menu" title="Сортировка"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 4h14l-5.5 6v5l-3 1v-6L3 4Z"/></svg></button>
+        <div id="sort-menu" class="sort-menu" role="menu" aria-label="Сортировка" hidden>
+          <button type="button" role="menuitemradio" aria-checked="true" data-sort="id">По ID</button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-sort="title">По названию</button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-sort="status">По статусу</button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-sort="area">По области</button>
+        </div>
+      </div>
+
+      </div>
+    </div>
+    <nav id="navigation" aria-label="Бизнес-правила и сценарии"></nav>
+    <div class="sidebar-footer">
+      <span id="update-status" role="status">Обновлено только что</span>
+      <button id="refresh-button" class="icon-button" type="button" aria-label="Обновить документы" title="Обновить документы"><span aria-hidden="true">↻</span></button>
+    </div>
+    <div id="sidebar-resizer" role="separator" tabindex="0" aria-label="Ширина навигации" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="440" aria-valuenow="250"></div>
+  </aside>
+  <div class="reading-layout">
+  <main id="content" tabindex="-1">
+    <div id="document-header"></div>
+    <div id="document-body"></div>
+  </main>
+  <aside class="contents" aria-label="Оглавление">
+    <div class="contents-title">На этой странице</div>
+    <nav id="toc" aria-label="Разделы документа"></nav>
+  </aside>
+  </div>
+</div>
+<button id="back-button" class="icon-button page-control back-button" type="button" aria-label="Назад" title="Назад" disabled hidden><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m9 4-6 6 6 6M3 10h14"/></svg></button>
+<button id="scroll-top" class="icon-button page-control" type="button" aria-label="Наверх" title="Наверх" hidden><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 9 6-6 6 6M10 3v14"/></svg></button>
+<dialog id="search-dialog" aria-labelledby="search-dialog-title">
+  <div class="search-input-row">
+    <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.5 12.5 4 4"/></svg>
+    <label id="search-dialog-title" class="sr-only" for="search-input">Поиск по документам</label>
+    <input id="search-input" type="search" placeholder="Поиск по всему тексту…" autocomplete="off" spellcheck="false">
+    <button id="clear-search" type="button" class="icon-button" aria-label="Очистить запрос" title="Очистить запрос" hidden>×</button>
+    <button id="close-search" type="button" class="search-close" aria-label="Закрыть поиск" title="Закрыть поиск">Esc</button>
+  </div>
+  <div id="search-summary" role="status" aria-live="polite"></div>
+  <div id="search-results"></div>
+</dialog>
+<script type="application/json" id="document-data">/* DATA */</script>
+<script>/* SCRIPT */</script>
+</body>
+</html>

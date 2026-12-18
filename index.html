@@ -1,0 +1,1919 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Документы</title>
+<link rel="icon" href="data:,">
+<style>@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;450;500;550;600;650&display=swap');
+:root {font-family:'Golos Text',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#252525;background:#fff;font-synthesis:none;--border:#ebebed;--sidebar-width:250px;--muted:#71717a;--control-height:30px;--tag-height:26px}
+* {box-sizing:border-box}
+body {margin:0;font-size:16px;line-height:1.7}
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
+button,a {-webkit-tap-highlight-color:transparent}
+:focus-visible {outline:none}
+button:focus-visible,summary:focus-visible {background:#ededed}
+a:focus-visible {text-decoration:underline;text-underline-offset:3px}
+[hidden] {display:none!important}
+.layout {min-height:100vh}
+.reading-layout {margin-left:var(--sidebar-width);margin-right:244px;min-height:100vh}
+.sidebar {position:fixed;left:0;top:0;width:var(--sidebar-width);height:100dvh;min-width:0;border-right:1px solid var(--border);padding:20px 12px 12px;display:flex;flex-direction:column;background:#fafafa;z-index:6}
+.sidebar-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 3px 23px}
+.sidebar-title {flex:1;font-size:16px;font-weight:600;letter-spacing:-.3px;white-space:nowrap}
+.sidebar-toolbar {display:flex;align-items:center;gap:3px}
+.icon-button {width:var(--control-height);height:var(--control-height);display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;border-radius:5px;background:transparent;color:#777;font-size:20px;line-height:1}
+.icon-button:hover {background:#f2f2f2;color:#222}
+.icon-button svg,.search-input-row svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.sort-control {position:relative;display:flex}
+.sort-menu {position:absolute;top:calc(100% + 6px);right:0;z-index:10;min-width:172px;padding:5px;background:#fff;border:1px solid #e3e3e3;border-radius:8px;box-shadow:0 6px 24px #0000000d}
+.sort-menu button {border:0;background:transparent;display:flex;align-items:center;gap:12px;width:100%;height:var(--control-height);padding:0 10px;text-align:left;font-size:13px;border-radius:4px;color:#444}
+.sort-menu button::before {content:'';width:12px;flex:none;font-size:12px}
+.sort-menu button[aria-checked=true]::before {content:'✓'}
+.sort-menu button:hover,.sort-menu button:focus-visible {background:#f4f4f4}
+#navigation {overflow:auto;min-height:0;flex:1;padding-bottom:15px;scrollbar-width:thin}
+#navigation:empty {display:none}
+details {margin:3px 0}
+summary {list-style:none;display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:36px;padding:8px;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;border-radius:5px}
+summary::-webkit-details-marker {display:none}
+.nav-chevron {display:block;width:12px;height:12px;fill:none;stroke:#999;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transform-origin:center}
+details[open]>summary .nav-chevron {transform:rotate(90deg)}
+.nav-group-label {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+summary:hover {background:#fafafa}
+.nav-count {font-size:12px;color:#7a7a80;margin-left:auto;font-weight:400}
+.nav-children {margin:3px 0 7px 10px;padding-left:8px;border-left:1px solid var(--border)}
+.nav-children summary {font-size:13px;color:#64646d;font-weight:400}
+.document-link {display:block;padding:9px 10px;margin:3px 0;font-size:14px;line-height:1.5;border-radius:5px;overflow:hidden;color:#55555e}
+.document-link:hover {background:#f0f0f1;color:#222}
+.document-link[aria-current=page] {background:#eaeaec;color:#202020;font-weight:500}
+.link-id {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#777780;display:block;letter-spacing:.02em}
+.link-title {display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar-footer {padding:12px 3px 0;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:5px;border-top:1px solid var(--border)}
+#update-status {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:#777780;line-height:1.5}
+#refresh-button {font-size:23px}
+#refresh-button.busy span {animation:spin 1s linear infinite}
+@keyframes spin {to{transform:rotate(360deg)}}
+#sidebar-resizer {position:absolute;top:0;right:-4px;bottom:0;width:8px;cursor:col-resize;touch-action:none;z-index:4}
+#sidebar-resizer:hover,#sidebar-resizer:focus-visible {background:#ddd8}
+body.resizing {cursor:col-resize;user-select:none}
+main {padding:32px 32px 90px;min-width:0;width:100%;max-width:860px;margin:0 auto}
+.breadcrumb {display:flex;flex-wrap:wrap;gap:9px;align-items:center;font-size:12px;color:#71717a;margin-bottom:28px}
+.breadcrumb a:hover {color:#222;text-decoration:underline;text-underline-offset:3px}
+.breadcrumb .divider {color:#ccc}
+.document-id {font:12px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.02em;color:#71717a;margin-bottom:12px}
+h1 {font-size:32px;line-height:1.25;font-weight:600;letter-spacing:-.8px;margin:0 0 20px;overflow-wrap:anywhere}
+.metadata {display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:40px;font-size:13px}
+.status,.search-status,.area-chip {display:inline-flex;align-items:center;justify-content:center;height:var(--tag-height);padding:0 9px;border-radius:4px;font-size:13px;line-height:1;white-space:nowrap}
+.status,.search-status {background:#f1f1f1;color:#696969}
+.status.approved {background:#edf5ef;color:#347248}
+.metadata-item,.metadata-area {display:flex;align-items:center;gap:7px}
+.metadata-label {color:#71717a}
+.area-chip {background:#f0f0f2;color:#55555e}
+.field-section {padding:0;margin:0 0 40px;scroll-margin-top:28px}
+.field-heading {display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:18px}
+h2 {font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-.3px;margin:0}
+.field-section p {margin:0;line-height:1.75;color:#37373d;font-size:16px;overflow-wrap:anywhere;white-space:pre-wrap}
+.field-section ul,.field-section ol {padding-left:22px;margin:0;color:#37373d;font-size:16px;line-height:1.75}
+.field-section li {white-space:pre-wrap;overflow-wrap:anywhere;padding-left:4px}
+.field-section li::marker {color:#85858e;font-size:12px}
+.text-list li+li {margin-top:10px}
+.field-section .structured-list {list-style:none;padding-left:22px;counter-reset:records}
+.structured-list>li {position:relative;counter-increment:records;border-left:2px solid #e5e5e8;padding:0 0 0 18px;margin:0 0 30px}
+.structured-list>li:last-child {margin-bottom:0}
+.structured-list>li::before {content:counter(records);position:absolute;left:-23px;top:3px;color:#85858e;font-size:12px}
+.record-fields {margin:0}
+.record-field {display:block}
+.record-field+.record-field {margin-top:18px}
+.record-field dt {font-size:13px;font-weight:500;line-height:1.6;color:#71717a;margin-bottom:5px;white-space:normal}
+.record-field dd {margin:0;min-width:0}
+.page-control {position:fixed;z-index:7;width:36px;height:36px;border-radius:50%;background:transparent;color:#777}
+.page-control:hover,.page-control:focus-visible {background:#f0f0f0;color:#222}
+.page-control svg {width:18px;height:18px}
+.back-button {top:28px}
+.back-button:disabled {display:none}
+#scroll-top {bottom:24px}
+.field-section .reference-list {list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.field-section .reference-list li {display:flex;align-items:center;padding:0;white-space:normal}
+.reference-link {display:inline-flex;align-items:center;justify-content:center;height:var(--tag-height);padding:0 9px;white-space:nowrap;background:#f4f4f4;border-radius:4px;font:12px/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:#55555e}
+.reference-link:hover {background:#ebebeb;color:#333}
+.contents {position:fixed;right:24px;top:0;height:100dvh;width:196px;overflow:auto;padding:36px 0 30px;scrollbar-width:thin}
+.contents-title {font-size:13px;font-weight:600;color:#55555e;margin-bottom:14px}
+#toc {border-left:1px solid #e9e9e9}
+.toc-link {font-size:14px;display:block;color:#73737d;padding:8px 0 8px 16px;border-left:2px solid transparent;margin-left:-1px;line-height:1.55}
+.toc-link:hover {color:#333}
+.toc-link[aria-current=location] {color:#25252b;border-left-color:#55555e}
+.empty-state {font-size:15px;color:#71717a;margin-top:20px}
+.collection-list {list-style:none;padding:0;margin:0}
+.collection-list a {display:block;padding:19px 0;border-bottom:1px solid var(--border)}
+.collection-list a:hover .collection-title {text-decoration:underline;text-underline-offset:3px}
+.collection-id {display:block;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#71717a}
+.collection-title {font-size:16px}
+.skip-link {position:fixed;left:15px;top:-100px;z-index:20;background:#fff;border:1px solid #ddd;padding:8px 15px}
+.skip-link:focus {top:8px}
+.sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
+#search-dialog {--dialog-gap:70px;width:min(700px,calc(100vw - 32px));max-height:calc(100dvh - 2 * var(--dialog-gap));inset:0;margin:var(--dialog-gap) auto auto;padding:0;border:1px solid #e4e4e4;border-radius:12px;background:#fff;color:#252525;box-shadow:0 18px 80px #00000018;overflow:hidden}
+#search-dialog[open] {display:flex;flex-direction:column}
+#search-dialog::backdrop {background:#00000025}
+.search-input-row {flex-shrink:0;display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--border);color:#888}
+#search-input {min-width:0;flex:1;font:inherit;font-size:16px;border:0;background:transparent;padding:4px 0;outline:none;color:#252525}
+#search-input::placeholder {color:#999}
+#search-input::-webkit-search-cancel-button {display:none;-webkit-appearance:none}
+.search-close {display:inline-flex;align-items:center;justify-content:center;flex:none;height:var(--control-height);min-width:var(--control-height);font:inherit;font-size:12px;line-height:1;color:#71717a;border:0;border-radius:5px;background:transparent;padding:0 6px}
+.search-close:hover {background:#f5f5f5;color:#333}
+#search-summary {flex-shrink:0;font-size:12px;color:#71717a;padding:12px 20px 8px}
+#search-results {flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 10px 10px;scrollbar-width:thin}
+.search-result {display:block;width:100%;padding:16px 14px;text-align:left;background:transparent;color:#333;border:0;border-radius:6px;font:inherit;margin:0 0 4px}
+.search-result:last-child {margin-bottom:0}
+.search-result:hover,.search-result:focus-visible {background:#f5f5f5}
+.search-result-top {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px}
+.search-result-id {font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#888}
+.search-result-count {font-size:12px;color:#71717a;white-space:nowrap}
+.search-result-title {display:block;font-size:16px;font-weight:550;line-height:1.55}
+.search-result-meta {display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:12px;line-height:1.6;color:#71717a;margin-top:8px}
+.search-status.approved {background:#edf5ef;color:#347248}
+.search-snippet {display:block;color:#55555e;font-size:14px;line-height:1.7;overflow-wrap:anywhere;margin-top:12px}
+.search-field {display:block;font-size:12px;color:#71717a;margin-bottom:3px}
+@media(max-width:1250px) {
+  .reading-layout {margin-right:0}
+  .contents {display:none}
+}
+@media(max-width:600px) {
+  .reading-layout {margin:0}
+  .sidebar {position:relative;width:100%;height:auto;max-height:38dvh;border-right:0;border-bottom:1px solid var(--border);padding:14px 12px 10px}
+  .sidebar-heading {margin-bottom:10px}
+  #navigation {flex:1 1 auto}
+  main {padding:28px 22px 60px}
+  h1 {font-size:28px}
+  .breadcrumb {margin-bottom:20px}
+  #sidebar-resizer {display:none}
+  .field-section {scroll-margin-top:22px}
+  #search-dialog {--dialog-gap:20px}
+  .search-result-top {gap:7px}
+  .back-button {position:absolute;top:var(--mobile-back-top, 350px)}
+  .breadcrumb {padding-left:34px}
+  .record-field+.record-field {margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce) {*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.document-title-row {display:flex;align-items:flex-start;gap:16px;margin-bottom:20px}
+.document-title-row h1 {flex:1;min-width:0;margin:0}
+.document-views {display:flex;align-items:center;gap:4px;flex:none;padding-top:4px;margin-left:auto}
+.view-button {color:#85858e}
+.view-button:hover,.view-button[aria-expanded=true] {background:#f0f0f2;color:#33333b}
+.view-button svg {width:18px;height:18px}
+.scenario-flow {position:relative;display:flex;flex-direction:column;gap:48px;margin-top:24px}
+.flow-node {position:relative;z-index:1;display:flex;flex-direction:column;gap:7px;min-width:0;padding:16px;background:#fff;border:1px solid #dedee3;border-radius:7px;text-decoration:none}
+.flow-node:hover {border-color:#a1a1aa;background:#fafafa}
+.flow-label {font-size:12px;color:#71717a;line-height:1.5}
+.flow-text {font-size:14px;line-height:1.7;color:#37373d;white-space:pre-wrap;overflow-wrap:anywhere}
+.flow-boundary {background:#f8f8f9}
+.scenario-flow>.flow-boundary {width:76%;align-self:center}
+.flow-success {border-color:#dbe8df;background:#f6faf7}
+.flow-connectors {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.flow-connectors path {fill:none;stroke:#a7a7b3;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.flow-connectors marker path {stroke-width:1.3}
+.branch-chain {position:relative;display:flex;flex-direction:column;gap:32px}
+.flow-branches {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.flow-branch {min-width:0}
+.flow-branch-at {display:block;font-size:12px;line-height:1.6;color:#71717a;margin-bottom:12px}
+.flow-branch-at:hover {text-decoration:underline}
+.flow-condition {background:#faf9f5;border-color:#e8e3d6}
+.flow-failure .flow-boundary {background:#fcf8f8;border-color:#ecdede}
+.inline-reference {font-size:.85em;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;text-decoration:underline;text-decoration-color:#c5c5ce;text-underline-offset:3px;white-space:nowrap;color:#515165}
+.inline-reference:hover {color:#222;text-decoration-color:#555}
+.backlink-count {font-size:13px;color:#85858e}
+.field-section .connection-list {list-style:none;padding:0}
+.connection-list li {position:relative}
+.connection-list li+li {margin-top:12px}
+.connection-link {display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.6;padding:6px 0}
+.connection-link:hover>span:last-child {text-decoration:underline;text-underline-offset:3px}
+.reference-source {position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.section-alias {display:block;position:relative;scroll-margin-top:28px}
+.unresolved-reference {font-size:13px;color:#8f5353}
+.document-preview {position:fixed;z-index:25;width:min(380px,calc(100vw - 24px));padding:20px;border:1px solid #e3e3e7;border-radius:9px;background:#fff;box-shadow:0 8px 32px #00000012}
+.preview-heading {display:block;line-height:1.5;font-size:16px}
+.preview-heading .document-id {display:block;font-size:11px;margin:0 0 8px}
+.preview-heading strong {font-weight:550}
+.preview-heading:hover strong {text-decoration:underline;text-underline-offset:3px}
+.preview-meta {display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.document-preview p {font-size:14px;line-height:1.75;color:#55555e;margin:0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.revision-picker {margin:20px 0;border-bottom:1px solid var(--border)}
+.revision-picker>summary {display:block;font-size:13px;font-weight:450;line-height:1.7;overflow-wrap:anywhere;padding:10px 0}
+.revision-picker>summary::after {content:'⌄';margin-left:10px;color:#85858e}
+.revision-choices {max-height:240px;overflow:auto;padding-bottom:10px}
+.revision-choices button {display:block;width:100%;border:0;border-radius:4px;padding:8px 10px;text-align:left;background:transparent;font-size:13px;line-height:1.6;color:#55555e}
+.revision-choices button:hover {background:#f4f4f5}
+.diff-before del {background:#fbe2e2;color:#8f3030;text-decoration:none}
+.diff-after ins {background:#def1e4;color:#245e37;text-decoration:none}
+@media(max-width:600px) {
+  .scenario-flow>.flow-boundary {width:100%}
+  .flow-branches {grid-template-columns:1fr;gap:28px}
+  .connection-link {align-items:flex-start;flex-direction:column;gap:6px}
+}
+
+
+/* Inline document views. */
+.view-button[aria-pressed=true],.view-button[aria-pressed=mixed] {background:#f0f0f2;color:#33333b}
+.field-heading {align-items:center}
+.section-view-button {margin-left:auto;opacity:.5}
+.section-view-button:hover,.section-view-button:focus-visible,.section-view-button[aria-pressed=true] {opacity:1}
+.section-diagram {container-type:inline-size;min-width:0;padding:10px 0 4px}
+.scenario-flow {width:100%;max-width:620px;margin:0 auto;gap:0}
+.flow-node {border-radius:2px}
+.node-content {position:relative;display:flex;flex-direction:column;gap:7px;min-width:0;width:100%}
+.flow-text {display:block}
+.flow-boundary {border-radius:28px;padding:18px 26px}
+.scenario-flow>.flow-node {width:100%;align-self:center}
+.scenario-flow>.flow-boundary {width:88%}
+.flow-transition {position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:64px;padding:22px 0;pointer-events:none}
+.flow-edge-label {max-width:84%;padding:5px 12px;background:#fff;color:#666674;font-size:13px;line-height:1.6;text-align:center;pointer-events:auto}
+.flow-edge-label:hover {color:#333;text-decoration:underline;text-underline-offset:3px}
+.flow-branches {grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:28px}
+.branch-chain {gap:0}
+.flow-condition {display:grid;place-items:center;min-height:160px;padding:0;border:0;background:transparent}
+.flow-condition:hover {border:0;background:transparent}
+.flow-condition>.node-content {width:58%;padding:0;text-align:center}
+.decision-outline {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.decision-outline polygon {fill:#faf9f5;stroke:#d9d3c4;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.flow-condition:hover .decision-outline polygon {stroke:#99917a}
+.flow-failure .flow-boundary {border-radius:28px}
+.history-toolbar {display:flex;align-items:center;gap:12px;min-width:0;margin:-16px 0 28px;font-size:12px;color:#71717a}
+.history-toolbar .revision-picker {margin:0;width:100%}
+.inline-field-diff {margin:4px 0 0;min-width:0}
+.diff-before,.diff-after {min-width:0}
+.metadata-inline-diff {margin:0 0 28px}
+.metadata-inline-diff h3 {font-size:14px;margin:0 0 12px}
+.missing-field {font-size:14px!important;color:#92929b!important;font-style:italic}
+.connections>.inline-field-diff {margin-top:24px}
+@media(max-width:600px) {
+  .scenario-flow>.flow-boundary {width:100%}
+  .flow-edge-label {max-width:90%}
+}
+
+/* Unified inline Git diff, with character-level highlights. */
+.diff-unified .diff-line-pair {display:block;margin:4px 0;white-space:break-spaces}
+.diff-unified .diff-line {position:relative;display:block;padding:4px 12px 4px 26px;white-space:break-spaces;text-align:left;overflow-wrap:anywhere;line-height:inherit}
+.diff-unified .diff-before {background:#fff1f1;color:#553b3b}
+.diff-unified .diff-after {background:#edf9f0;color:#354b3c}
+.diff-unified .diff-line::before {position:absolute;left:8px;top:4px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;line-height:inherit}
+.diff-unified .diff-before::before {content:'−';color:#a75353}
+.diff-unified .diff-after::before {content:'+';color:#43815a}
+.diff-unified del {background:#f4bebe;color:#6d2424;text-decoration:none;white-space:break-spaces}
+.diff-unified ins {background:#b6e4c3;color:#235d35;text-decoration:none;white-space:break-spaces}
+.diff-unified .flow-edge-label:has(.diff-line-pair) {max-width:92%;padding:0;text-align:left}
+.diff-unified .flow-condition .diff-line {padding:4px 7px 4px 17px}
+.diff-unified .flow-condition .diff-line::before {left:4px}
+
+.preview-meta {display:flex;flex-wrap:nowrap;gap:12px;align-items:center}
+.preview-meta .metadata-item {min-width:0;gap:6px;white-space:nowrap;font-size:12px}
+.preview-meta .metadata-item:first-child {flex:none}
+.preview-meta .metadata-item:last-child {flex:1}
+.preview-meta .metadata-label {flex:none}
+.preview-meta .status,.preview-meta .area-chip {font-size:12px}
+.preview-meta .area-chip {display:block;min-width:0;line-height:var(--tag-height);overflow:hidden;text-overflow:ellipsis}
+.document-preview {width:min(440px,calc(100vw - 24px))}
+.field-section .connection-list {display:flex;flex-wrap:wrap;gap:8px}
+.connection-list li+li {margin:0}
+.connection-link {display:inline-flex;padding:0;gap:0}
+.connection-link:hover .reference-link {background:#e8e8ec;color:#333}
+.flow-start .node-content {text-align:center}
+.flow-start {max-width:230px}
+.source-target {background:#fff4cd!important;box-shadow:inset 3px 0 #d9ac3a;border-radius:4px;transition:background .18s ease;scroll-margin-top:70px}
+.record-field.source-target {padding:8px 12px;margin-left:-12px;margin-right:-12px}
+.diagram-canvas {position:relative;min-width:0;border:1px solid #e8e8ec;border-radius:7px;overflow:hidden;background:#fff;margin:12px 0}
+.diagram-viewport {position:relative;height:min(620px,70dvh);min-height:320px;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(#e7e7ec .7px,transparent .7px);background-size:18px 18px}
+.diagram-viewport.panning {cursor:grabbing;user-select:none}
+.diagram-stage {position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.diagram-content {position:relative;background:#fff;padding:24px;min-width:0}
+.diagram-content.section-diagram {padding:28px}
+.canvas-toolbar {position:absolute;z-index:5;right:10px;bottom:10px;display:flex;align-items:center;gap:2px;padding:4px;border:1px solid #e4e4e9;border-radius:6px;background:#ffffffed;box-shadow:0 2px 8px #00000006}
+.canvas-toolbar .icon-button {width:28px;height:28px}
+.canvas-toolbar svg {width:16px;height:16px}
+.canvas-percent {height:28px;min-width:43px;padding:0 5px;border:0;border-radius:4px;background:transparent;color:#777783;font:11px/1 ui-monospace,SFMono-Regular,Consolas,monospace}
+.canvas-percent:hover {background:#f0f0f2;color:#333}
+.full-scenario-mode .reading-layout {margin-right:0}
+.full-scenario-mode main {max-width:none;padding-bottom:24px}
+.full-scenario-mode .contents {display:none}
+.full-scenario-mode .metadata {margin-bottom:20px}
+.full-scenario-mode .history-toolbar {margin-top:0;margin-bottom:16px}
+.full-scenario-view {min-width:0}
+.full-canvas {margin:0}
+.full-canvas .diagram-viewport {height:calc(100dvh - 260px);min-height:460px}
+.full-flow-graph {width:1560px;min-height:800px;padding:0}
+.full-main-flow {position:absolute;left:540px;top:40px;width:480px}
+.full-side-branch {position:absolute;width:400px}
+.full-side-left {left:40px}
+.full-side-right {left:1120px}
+.full-flow-graph .flow-branch-at {background:#fff;position:relative;z-index:1;display:inline-block}
+.full-flow-graph .flow-connectors {z-index:0}
+@media(max-width:600px) {
+  .canvas-toolbar {left:6px;right:auto;bottom:6px;gap:0}
+  .canvas-toolbar .icon-button {width:26px;height:28px}
+  .canvas-percent {min-width:38px}
+  .full-canvas .diagram-viewport {height:65dvh;min-height:420px}
+}
+.full-lane-title {position:absolute;top:8px;font-size:13px;font-weight:500;line-height:20px;color:#71717a}
+.full-lane-left {left:40px}
+.full-lane-main {left:540px}
+.full-lane-right {left:1120px}
+.full-scenario-mode main {padding-left:52px}
+@media(max-width:600px) {.full-scenario-mode main {padding-left:22px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">К документу</a>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация по документам">
+    <div class="sidebar-heading">
+      <a href="#folder=" class="sidebar-title">Docs</a>
+
+      <div class="sidebar-toolbar">
+      <button id="search-button" class="icon-button" type="button" aria-label="Поиск по документам" aria-haspopup="dialog" title="Поиск по документам · Ctrl K"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.5 12.5 4 4"/></svg></button>
+      <div class="sort-control">
+        <button id="sort-button" class="icon-button" type="button" aria-label="Сортировка" aria-haspopup="menu" aria-expanded="false" aria-controls="sort-menu" title="Сортировка"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 4h14l-5.5 6v5l-3 1v-6L3 4Z"/></svg></button>
+        <div id="sort-menu" class="sort-menu" role="menu" aria-label="Сортировка" hidden>
+          <button type="button" role="menuitemradio" aria-checked="true" data-sort="id">По ID</button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-sort="title">По названию</button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-sort="status">По статусу</button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-sort="area">По области</button>
+        </div>
+      </div>
+
+      </div>
+    </div>
+    <nav id="navigation" aria-label="Бизнес-правила и сценарии"></nav>
+    <div class="sidebar-footer">
+      <span id="update-status" role="status">Обновлено только что</span>
+      <button id="refresh-button" class="icon-button" type="button" aria-label="Обновить документы" title="Обновить документы"><span aria-hidden="true">↻</span></button>
+    </div>
+    <div id="sidebar-resizer" role="separator" tabindex="0" aria-label="Ширина навигации" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="440" aria-valuenow="250"></div>
+  </aside>
+  <div class="reading-layout">
+  <main id="content" tabindex="-1">
+    <div id="document-header"></div>
+    <div id="document-body"></div>
+  </main>
+  <aside class="contents" aria-label="Оглавление">
+    <div class="contents-title">На этой странице</div>
+    <nav id="toc" aria-label="Разделы документа"></nav>
+  </aside>
+  </div>
+</div>
+<button id="back-button" class="icon-button page-control back-button" type="button" aria-label="Назад" title="Назад" disabled hidden><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m9 4-6 6 6 6M3 10h14"/></svg></button>
+<button id="scroll-top" class="icon-button page-control" type="button" aria-label="Наверх" title="Наверх" hidden><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 9 6-6 6 6M10 3v14"/></svg></button>
+<dialog id="search-dialog" aria-labelledby="search-dialog-title">
+  <div class="search-input-row">
+    <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.5 12.5 4 4"/></svg>
+    <label id="search-dialog-title" class="sr-only" for="search-input">Поиск по документам</label>
+    <input id="search-input" type="search" placeholder="Поиск по всему тексту…" autocomplete="off" spellcheck="false">
+    <button id="clear-search" type="button" class="icon-button" aria-label="Очистить запрос" title="Очистить запрос" hidden>×</button>
+    <button id="close-search" type="button" class="search-close" aria-label="Закрыть поиск" title="Закрыть поиск">Esc</button>
+  </div>
+  <div id="search-summary" role="status" aria-live="polite"></div>
+  <div id="search-results"></div>
+</dialog>
+<script type="application/json" id="document-data">{"schemas": {"br": {"title": "Бизнес-правило", "type": "object", "properties": {"id": {"title": "Идентификатор", "description": "Постоянный сквозной ID в пределах продукта. BR и UC имеют отдельные последовательности номеров.", "type": "string", "pattern": "^BR-(?:[0-9]+|EXAMPLE-[0-9]+)$"}, "title": {"title": "Название", "description": "Краткое название правила или пользовательского сценария.", "type": ["string", "null"]}, "status": {"title": "Статус", "description": "Статус согласования содержания документа.", "type": ["string", "null"], "enum": ["черновик", "согласовано", null]}, "area": {"title": "Предметная область", "description": "Предметная область продукта. Область не привязана к frontend, backend или другому месту реализации.", "type": ["string", "null"]}, "applies_when": {"title": "Условия применения", "description": "Для кого, к каким объектам и при каких условиях действует правило. Условия относятся ко всем положениям ниже.", "type": ["array", "null"], "items": {"type": "string", "minLength": 1}}, "requirements": {"title": "Требования", "description": "Само бизнес-правило, разбитое на отдельные проверяемые положения. Каждый пункт определяет право, запрет, гарантию, предел или обязательное последствие. Существенные значения, единицы и границы указываются явно.", "type": ["array", "null"], "items": {"type": "string", "minLength": 1}}, "exceptions": {"title": "Исключения", "description": "Согласованные отступления от основного правила и требования, которые действуют в этих обстоятельствах.", "type": ["array", "null"], "items": {"type": "object", "properties": {"condition": {"title": "Условие", "description": "При каких обстоятельствах действует исключение.", "type": ["string", "null"]}, "requirement": {"title": "Требование", "description": "Какое положение изменяется и какое требование действует вместо него.", "type": ["string", "null"]}}, "required": ["condition", "requirement"], "additionalProperties": false}}, "related_rules": {"title": "Связанные правила", "description": "ID других бизнес-правил, которые необходимо учитывать вместе с этим правилом.", "type": ["array", "null"], "items": {"type": "string", "minLength": 1, "pattern": "^BR-(?:[0-9]+|EXAMPLE-[0-9]+)$"}}}, "required": ["id"], "additionalProperties": false}, "uc": {"title": "Use case", "type": "object", "properties": {"id": {"title": "Идентификатор", "description": "Постоянный сквозной ID в пределах продукта. BR и UC имеют отдельные последовательности номеров.", "type": "string", "pattern": "^UC-(?:[0-9]+|EXAMPLE-[0-9]+)$"}, "title": {"title": "Название", "description": "Краткое название правила или пользовательского сценария.", "type": ["string", "null"]}, "status": {"title": "Статус", "description": "Статус согласования содержания документа.", "type": ["string", "null"], "enum": ["черновик", "согласовано", null]}, "area": {"title": "Предметная область", "description": "Предметная область продукта. Область не привязана к frontend, backend или другому месту реализации.", "type": ["string", "null"]}, "actor": {"title": "Основной участник", "description": "Роль участника, который инициирует сценарий для достижения своей цели.", "type": ["string", "null"]}, "participants": {"title": "Другие участники", "description": "Другие участвующие роли или внешние системы. Для каждого участника указывается его участие в сценарии.", "type": ["array", "null"], "items": {"type": "string", "minLength": 1}}, "goal": {"title": "Цель", "description": "Какой результат хочет получить основной участник. Цель определяет границы одного сценария.", "type": ["string", "null"]}, "trigger": {"title": "Начало сценария", "description": "Действие или событие, с которого начинается взаимодействие с системой.", "type": ["string", "null"]}, "inputs": {"title": "Входные данные", "description": "Данные, которые предоставляет участник. Для каждого значения указываются обязательность и предусмотренное поведение при отсутствии.", "type": ["array", "null"], "items": {"type": "string", "minLength": 1}}, "preconditions": {"title": "Предусловия", "description": "Что уже должно быть истинно до начала сценария. Проверки, выполняемые во время сценария, описываются в его шагах и отказах.", "type": ["array", "null"], "items": {"type": "string", "minLength": 1}}, "steps": {"title": "Основной сценарий", "description": "Последовательность действий участника и наблюдаемых реакций системы, ведущая к успешному результату.", "type": ["array", "null"], "items": {"type": "object", "properties": {"action": {"title": "Действие", "description": "Что делает участник на этом шаге.", "type": ["string", "null"]}, "response": {"title": "Ответ системы", "description": "Как система реагирует и какой результат наблюдает участник.", "type": ["string", "null"]}}, "required": ["action", "response"], "additionalProperties": false}}, "alternatives": {"title": "Альтернативные пути", "description": "Другие допустимые пути. Для каждого указывается место ответвления, условие, поведение и итог или возврат в основной сценарий.", "type": ["array", "null"], "items": {"type": "object", "properties": {"at": {"title": "Место ответвления", "description": "К какому действию или реакции основного сценария относится другой путь.", "type": ["string", "null"]}, "condition": {"title": "Условие", "description": "При каком условии выбирается альтернативный путь.", "type": ["string", "null"]}, "behavior": {"title": "Поведение", "description": "Действия участников и системы на этом пути.", "type": ["string", "null"]}, "outcome": {"title": "Результат", "description": "Чем завершается путь или где он возвращается в основной сценарий.", "type": ["string", "null"]}}, "required": ["at", "condition", "behavior", "outcome"], "additionalProperties": false}}, "failures": {"title": "Отказы", "description": "Продуктовые условия, при которых сценарий завершается отказом, и наблюдаемый результат для участника.", "type": ["array", "null"], "items": {"type": "object", "properties": {"at": {"title": "Место отказа", "description": "Где сценарий может завершиться отказом.", "type": ["string", "null"]}, "condition": {"title": "Условие", "description": "Какое условие приводит к отказу.", "type": ["string", "null"]}, "response": {"title": "Ответ системы", "description": "Что наблюдает участник при отказе.", "type": ["string", "null"]}}, "required": ["at", "condition", "response"], "additionalProperties": false}}, "success": {"title": "Результат успеха", "description": "Что гарантировано после успешного завершения сценария. Результат должен допускать проверку.", "type": ["array", "null"], "items": {"type": "string", "minLength": 1}}, "failure_guarantees": {"title": "Гарантии при отказе", "description": "Что сохраняется или отменяется при отказе и какие частичные результаты допустимы.", "type": ["array", "null"], "items": {"type": "string", "minLength": 1}}, "business_rules": {"title": "Бизнес-правила", "description": "ID бизнес-правил, действующих в этом сценарии.", "type": ["array", "null"], "items": {"type": "string", "minLength": 1, "pattern": "^BR-(?:[0-9]+|EXAMPLE-[0-9]+)$"}}}, "required": ["id"], "additionalProperties": false}}, "documents": [{"key": "examples/br-example-001.yaml", "kind": "br", "collection": "examples", "data": {"id": "BR-EXAMPLE-001", "title": "Отзыв заявки на занятие", "status": "согласовано", "area": "Запись на занятия", "applies_when": ["Правило действует для индивидуальной заявки на занятие, которую должен подтвердить преподаватель.", "Автором заявки считается участник, который создал её для себя или для ученика, расписанием которого он управляет.", "Отзыв означает отказ автора от выбранной заявки. Он не является отклонением со стороны преподавателя и не переносит заявку на другое время.", "Правило применяется и к первому действию отзыва, и к повторной попытке для той же заявки. Доступ к заявке определяется BR-EXAMPLE-002."], "requirements": ["Только автор заявки может отозвать её. Другой участник, включая преподавателя, не может выполнить отзыв от имени автора.", "Первый отзыв разрешён, пока заявка ожидает решения преподавателя. Решение считается принятым, когда заявка уже получила состояние «Подтверждена» или «Отклонена».", "После успешного отзыва заявка получает состояние «Отозвана». Преподаватель больше не может подтвердить или отклонить эту заявку.", "Отзыв освобождает весь резерв времени, удерживаемый этой заявкой. Занятость от других заявок и занятий сохраняется, даже если их интервалы совпадают.", "Причина отзыва необязательна и не запрашивается. Отзыв не требует согласия преподавателя и не зависит от того, прочитал ли он заявку.", "Подтверждённую или отклонённую заявку отозвать нельзя. Автор видит её текущее состояние и сообщение «Заявка уже обработана, отозвать её нельзя».", "Первый успешный отзыв фиксирует время отзыва. Повторные обращения не заменяют его временем новой попытки.", "История заявки сохраняет автора заявки, участника, выполнившего отзыв, и время отзыва. Успешный отзыв отражается в истории ровно один раз.", "Отзыв не создаёт занятие, не отменяет существующее занятие и не меняет другие заявки автора или преподавателя.", "Автор и преподаватель видят состояние «Отозвана» и одно и то же время отзыва. Ранее открытая карточка не даёт права подтвердить уже отозванную заявку.", "В карточке отозванной заявки действие отзыва больше не предлагается. Повтор ранее начатого действия обрабатывается по исключению о повторном отзыве.", "Если отзыв и решение преподавателя происходят одновременно, сохраняется только один результат. Если первым завершился отзыв, решение преподавателя отклоняется; если первым завершилось решение, отзыв отклоняется.", "Отклонённый отзыв не изменяет состояние заявки, её резерв времени, историю и существующие занятия. Частично выполненного отзыва быть не должно.", "Отозванную заявку нельзя вернуть в ожидание решения. Если автор снова хочет занять это время, он создаёт новую заявку; прежняя заявка и её история сохраняются."], "exceptions": [{"condition": "Автор повторно отзывает заявку, которая уже находится в состоянии «Отозвана».", "requirement": "Повтор завершается успешно и возвращает состояние «Отозвана» с временем первого отзыва. Новая запись в истории не появляется. Занятость времени повторно не изменяется, в том числе если этот интервал уже занят другой заявкой."}, {"condition": "Заявка всё ещё ожидает решения преподавателя, но время уже не удерживается этой заявкой.", "requirement": "Отсутствие собственного резерва не препятствует отзыву. Заявка получает состояние «Отозвана», факт отзыва сохраняется один раз, а занятость от других заявок и занятий остаётся без изменений."}], "related_rules": ["BR-EXAMPLE-002"]}}, {"key": "examples/br-example-002.yaml", "kind": "br", "collection": "examples", "data": {"id": "BR-EXAMPLE-002", "title": "Доступ к заявке на занятие", "status": "согласовано", "area": "Запись на занятия", "applies_when": ["Участник вошёл в свой аккаунт и запрашивает просмотр или обработку индивидуальной заявки на занятие.", "Автором считается участник, который создал заявку. Преподавателем заявки считается преподаватель, которому она направлена."], "requirements": ["Участник может открыть собственную заявку и увидеть выбранное время, состояние, срок ожидания решения и историю её обработки.", "Участник, который не является автором заявки, не получает доступ к её содержанию, кроме описанного ниже исключения для преподавателя.", "Отзывать заявку может только автор с соблюдением BR-EXAMPLE-001.", "При отсутствии доступа система отвечает «Нет доступа к заявке» одинаково для чужой и несуществующей заявки. Состояние, участники и выбранное время не раскрываются.", "Отказ в доступе не изменяет заявку, резерв времени, занятие или историю обработки."], "exceptions": [{"condition": "Заявка направлена преподавателю, который вошёл в свой аккаунт.", "requirement": "Этот преподаватель может просматривать заявку и подтверждать или отклонять её, пока она ожидает решения. Полномочие автора на отзыв ему не предоставляется."}], "related_rules": ["BR-EXAMPLE-001"]}}, {"key": "examples/uc-example-001.yaml", "kind": "uc", "collection": "examples", "data": {"id": "UC-EXAMPLE-001", "title": "Отозвать заявку на занятие", "status": "согласовано", "area": "Запись на занятия", "actor": "Участник, создавший заявку на занятие.", "participants": ["Преподаватель рассматривает заявку и может принять решение о ней до завершения отзыва."], "goal": "Отказаться от ожидающей решения заявки и освободить зарезервированное ею время.", "trigger": "Участник выбирает действие «Отозвать заявку» в карточке своей заявки.", "inputs": ["Выбранная заявка обязательна. Её выбор определяется открытой карточкой, дополнительный ввод номера не требуется.", "Причина отзыва не запрашивается."], "preconditions": ["Участник вошёл в свой аккаунт.", "Открыта карточка заявки, созданной этим участником."], "steps": [{"action": "Участник выбирает «Отозвать заявку».", "response": "Система показывает подтверждение отзыва: имя преподавателя, дату и время выбранного занятия, действия «Отозвать заявку» и «Отмена». Причина отзыва не запрашивается."}, {"action": "Участник подтверждает отзыв.", "response": "Система проверяет доступ по BR-EXAMPLE-002 и актуальное состояние заявки, затем выполняет отзыв по BR-EXAMPLE-001. Отсутствие собственного резерва обрабатывается по исключению этого правила."}, {"action": "Участник просматривает результат.", "response": "Карточка показывает состояние «Отозвана» и время первого отзыва. Действие отзыва больше не предлагается. Преподаватель также видит, что заявка отозвана."}], "alternatives": [{"at": "steps.1.action", "condition": "Участник отменяет подтверждение или закрывает запрос подтверждения.", "behavior": "Система возвращает участника к карточке заявки и не выполняет отзыв.", "outcome": "Заявка и её резерв сохраняются в актуальном состоянии."}, {"at": "steps.1.response", "condition": "Предыдущая попытка уже отозвала эту заявку, но участник повторно подтверждает действие.", "behavior": "Система обрабатывает повтор по BR-EXAMPLE-001 и показывает актуальную карточку.", "outcome": "Участник видит состояние «Отозвана», дополнительных изменений нет."}, {"at": "steps.1.response", "condition": "Заявка ожидает решения, но её собственный резерв времени уже отсутствует.", "behavior": "Система отзывает заявку по исключению BR-EXAMPLE-001 и сохраняет факт отзыва.", "outcome": "Автор видит состояние «Отозвана» и время отзыва; чужая занятость времени не изменяется."}], "failures": [{"at": "steps.1.response", "condition": "Преподаватель уже подтвердил или отклонил заявку либо его решение завершилось раньше конкурирующего отзыва.", "response": "Система показывает текущее состояние и сообщение «Заявка уже обработана, отозвать её нельзя»."}, {"at": "steps.1.response", "condition": "Участник пытается отозвать заявку, созданную другим участником.", "response": "Система отклоняет действие с сообщением «Нет доступа к заявке» и не раскрывает её содержание."}], "success": ["Автор видит состояние «Отозвана» и время первого успешного отзыва.", "Собственный резерв заявки освобождён, если он существовал. Занятость от других заявок и занятий сохранена.", "История содержит один факт отзыва. Преподаватель больше не может принять решение по этой заявке."], "failure_guarantees": ["Отклонённая попытка отзыва не изменяет заявку, резерв и занятия.", "Решение преподавателя, принятое до или вместо отзыва, сохраняется."], "business_rules": ["BR-EXAMPLE-001", "BR-EXAMPLE-002"]}}], "live": false, "histories": {"examples/br-example-001.yaml": [{"hash": "f29caba50f601e4fbf417c903559be66589c3bd7", "date": "2026-12-18T16:35:30+07:00", "subject": "Раскрыть ограничения отзыва и альтернативные пути эталонов", "data": {"id": "BR-EXAMPLE-001", "title": "Отзыв заявки на занятие", "status": "согласовано", "area": "Запись на занятия", "applies_when": ["Правило действует для индивидуальной заявки на занятие, которую должен подтвердить преподаватель.", "Автором заявки считается участник, который создал её для себя или для ученика, расписанием которого он управляет.", "Отзыв означает отказ автора от выбранной заявки. Он не является отклонением со стороны преподавателя и не переносит заявку на другое время.", "Правило применяется и к первому действию отзыва, и к повторной попытке для той же заявки. Доступ к заявке определяется BR-EXAMPLE-002."], "requirements": ["Только автор заявки может отозвать её. Другой участник, включая преподавателя, не может выполнить отзыв от имени автора.", "Первый отзыв разрешён, пока заявка ожидает решения преподавателя. Решение считается принятым, когда заявка уже получила состояние «Подтверждена» или «Отклонена».", "После успешного отзыва заявка получает состояние «Отозвана». Преподаватель больше не может подтвердить или отклонить эту заявку.", "Отзыв освобождает весь резерв времени, удерживаемый этой заявкой. Занятость от других заявок и занятий сохраняется, даже если их интервалы совпадают.", "Причина отзыва необязательна и не запрашивается. Отзыв не требует согласия преподавателя и не зависит от того, прочитал ли он заявку.", "Подтверждённую или отклонённую заявку отозвать нельзя. Автор видит её текущее состояние и сообщение «Заявка уже обработана, отозвать её нельзя».", "Первый успешный отзыв фиксирует время отзыва. Повторные обращения не заменяют его временем новой попытки.", "История заявки сохраняет автора заявки, участника, выполнившего отзыв, и время отзыва. Успешный отзыв отражается в истории ровно один раз.", "Отзыв не создаёт занятие, не отменяет существующее занятие и не меняет другие заявки автора или преподавателя.", "Автор и преподаватель видят состояние «Отозвана» и одно и то же время отзыва. Ранее открытая карточка не даёт права подтвердить уже отозванную заявку.", "В карточке отозванной заявки действие отзыва больше не предлагается. Повтор ранее начатого действия обрабатывается по исключению о повторном отзыве.", "Если отзыв и решение преподавателя происходят одновременно, сохраняется только один результат. Если первым завершился отзыв, решение преподавателя отклоняется; если первым завершилось решение, отзыв отклоняется.", "Отклонённый отзыв не изменяет состояние заявки, её резерв времени, историю и существующие занятия. Частично выполненного отзыва быть не должно.", "Отозванную заявку нельзя вернуть в ожидание решения. Если автор снова хочет занять это время, он создаёт новую заявку; прежняя заявка и её история сохраняются."], "exceptions": [{"condition": "Автор повторно отзывает заявку, которая уже находится в состоянии «Отозвана».", "requirement": "Повтор завершается успешно и возвращает состояние «Отозвана» с временем первого отзыва. Новая запись в истории не появляется. Занятость времени повторно не изменяется, в том числе если этот интервал уже занят другой заявкой."}, {"condition": "Заявка всё ещё ожидает решения преподавателя, но время уже не удерживается этой заявкой.", "requirement": "Отсутствие собственного резерва не препятствует отзыву. Заявка получает состояние «Отозвана», факт отзыва сохраняется один раз, а занятость от других заявок и занятий остаётся без изменений."}], "related_rules": ["BR-EXAMPLE-002"]}}, {"hash": "bfe87f242aa33f0a46bca4504ff354c04d8414b3", "date": "2026-12-18T16:33:15+07:00", "subject": "Добавить исходные эталоны BR и UC", "data": {"id": "BR-EXAMPLE-001", "title": "Отзыв заявки на занятие", "status": "согласовано", "area": "Запись на занятия", "applies_when": ["Правило действует для индивидуальной заявки на занятие в режиме подтверждения преподавателем.", "Автором заявки считается участник, который создал её для себя или для ученика, расписанием которого он управляет."], "requirements": ["Автор заявки может отозвать её до решения преподавателя. Другие участники отзывать эту заявку не могут.", "После отзыва заявка получает состояние «Отозвана», а преподаватель больше не может подтвердить или отклонить её.", "Отзыв освобождает время, зарезервированное именно этой заявкой. Занятость от других заявок и занятий сохраняется.", "Подтверждённую или отклонённую заявку отозвать нельзя. Участник видит её текущее состояние и сообщение о недоступности отзыва.", "Если отзыв и решение преподавателя происходят одновременно, сохраняется только один результат. Второе действие получает актуальное состояние заявки и сообщение, что она уже обработана.", "Заявка сохраняется в истории с автором и временем отзыва. Отзыв не создаёт и не отменяет занятие."], "exceptions": [{"condition": "Автор повторно отзывает заявку, которая уже находится в состоянии «Отозвана».", "requirement": "Вместо отказа повтор завершается успешно. Система возвращает прежнее время отзыва, не изменяет историю и не освобождает время повторно."}], "related_rules": ["BR-EXAMPLE-002"]}}], "examples/br-example-002.yaml": [{"hash": "bfe87f242aa33f0a46bca4504ff354c04d8414b3", "date": "2026-12-18T16:33:15+07:00", "subject": "Добавить исходные эталоны BR и UC", "data": {"id": "BR-EXAMPLE-002", "title": "Доступ к заявке на занятие", "status": "согласовано", "area": "Запись на занятия", "applies_when": ["Участник вошёл в свой аккаунт и запрашивает просмотр или обработку индивидуальной заявки на занятие.", "Автором считается участник, который создал заявку. Преподавателем заявки считается преподаватель, которому она направлена."], "requirements": ["Участник может открыть собственную заявку и увидеть выбранное время, состояние, срок ожидания решения и историю её обработки.", "Участник, который не является автором заявки, не получает доступ к её содержанию, кроме описанного ниже исключения для преподавателя.", "Отзывать заявку может только автор с соблюдением BR-EXAMPLE-001.", "При отсутствии доступа система отвечает «Нет доступа к заявке» одинаково для чужой и несуществующей заявки. Состояние, участники и выбранное время не раскрываются.", "Отказ в доступе не изменяет заявку, резерв времени, занятие или историю обработки."], "exceptions": [{"condition": "Заявка направлена преподавателю, который вошёл в свой аккаунт.", "requirement": "Этот преподаватель может просматривать заявку и подтверждать или отклонять её, пока она ожидает решения. Полномочие автора на отзыв ему не предоставляется."}], "related_rules": ["BR-EXAMPLE-001"]}}], "examples/uc-example-001.yaml": [{"hash": "15f88978b87eeac47b8896b204f2d38123f711ba", "date": "2026-12-18T16:43:52+07:00", "subject": "Уточнить сценарий отзыва и привязать ветви к шагам", "data": {"id": "UC-EXAMPLE-001", "title": "Отозвать заявку на занятие", "status": "согласовано", "area": "Запись на занятия", "actor": "Участник, создавший заявку на занятие.", "participants": ["Преподаватель рассматривает заявку и может принять решение о ней до завершения отзыва."], "goal": "Отказаться от ожидающей решения заявки и освободить зарезервированное ею время.", "trigger": "Участник выбирает действие «Отозвать заявку» в карточке своей заявки.", "inputs": ["Выбранная заявка обязательна. Её выбор определяется открытой карточкой, дополнительный ввод номера не требуется.", "Причина отзыва не запрашивается."], "preconditions": ["Участник вошёл в свой аккаунт.", "Открыта карточка заявки, созданной этим участником."], "steps": [{"action": "Участник выбирает «Отозвать заявку».", "response": "Система показывает подтверждение отзыва: имя преподавателя, дату и время выбранного занятия, действия «Отозвать заявку» и «Отмена». Причина отзыва не запрашивается."}, {"action": "Участник подтверждает отзыв.", "response": "Система проверяет доступ по BR-EXAMPLE-002 и актуальное состояние заявки, затем выполняет отзыв по BR-EXAMPLE-001. Отсутствие собственного резерва обрабатывается по исключению этого правила."}, {"action": "Участник просматривает результат.", "response": "Карточка показывает состояние «Отозвана» и время первого отзыва. Действие отзыва больше не предлагается. Преподаватель также видит, что заявка отозвана."}], "alternatives": [{"at": "steps.1.action", "condition": "Участник отменяет подтверждение или закрывает запрос подтверждения.", "behavior": "Система возвращает участника к карточке заявки и не выполняет отзыв.", "outcome": "Заявка и её резерв сохраняются в актуальном состоянии."}, {"at": "steps.1.response", "condition": "Предыдущая попытка уже отозвала эту заявку, но участник повторно подтверждает действие.", "behavior": "Система обрабатывает повтор по BR-EXAMPLE-001 и показывает актуальную карточку.", "outcome": "Участник видит состояние «Отозвана», дополнительных изменений нет."}, {"at": "steps.1.response", "condition": "Заявка ожидает решения, но её собственный резерв времени уже отсутствует.", "behavior": "Система отзывает заявку по исключению BR-EXAMPLE-001 и сохраняет факт отзыва.", "outcome": "Автор видит состояние «Отозвана» и время отзыва; чужая занятость времени не изменяется."}], "failures": [{"at": "steps.1.response", "condition": "Преподаватель уже подтвердил или отклонил заявку либо его решение завершилось раньше конкурирующего отзыва.", "response": "Система показывает текущее состояние и сообщение «Заявка уже обработана, отозвать её нельзя»."}, {"at": "steps.1.response", "condition": "Участник пытается отозвать заявку, созданную другим участником.", "response": "Система отклоняет действие с сообщением «Нет доступа к заявке» и не раскрывает её содержание."}], "success": ["Автор видит состояние «Отозвана» и время первого успешного отзыва.", "Собственный резерв заявки освобождён, если он существовал. Занятость от других заявок и занятий сохранена.", "История содержит один факт отзыва. Преподаватель больше не может принять решение по этой заявке."], "failure_guarantees": ["Отклонённая попытка отзыва не изменяет заявку, резерв и занятия.", "Решение преподавателя, принятое до или вместо отзыва, сохраняется."], "business_rules": ["BR-EXAMPLE-001", "BR-EXAMPLE-002"]}}, {"hash": "bfe87f242aa33f0a46bca4504ff354c04d8414b3", "date": "2026-12-18T16:33:15+07:00", "subject": "Добавить исходные эталоны BR и UC", "data": {"id": "UC-EXAMPLE-001", "title": "Отозвать заявку на занятие", "status": "согласовано", "area": "Запись на занятия", "actor": "Участник, создавший заявку на занятие.", "participants": ["Преподаватель рассматривает заявку и может принять решение о ней до завершения отзыва."], "goal": "Отказаться от ожидающей решения заявки и освободить зарезервированное ею время.", "trigger": "Участник выбирает действие «Отозвать заявку» в карточке своей заявки.", "inputs": ["Выбранная заявка обязательна. Её выбор определяется открытой карточкой, дополнительный ввод номера не требуется.", "Причина отзыва не запрашивается."], "preconditions": ["Участник вошёл в свой аккаунт.", "Открыта карточка заявки, созданной этим участником."], "steps": [{"action": "Участник выбирает «Отозвать заявку».", "response": "Система показывает запрос подтверждения отзыва с датой и временем выбранного занятия."}, {"action": "Участник подтверждает отзыв.", "response": "Система проверяет актуальное состояние заявки и выполняет отзыв по BR-EXAMPLE-001."}, {"action": "Участник просматривает результат.", "response": "Карточка показывает состояние «Отозвана» и время отзыва. Действие отзыва больше не предлагается."}], "alternatives": [{"at": "Подтверждение отзыва.", "condition": "Участник отменяет подтверждение или закрывает запрос подтверждения.", "behavior": "Система возвращает участника к карточке заявки и не выполняет отзыв.", "outcome": "Заявка и её резерв сохраняются в актуальном состоянии."}, {"at": "Подтверждение отзыва.", "condition": "Предыдущая попытка уже отозвала эту заявку, но участник повторно подтверждает действие.", "behavior": "Система обрабатывает повтор по BR-EXAMPLE-001 и показывает актуальную карточку.", "outcome": "Участник видит состояние «Отозвана», дополнительных изменений нет."}], "failures": [{"at": "Проверка актуального состояния заявки.", "condition": "Преподаватель уже подтвердил или отклонил заявку либо его решение завершилось раньше конкурирующего отзыва.", "response": "Система показывает текущее состояние и сообщение «Заявка уже обработана, отозвать её нельзя»."}, {"at": "Проверка права на отзыв.", "condition": "Участник пытается отозвать заявку, созданную другим участником.", "response": "Система отклоняет действие с сообщением «Нет доступа к заявке» и не раскрывает её содержание."}], "success": ["Автор видит актуальное состояние «Отозвана» и время отзыва.", "Требования BR-EXAMPLE-001 к резерву и истории выполнены."], "failure_guarantees": ["Отклонённая попытка отзыва не изменяет заявку, резерв и занятия.", "Решение преподавателя, принятое до или вместо отзыва, сохраняется."], "business_rules": ["BR-EXAMPLE-001", "BR-EXAMPLE-002"]}}]}}</script>
+<script>function diffCharacters(before, after) {
+  const a = Array.from(before), b = Array.from(after);
+  const chunks = [];
+  function append(type, text) {
+    if (!text) return;
+    if (chunks.at(-1)?.type === type) chunks.at(-1).text += text;
+    else chunks.push({type, text});
+  }
+  let first = 0;
+  while (first < a.length && first < b.length && a[first] === b[first]) first++;
+  let lastA = a.length, lastB = b.length;
+  while (lastA > first && lastB > first && a[lastA - 1] === b[lastB - 1]) { lastA--; lastB--; }
+  append('equal', a.slice(0, first).join(''));
+  const x = a.slice(first, lastA), y = b.slice(first, lastB);
+  if (!x.length) append('insert', y.join(''));
+  else if (!y.length) append('delete', x.join(''));
+  else if (x.length * y.length > 2000000) {
+    append('delete', x.join('')); append('insert', y.join(''));
+  } else {
+    const rows = Array.from({length: x.length + 1}, () => new Uint32Array(y.length + 1));
+    for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) rows[i][j] = x[i] === y[j] ? rows[i + 1][j + 1] + 1 : Math.max(rows[i + 1][j], rows[i][j + 1]);
+    let i = 0, j = 0;
+    while (i < x.length || j < y.length) {
+      if (i < x.length && j < y.length && x[i] === y[j]) { append('equal', x[i++]); j++; }
+      else if (i < x.length && (j === y.length || rows[i + 1][j] >= rows[i][j + 1])) append('delete', x[i++]);
+      else append('insert', y[j++]);
+    }
+  }
+  append('equal', a.slice(lastA).join(''));
+  return chunks;
+}
+
+function alignSequence(before, after) {
+  function identity(value) {
+    const text = value && typeof value === 'object' ? value.action || value.condition || JSON.stringify(value) : String(value);
+    return text.toLocaleLowerCase('ru').replace(/\s+/g, ' ').trim();
+  }
+  function grams(text) {
+    const result = new Map();
+    const chars = Array.from(text);
+    for (let index = 0; index + 1 < chars.length; index++) {
+      const key = chars[index] + chars[index + 1]; result.set(key, (result.get(key) || 0) + 1);
+    }
+    return result;
+  }
+  const a = before.map(identity), b = after.map(identity), ga = a.map(grams), gb = b.map(grams);
+  function similarity(i, j) {
+    if (a[i] === b[j]) return 1;
+    if (!a[i] || !b[j]) return 0;
+    let common = 0;
+    for (const [gram, count] of ga[i]) common += Math.min(count, gb[j].get(gram) || 0);
+    return 2 * common / Math.max(1, a[i].length + b[j].length - 2);
+  }
+  const rows = Array.from({length: a.length + 1}, () => new Float64Array(b.length + 1));
+  for (let i = a.length - 1; i >= 0; i--) rows[i][b.length] = rows[i + 1][b.length] - .15;
+  for (let j = b.length - 1; j >= 0; j--) rows[a.length][j] = rows[a.length][j + 1] - .15;
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) {
+    const score = similarity(i, j);
+    rows[i][j] = Math.max(rows[i + 1][j] - .15, rows[i][j + 1] - .15, score >= .45 ? rows[i + 1][j + 1] + score * 2 - .8 : -Infinity);
+  }
+  const pairs = [];
+  let i = 0, j = 0;
+  while (i < a.length || j < b.length) {
+    const score = i < a.length && j < b.length ? similarity(i, j) : 0;
+    if (score >= .45 && Math.abs(rows[i][j] - (rows[i + 1][j + 1] + score * 2 - .8)) < 1e-8) pairs.push({before: i++, after: j++});
+    else if (i < a.length && (j === b.length || rows[i + 1][j] >= rows[i][j + 1])) pairs.push({before: i++, after: null});
+    else pairs.push({before: null, after: j++});
+  }
+  return pairs;
+}
+
+function createDiagramCanvas(element, content, options = {}) {
+  const root = element('div', `diagram-canvas${options.full ? ' full-canvas' : ''}`);
+  const viewport = element('div', 'diagram-viewport');
+  viewport.tabIndex = 0;
+  viewport.setAttribute('role', 'group'); viewport.setAttribute('aria-label', 'Схема: перемещение и масштаб');
+  const stage = element('div', 'diagram-stage');
+  stage.append(content); viewport.append(stage);
+  const toolbar = element('div', 'canvas-toolbar');
+  let scale = 1, x = 0, y = 0, fitting = 'width', moved = false, pointer = null;
+  const percent = element('button', 'canvas-percent', '100%');
+  percent.type = 'button'; percent.title = 'Масштаб 100%'; percent.setAttribute('aria-label', 'Масштаб 100%');
+  function update() {
+    stage.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    percent.textContent = `${Math.round(scale * 100)}%`;
+  }
+  function center() { x = (viewport.clientWidth - content.offsetWidth * scale) / 2; y = (viewport.clientHeight - content.offsetHeight * scale) / 2; update(); }
+  function fit(mode = 'all') {
+    if (!root.isConnected || !content.offsetWidth || !content.offsetHeight) return;
+    fitting = mode;
+    const w = Math.max(1, viewport.clientWidth - 40) / content.offsetWidth;
+    const h = Math.max(1, viewport.clientHeight - 40) / content.offsetHeight;
+    scale = Math.max(.05, Math.min(2, mode === 'width' ? w : mode === 'height' ? h : Math.min(w, h)));
+    x = (viewport.clientWidth - content.offsetWidth * scale) / 2;
+    y = mode === 'width' ? 20 : (viewport.clientHeight - content.offsetHeight * scale) / 2;
+    update();
+  }
+  function zoom(factor, px = viewport.clientWidth / 2, py = viewport.clientHeight / 2) {
+    fitting = null;
+    const next = Math.max(.05, Math.min(4, scale * factor));
+    const relativeX = (px - x) / scale, relativeY = (py - y) / scale;
+    x = px - relativeX * next; y = py - relativeY * next; scale = next; update();
+  }
+  const shapes = {
+    minus: 'M4 10h12', plus: 'M4 10h12M10 4v12',
+    all: 'M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4',
+    width: 'M2 5v10M18 5v10M4 10h12M7 7l-3 3 3 3M13 7l3 3-3 3',
+    height: 'M5 2h10M5 18h10M10 4v12M7 7l3-3 3 3M7 13l3 3 3-3',
+    center: 'M10 2v3M10 15v3M2 10h3M15 10h3M10 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8'
+  };
+  function button(label, icon, action) {
+    const control = element('button', 'icon-button'); control.type = 'button'; control.title = label; control.setAttribute('aria-label', label);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 20 20'); svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', shapes[icon]); svg.append(path); control.append(svg);
+    control.addEventListener('click', action); toolbar.append(control);
+  }
+  button('Уменьшить', 'minus', () => zoom(1 / 1.2));
+  toolbar.append(percent); percent.addEventListener('click', () => { scale = 1; fitting = null; center(); });
+  button('Увеличить', 'plus', () => zoom(1.2));
+  button('Вписать целиком', 'all', () => fit('all'));
+  button('Вписать по ширине', 'width', () => fit('width'));
+  button('Вписать по высоте', 'height', () => fit('height'));
+  button('Центрировать', 'center', () => { fitting = null; center(); });
+  viewport.addEventListener('wheel', event => {
+    event.preventDefault(); const rect = viewport.getBoundingClientRect(); zoom(Math.exp(-event.deltaY * .002), event.clientX - rect.left, event.clientY - rect.top);
+  }, {passive: false});
+  viewport.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    pointer = {id:event.pointerId, startX:event.clientX, startY:event.clientY, x, y}; moved = false;
+  });
+  viewport.addEventListener('pointermove', event => {
+    if (!pointer || event.pointerId !== pointer.id) return;
+    const dx = event.clientX - pointer.startX, dy = event.clientY - pointer.startY;
+    if (Math.hypot(dx,dy) > 4) {
+      moved = true; fitting = null; viewport.setPointerCapture(event.pointerId); viewport.classList.add('panning');
+      x = pointer.x + dx; y = pointer.y + dy; update();
+    }
+  });
+  function end(event) {
+    if (pointer?.id !== event.pointerId) return;
+    if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
+    pointer = null; viewport.classList.remove('panning');
+  }
+  viewport.addEventListener('pointerup', end); viewport.addEventListener('pointercancel', end);
+  viewport.addEventListener('click', event => { if (moved) { event.preventDefault(); event.stopPropagation(); moved = false; } }, true);
+  viewport.addEventListener('keydown', event => {
+    if (event.target !== viewport) return;
+    const delta = 40;
+    if (event.key === '+' || event.key === '=') zoom(1.2);
+    else if (event.key === '-') zoom(1 / 1.2);
+    else if (event.key === 'Home') fit('all');
+    else if (event.key === 'ArrowLeft') { fitting = null; x += delta; update(); }
+    else if (event.key === 'ArrowRight') { fitting = null; x -= delta; update(); }
+    else if (event.key === 'ArrowUp') { fitting = null; y += delta; update(); }
+    else if (event.key === 'ArrowDown') { fitting = null; y -= delta; update(); }
+    else return;
+    event.preventDefault();
+  });
+  root.append(viewport, toolbar);
+  const observer = new ResizeObserver(() => { if (fitting) fit(fitting); });
+  observer.observe(viewport); observer.observe(content); options.observe?.(observer);
+  requestAnimationFrame(() => fit('width'));
+  return root;
+}
+
+function createDocumentFeatures(api) {
+  const {element, urlFor, header, body, toc} = api;
+  const preview = element('div', 'document-preview');
+  preview.id = 'document-preview';
+  preview.setAttribute('role', 'region');
+  preview.setAttribute('aria-label', 'Предпросмотр документа');
+  preview.hidden = true;
+  document.body.append(preview);
+  let previewTimer, leaveTimer, previewAnchor;
+  let viewDocumentKey = null, historyOn = false, selectedRevision = null, historyRequest = 0;
+  let historyToolbar = null, fullMode = false, fullView = null;
+  const sectionViews = new Set();
+  const diagramFields = new Set(['steps', 'alternatives', 'failures', 'exceptions']);
+  let previewSerial = 0, diagramSerial = 0;
+  const diagramObservers = [];
+  function clearDiagrams() { for (const observer of diagramObservers.splice(0)) observer.disconnect(); }
+
+  function hidePreview() {
+    clearTimeout(previewTimer);
+    clearTimeout(leaveTimer);
+    previewSerial += 1;
+    preview.hidden = true;
+    previewAnchor?.removeAttribute('aria-describedby');
+    previewAnchor = null;
+  }
+  function reference(link, doc) {
+    link.dataset.previewDocument = doc.key;
+    return link;
+  }
+  function showPreview(link) {
+    const doc = api.documents().find(item => item.key === link.dataset.previewDocument);
+    if (!doc || !link.isConnected) return;
+    preview.replaceChildren();
+    const heading = element('a', 'preview-heading');
+    heading.href = urlFor({doc: doc.key});
+    heading.append(element('span', 'document-id', doc.data.id), element('strong', '', api.title(doc)));
+    preview.append(heading);
+    const meta = element('div', 'preview-meta');
+    for (const [label, value, className] of [['Статус:', doc.data.status, 'status' + (doc.data.status === 'согласовано' ? ' approved' : '')], ['Область:', doc.data.area, 'area-chip']]) {
+      if (!value) continue;
+      const item = element('span', 'metadata-item');
+      item.append(element('span', 'metadata-label', label), element('span', className, value));
+      item.lastElementChild.title = value;
+      meta.append(item);
+    }
+    preview.append(meta);
+    const excerpt = doc.kind === 'br' ? doc.data.requirements?.[0] : doc.data.goal;
+    if (excerpt) preview.append(element('p', '', excerpt));
+    preview.hidden = false;
+    previewAnchor = link;
+    link.setAttribute('aria-describedby', preview.id);
+    const bounds = link.getBoundingClientRect();
+    const width = preview.getBoundingClientRect().width;
+    preview.style.left = `${Math.max(12, Math.min(innerWidth - width - 12, bounds.left))}px`;
+    const height = preview.getBoundingClientRect().height;
+    const top = bounds.bottom + 10 + height <= innerHeight - 12 ? bounds.bottom + 10 : bounds.top - height - 10;
+    preview.style.top = `${Math.max(12, top)}px`;
+  }
+  function schedulePreview(link) {
+    hidePreview();
+    const serial = previewSerial;
+    previewTimer = setTimeout(() => { if (serial === previewSerial) showPreview(link); }, 650);
+  }
+  document.addEventListener('pointerover', event => {
+    if (event.pointerType === 'touch') return;
+    const link = event.target.closest('a[data-preview-document]');
+    if (link && !link.contains(event.relatedTarget)) schedulePreview(link);
+  });
+  document.addEventListener('pointerout', event => {
+    const link = event.target.closest('a[data-preview-document]');
+    if (link && !link.contains(event.relatedTarget) && document.activeElement !== link) {
+      clearTimeout(previewTimer);
+      leaveTimer = setTimeout(hidePreview, 180);
+    }
+  });
+  document.addEventListener('focusin', event => {
+    const link = event.target.closest('a[data-preview-document]');
+    if (link) schedulePreview(link);
+  });
+  document.addEventListener('focusout', event => {
+    if (event.target.closest('a[data-preview-document]') && !preview.contains(event.relatedTarget)) hidePreview();
+  });
+  preview.addEventListener('pointerenter', () => clearTimeout(leaveTimer));
+  preview.addEventListener('pointerleave', hidePreview);
+  document.addEventListener('click', hidePreview);
+  window.addEventListener('scroll', () => {
+    const focused = document.activeElement?.closest('a[data-preview-document]');
+    hidePreview();
+    if (focused?.isConnected) {
+      const bounds = focused.getBoundingClientRect();
+      if (bounds.top >= 0 && bounds.bottom <= innerHeight) schedulePreview(focused);
+    }
+  }, {passive: true});
+  window.addEventListener('resize', hidePreview);
+  window.addEventListener('keydown', event => { if (event.key === 'Escape') hidePreview(); });
+
+  function sourceLink(doc, path, text, className = '') {
+    const link = element('a', className, text ?? 'Не заполнено');
+    link.href = urlFor({doc: doc.key, section: path.split('.')[0], match: path});
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const field = link.closest('.field-section[data-field]')?.dataset.field || path.split('.')[0];
+      const changed = fullMode || sectionViews.has(field);
+      fullMode = false;
+      sectionViews.delete(field);
+      if (changed) applyPresentation(api.current());
+    });
+    return link;
+  }
+  function connectFlow(container, edges) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'flow-connectors');
+    svg.setAttribute('aria-hidden', 'true');
+    const id = `flow-tip-${++diagramSerial}`;
+    const defs = document.createElementNS(ns, 'defs');
+    const marker = document.createElementNS(ns, 'marker');
+    for (const [key, value] of Object.entries({id, viewBox: '0 0 8 8', refX: '7', refY: '4', markerWidth: '7', markerHeight: '7', orient: 'auto'})) marker.setAttribute(key, value);
+    const tip = document.createElementNS(ns, 'path');
+    tip.setAttribute('d', 'M1 1 7 4 1 7');
+    marker.append(tip); defs.append(marker); svg.append(defs);
+    container.prepend(svg);
+    function draw() {
+      if (!container.isConnected) return;
+      svg.querySelectorAll(':scope>path').forEach(path => path.remove());
+      const base = container.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${base.width} ${base.height}`);
+      for (const [from, to, direction] of edges) {
+        const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+        const side = direction === true && b.left > a.right;
+        const lateral = direction === 'left' || direction === 'right';
+        const x1 = (lateral ? (direction === 'left' ? a.left : a.right) : side ? a.right : a.left + a.width / 2) - base.left;
+        const y1 = (side || lateral ? a.top + a.height / 2 : a.bottom) - base.top;
+        const x2 = (lateral ? (direction === 'left' ? b.right : b.left) : side ? b.left : b.left + b.width / 2) - base.left;
+        const y2 = (side || lateral ? b.top + b.height / 2 : b.top) - base.top;
+        const middle = (y1 + y2) / 2;
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', lateral ? `M${x1} ${y1}H${(x1+x2)/2}V${y2}H${x2}` : side ? `M${x1} ${y1}H${x2}` : `M${x1} ${y1}V${middle}H${x2}V${y2}`);
+        path.setAttribute('marker-end', `url(#${id})`);
+        svg.append(path);
+      }
+    }
+    const observer = new ResizeObserver(draw);
+    observer.observe(container);
+    container.querySelectorAll('.flow-node').forEach(node => observer.observe(node));
+    diagramObservers.push(observer);
+    requestAnimationFrame(draw);
+    return draw;
+  }
+  function flowNode(doc, path, label, value, extra = '') {
+    const node = sourceLink(doc, path, '', `flow-node ${extra}`);
+    const content = element('span', 'node-content');
+    if (label) content.append(element('span', 'flow-label', label));
+    for (const [index, item] of (Array.isArray(value) ? value : [value]).entries()) {
+      const text = element('span', 'flow-text', item ?? 'Не заполнено');
+      text.dataset.searchPath = Array.isArray(value) ? `${path}.${index}` : path;
+      content.append(text);
+    }
+    node.append(content);
+    if (extra.includes('flow-condition')) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const shape = document.createElementNS(ns, 'svg');
+      shape.setAttribute('class', 'decision-outline');
+      shape.setAttribute('viewBox', '0 0 100 100');
+      shape.setAttribute('preserveAspectRatio', 'none');
+      shape.setAttribute('aria-hidden', 'true');
+      const outline = document.createElementNS(ns, 'polygon');
+      outline.setAttribute('points', '50,0.5 99.5,50 50,99.5 0.5,50');
+      shape.append(outline); node.prepend(shape);
+      const observer = new ResizeObserver(() => {
+        const group = node.closest('.flow-branches');
+        const contents = group ? [...group.querySelectorAll('.flow-condition>.node-content')] : [content];
+        const height = Math.max(...contents.map(item => Math.ceil((item.offsetHeight + 14) / .42)));
+        contents.forEach(item => { item.parentElement.style.minHeight = `${height}px`; });
+      });
+      observer.observe(content); diagramObservers.push(observer);
+    }
+    return node;
+  }
+  function transition(doc, path, text, track = false) {
+    const spacer = element('div', 'flow-transition');
+    if (text) {
+      const label = sourceLink(doc, path, text, 'flow-edge-label');
+      if (track) label.dataset.searchPath = path;
+      spacer.append(label);
+    }
+    return spacer;
+  }
+  function drawSectionDiagram(container, doc, field) {
+    container.classList.add('section-diagram');
+    if (field === 'steps') {
+      const flow = element('div', 'scenario-flow');
+      const edges = [];
+      let previous = null;
+      if (doc.data.trigger) {
+        previous = flowNode(doc, 'trigger', '', 'Начало', 'flow-boundary flow-start');
+        previous.title = doc.data.trigger;
+        delete previous.querySelector('.flow-text').dataset.searchPath;
+        flow.append(previous);
+      }
+      for (const [index, step] of (doc.data.steps || []).entries()) {
+        flow.append(transition(doc, `steps.${index}.action`, step.action, true));
+        const response = flowNode(doc, `steps.${index}.response`, 'Система', step.response);
+        flow.append(response);
+        if (previous) edges.push([previous, response, false]);
+        previous = response;
+      }
+      if (doc.data.success?.length) {
+        flow.append(transition(doc, 'success', 'Результат'));
+        const success = flowNode(doc, 'success', 'Завершение', doc.data.success, 'flow-boundary flow-success');
+        flow.append(success);
+        if (previous) edges.push([previous, success, false]);
+      }
+      container.append(flow); connectFlow(flow, edges);
+      return;
+    }
+    const branches = element('div', 'flow-branches');
+    for (const [index, branch] of (doc.data[field] || []).entries()) branches.append(createBranch(doc, field, branch, index).group);
+    container.append(branches);
+  }
+  function branchLocation(doc, value) {
+    const match = /^steps\.(\d+)(?:\.(action|response))?$/.exec(String(value));
+    if (!match || !doc.data.steps?.[Number(match[1])]) return String(value);
+    return `Шаг ${Number(match[1]) + 1} · ${match[2] === 'action' ? 'действие участника' : 'ответ системы'}`;
+  }
+  function createBranch(doc, field, branch, index) {
+    const path = `${field}.${index}`;
+    const group = element('div', `flow-branch ${field === 'failures' ? 'flow-failure' : ''}`);
+    if (branch.at) group.append(sourceLink(doc, `${path}.at`, branchLocation(doc, branch.at), 'flow-branch-at'));
+    const chain = element('div', 'branch-chain');
+    const condition = flowNode(doc, `${path}.condition`, 'Условие', branch.condition, 'flow-condition');
+    chain.append(condition, transition(doc, `${path}.condition`, 'Да'));
+    const edges = [];
+    if (field === 'alternatives') {
+      const behavior = flowNode(doc, `${path}.behavior`, 'Система и участник', branch.behavior);
+      const outcome = flowNode(doc, `${path}.outcome`, 'Завершение ветки', branch.outcome, 'flow-boundary');
+      chain.append(behavior, transition(doc, `${path}.outcome`, ''), outcome);
+      edges.push([condition, behavior, false], [behavior, outcome, false]);
+    } else {
+      const key = field === 'exceptions' ? 'requirement' : 'response';
+      const response = flowNode(doc, `${path}.${key}`, field === 'exceptions' ? 'Требование' : 'Отказ', branch[key], field === 'failures' ? 'flow-boundary' : '');
+      chain.append(response); edges.push([condition, response, false]);
+    }
+    group.append(chain); connectFlow(chain, edges);
+    return {group, condition};
+  }
+  function canvas(content, full = false) {
+    return createDiagramCanvas(element, content, {full, observe: observer => diagramObservers.push(observer)});
+  }
+  function renderSectionDiagram(container, doc, field) {
+    const world = element('div', 'diagram-content section-diagram');
+    world.style.width = '760px';
+    container.append(canvas(world));
+    drawSectionDiagram(world, doc, field);
+  }
+  function clearVisuals() {
+    fullView?.remove(); fullView = null;
+    body.hidden = false;
+    document.body.classList.remove('full-scenario-mode');
+  }
+  function renderFullScenario(doc) {
+    clearVisuals();
+    if (!fullMode || doc.kind !== 'uc') return;
+    body.hidden = true;
+    document.body.classList.add('full-scenario-mode');
+    document.querySelector('.contents').hidden = true;
+    let graphDoc = doc;
+    if (historyOn && selectedRevision) graphDoc = {...doc, data: mergeDiffValue(selectedRevision.data, doc.data, true, true)};
+    const world = element('div', 'diagram-content full-flow-graph');
+    for (const [label, lane] of [['Альтернативы', 'left'], ['Основной сценарий', 'main'], ['Отказы', 'right']]) {
+      const heading = element('div', `full-lane-title full-lane-${lane}`, label); world.append(heading);
+    }
+    const main = element('div', 'full-main-flow'); world.append(main);
+    drawSectionDiagram(main, graphDoc, 'steps');
+    const sideGroups = {left: [], right: []}, edges = [];
+    for (const [field, side] of [['alternatives', 'left'], ['failures', 'right']]) {
+      for (const [index, branch] of (graphDoc.data[field] || []).entries()) {
+        const entry = createBranch(graphDoc, field, branch, index);
+        entry.group.classList.add('full-side-branch', `full-side-${side}`);
+        world.append(entry.group);
+        const ref = /^steps\.(\d+)(?:\.(action|response))?$/.exec(String(branch.at));
+        const path = ref ? `steps.${ref[1]}.${ref[2] || 'response'}` : null;
+        const source = path ? [...main.querySelectorAll('[data-search-path]')].find(node => node.dataset.searchPath === path) : null;
+        entry.source = source?.closest('.flow-node') || source;
+        if (entry.source) edges.push([entry.source, entry.condition, side]);
+        sideGroups[side].push(entry);
+      }
+    }
+    if (historyOn && selectedRevision) {
+      for (const field of ['steps', 'alternatives', 'failures', 'success']) highlightUnified(world, selectedRevision.data[field], doc.data[field], field, field in selectedRevision.data, field in doc.data);
+      world.classList.add('diff-unified');
+    }
+    fullView = element('div', 'full-scenario-view');
+    fullView.append(canvas(world, true)); header.after(fullView);
+    let drawEdges = () => {};
+    function layout() {
+      if (!world.isConnected) return;
+      const base = world.getBoundingClientRect();
+      const scale = base.width / world.offsetWidth || 1;
+      let height = main.offsetHeight + 80;
+      for (const side of ['left', 'right']) {
+        let bottom = 40;
+        for (const entry of sideGroups[side]) {
+          const source = entry.source?.getBoundingClientRect();
+          const desired = source ? (source.top - base.top + source.height / 2) / scale - entry.condition.offsetHeight / 2 : main.offsetHeight + 80;
+          const top = Math.max(40, desired, bottom);
+          entry.group.style.top = `${top}px`;
+          bottom = top + entry.group.offsetHeight + 48; height = Math.max(height, bottom);
+        }
+      }
+      world.style.height = `${height}px`;
+      requestAnimationFrame(drawEdges);
+    }
+    const observer = new ResizeObserver(layout);
+    observer.observe(main);
+    for (const entries of Object.values(sideGroups)) entries.forEach(entry => observer.observe(entry.group));
+    diagramObservers.push(observer);
+    drawEdges = connectFlow(world, edges); requestAnimationFrame(layout);
+  }
+
+  function renderConnections(doc) {
+    const ownRecords = api.records(doc).filter(record => record.field !== 'id');
+    const outgoing = new Set(ownRecords.flatMap(record => referencedIds(record.value)));
+    const connected = api.documents().filter(other => other.key !== doc.key && (outgoing.has(other.data.id) || api.records(other).some(record => record.field !== 'id' && referencedIds(record.value).includes(doc.data.id))));
+    const unresolved = [...outgoing].filter(id => id !== doc.data.id && !api.documents().some(other => other.data.id === id));
+    const explicitFields = ['related_rules', 'business_rules'].filter(key => key in doc.data);
+    if (!connected.length && !unresolved.length && !explicitFields.length) return;
+    const section = element('section', 'field-section connections');
+    section.id = 'field-connections';
+    for (const key of [...explicitFields, 'backlinks']) {
+      const alias = element('span', 'section-alias');
+      alias.id = `field-${key}`;
+      section.append(alias);
+    }
+    const heading = element('div', 'field-heading');
+    heading.append(element('h2', '', 'Связанные документы'), element('span', 'backlink-count', String(connected.length + unresolved.length)));
+    section.append(heading);
+    const list = element('ul', 'connection-list');
+    for (const other of connected.sort((a, b) => a.data.id.localeCompare(b.data.id, 'ru', {numeric: true}))) {
+      const row = element('li');
+      const link = reference(element('a', 'connection-link'), other);
+      link.href = urlFor({doc: other.key});
+      const identifier = element('span', 'reference-link');
+      api.highlight(identifier, other.data.id, api.terms());
+      link.append(identifier);
+      link.setAttribute('aria-label', other.data.id);
+      row.append(link);
+      for (const record of ownRecords.filter(record => explicitFields.includes(record.field) && record.value === other.data.id)) {
+        const alias = element('span', 'reference-source');
+        alias.setAttribute('aria-hidden', 'true');
+        alias.dataset.searchPath = record.path;
+        api.highlight(alias, other.data.id, api.terms());
+        row.append(alias);
+      }
+      list.append(row);
+    }
+    for (const id of unresolved) {
+      const row = element('li', 'unresolved-reference', `${id} · документ не найден`);
+      list.append(row);
+    }
+    if (list.childElementCount) section.append(list);
+    else section.append(element('p', '', explicitFields.some(key => doc.data[key] === null) ? 'Не заполнено' : 'Нет'));
+    body.append(section);
+    const link = element('a', 'toc-link', 'Связанные документы');
+    link.href = urlFor({doc: doc.key, section: 'connections'});
+    link.dataset.section = 'connections';
+    toc.append(link);
+  }
+  function referencedIds(text) {
+    return String(text).match(/(?<![\w-])(?:BR|UC)-(?:EXAMPLE-)?\d+(?![\w-])/g) || [];
+  }
+  function appendReferences(container, value, terms) {
+    const text = String(value);
+    const regex = /(?<![\w-])(?:BR|UC)-(?:EXAMPLE-)?\d+(?![\w-])/g;
+    let position = 0;
+    for (const match of text.matchAll(regex)) {
+      api.highlight(container, text.slice(position, match.index), terms);
+      const doc = api.documents().find(item => item.data.id === match[0]);
+      if (doc && doc.key !== api.current()?.key) {
+        const link = reference(element('a', 'inline-reference'), doc);
+        link.href = urlFor({doc: doc.key});
+        api.highlight(link, match[0], terms);
+        container.append(link);
+      } else api.highlight(container, match[0], terms);
+      position = match.index + match[0].length;
+    }
+    api.highlight(container, text.slice(position), terms);
+  }
+
+  function flattened(value, path = '', result = new Map()) {
+    if (Array.isArray(value) && value.length) value.forEach((entry, index) => flattened(entry, path ? `${path}.${index}` : String(index), result));
+    else if (value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length) {
+      for (const [key, nested] of Object.entries(value)) flattened(nested, path ? `${path}.${key}` : key, result);
+    } else result.set(path, value);
+    return result;
+  }
+  function displayValue(value, exists) {
+    if (!exists) return 'Поле отсутствует';
+    if (value === null) return 'Не заполнено';
+    if (Array.isArray(value)) return 'Нет';
+    if (typeof value === 'object') return JSON.stringify(value);
+    return String(value);
+  }
+  function characterDiff(before, after, left, right) {
+    for (const chunk of diffCharacters(before, after)) {
+      if (chunk.type === 'equal') { left.append(document.createTextNode(chunk.text)); right.append(document.createTextNode(chunk.text)); }
+      else if (chunk.type === 'delete') left.append(element('del', '', chunk.text));
+      else right.append(element('ins', '', chunk.text));
+    }
+  }
+  function pathNodes(container, path) {
+    return [container, ...container.querySelectorAll('[data-search-path]')].filter(node => node.dataset.searchPath === path);
+  }
+  function mergeDiffValue(before, after, hasBefore, hasAfter) {
+    if (!hasAfter) return structuredClone(before);
+    if (Array.isArray(before) && Array.isArray(after)) {
+      return Array.from({length: Math.max(before.length, after.length)}, (_, index) => mergeDiffValue(before[index], after[index], index < before.length, index < after.length));
+    }
+    if (hasBefore && before && after && typeof before === 'object' && typeof after === 'object' && !Array.isArray(before) && !Array.isArray(after)) {
+      const merged = {};
+      for (const key of new Set([...Object.keys(after), ...Object.keys(before)])) merged[key] = mergeDiffValue(before[key], after[key], key in before, key in after);
+      return merged;
+    }
+    return structuredClone(after);
+  }
+  function highlightUnified(container, beforeValue, afterValue, field, hasBefore, hasAfter) {
+    const before = hasBefore ? flattened(beforeValue, field) : new Map();
+    const after = hasAfter ? flattened(afterValue, field) : new Map();
+    for (const path of new Set([...before.keys(), ...after.keys()])) {
+      if (JSON.stringify(before.get(path)) === JSON.stringify(after.get(path)) && before.has(path) === after.has(path)) continue;
+      const nodes = pathNodes(container, path);
+      const oldText = path.endsWith('.at') && before.has(path) ? branchLocation({...api.current(), data: selectedRevision.data}, before.get(path)) : displayValue(before.get(path), before.has(path));
+      const newText = path.endsWith('.at') && after.has(path) ? branchLocation(api.current(), after.get(path)) : displayValue(after.get(path), after.has(path));
+      if (!nodes.length && before.has(path) && !after.has(path)) {
+        const line = element('div', 'diff-line diff-before');
+        line.append(element('del', '', oldText)); container.prepend(line);
+      }
+      for (const node of nodes) {
+        const pair = element('span', 'diff-line-pair');
+        const left = element('span', 'diff-line diff-before');
+        const right = element('span', 'diff-line diff-after');
+        if (before.has(path) && after.has(path)) characterDiff(oldText, newText, left, right);
+        else if (before.has(path)) left.append(element('del', '', oldText));
+        else right.append(element('ins', '', newText));
+        if (before.has(path)) pair.append(left);
+        if (after.has(path)) pair.append(right);
+        node.replaceChildren(pair);
+        if (!after.has(path)) node.dataset.searchPath = `before:${path}`;
+      }
+    }
+  }
+  function renderVersionValue(container, doc, field, exists, diagrams) {
+    if (!exists) { container.append(element('p', 'missing-field', 'Поле отсутствует')); return; }
+    const value = doc.data[field];
+    if (diagrams && Array.isArray(value) && value.length) renderSectionDiagram(container, doc, field);
+    else {
+      const property = api.schemas()[doc.kind].properties[field];
+      if (property) api.renderValue(container, value, property, field);
+      else container.append(element('p', '', displayValue(value, true)));
+      if (!container.querySelector('[data-search-path]') && container.firstElementChild) container.firstElementChild.dataset.searchPath = field;
+    }
+  }
+  function alignedArrayComparison(container, doc, field, before, after) {
+    const schema = api.schemas()[doc.kind].properties[field];
+    let list;
+    for (const pair of alignSequence(before, after)) {
+      const hasAfter = pair.after !== null, hasBefore = pair.before !== null;
+      const index = hasAfter ? pair.after : `removed-${pair.before}`;
+      const value = hasAfter ? after[pair.after] : before[pair.before];
+      const temp = element('div'); api.renderValue(temp, [value], schema, field);
+      const sourceList = temp.firstElementChild, row = sourceList.firstElementChild;
+      if (!list) { list = sourceList.cloneNode(false); container.append(list); }
+      for (const node of row.querySelectorAll('[data-search-path]')) node.dataset.searchPath = node.dataset.searchPath.replace(`${field}.0`, `${field}.${index}`);
+      if (row.dataset.searchPath) row.dataset.searchPath = `${field}.${index}`;
+      list.append(row);
+      highlightUnified(row, hasBefore ? before[pair.before] : undefined, hasAfter ? after[pair.after] : undefined, `${field}.${index}`, hasBefore, hasAfter);
+    }
+  }
+  function fieldComparison(doc, field, diagrams) {
+    const old = selectedRevision.data;
+    const comparison = element('div', 'inline-field-diff diff-unified');
+    if (!diagrams && Array.isArray(old[field]) && Array.isArray(doc.data[field])) {
+      alignedArrayComparison(comparison, doc, field, old[field], doc.data[field]);
+      return comparison;
+    }
+    const merged = {...doc.data};
+    for (const key of new Set([field, ...(diagrams && field === 'steps' ? ['trigger', 'success'] : [])])) merged[key] = mergeDiffValue(old[key], doc.data[key], key in old, key in doc.data);
+    renderVersionValue(comparison, {...doc, data: merged}, field, field in old || field in doc.data, diagrams);
+    highlightUnified(comparison, old[field], doc.data[field], field, field in old, field in doc.data);
+    if (diagrams && field === 'steps') {
+      for (const context of ['trigger', 'success']) highlightUnified(comparison, old[context], doc.data[context], context, context in old, context in doc.data);
+    }
+    return comparison;
+  }
+  function applyPresentation(doc) {
+    clearVisuals();
+    clearDiagrams();
+    body.querySelectorAll('.section-diagram,.inline-field-diff,.removed-field').forEach(node => node.remove());
+    header.querySelectorAll('.metadata-inline-diff').forEach(node => node.remove());
+    body.querySelectorAll('.field-content').forEach(node => { node.hidden = false; });
+    if (historyOn && selectedRevision) {
+      for (const field of Object.keys(selectedRevision.data)) {
+        if (field in doc.data || ['id', 'title', 'status', 'area', 'related_rules', 'business_rules'].includes(field)) continue;
+        const section = element('section', 'field-section removed-field');
+        section.id = `field-${field}`; section.dataset.field = field;
+        const heading = element('div', 'field-heading');
+        heading.append(element('h2', '', api.schemas()[doc.kind].properties[field]?.title || field));
+        section.append(heading, element('div', 'field-content'));
+        body.insertBefore(section, body.querySelector('.connections'));
+      }
+    }
+    for (const section of body.querySelectorAll('.field-section[data-field]')) {
+      const field = section.dataset.field;
+      const diagram = sectionViews.has(field) && diagramFields.has(field);
+      const changed = historyOn && selectedRevision && (JSON.stringify(selectedRevision.data[field]) !== JSON.stringify(doc.data[field]) || (diagram && field === 'steps' && ['trigger', 'success'].some(key => JSON.stringify(selectedRevision.data[key]) !== JSON.stringify(doc.data[key]))));
+      if (changed) {
+        section.querySelector('.field-content').hidden = true;
+        section.append(fieldComparison(doc, field, diagram));
+      } else if (diagram && doc.data[field]?.length) {
+        section.querySelector('.field-content').hidden = true;
+        const view = element('div', 'section-diagram');
+        section.append(view); renderSectionDiagram(view, doc, field);
+      }
+    }
+    if (historyOn && selectedRevision) {
+      for (const field of ['id', 'title', 'status', 'area']) {
+        if (JSON.stringify(selectedRevision.data[field]) === JSON.stringify(doc.data[field])) continue;
+        const group = element('div', 'metadata-inline-diff');
+        group.append(element('h3', '', api.schemas()[doc.kind].properties[field].title), fieldComparison(doc, field, false));
+        header.append(group);
+      }
+      const connections = body.querySelector('.connections');
+      for (const field of ['related_rules', 'business_rules']) {
+        if (!connections || JSON.stringify(selectedRevision.data[field]) === JSON.stringify(doc.data[field])) continue;
+        connections.append(fieldComparison(doc, field, false));
+      }
+    }
+    header.querySelector('[data-mode=history]')?.setAttribute('aria-pressed', String(historyOn));
+    header.querySelector('[data-mode=full]')?.setAttribute('aria-pressed', String(fullMode));
+    for (const button of body.querySelectorAll('.section-view-button')) button.setAttribute('aria-pressed', String(sectionViews.has(button.dataset.field)));
+    document.querySelector('.contents').hidden = !toc.childElementCount;
+    renderFullScenario(doc);
+    requestAnimationFrame(api.layout);
+  }
+  function iconButton(title, kind) {
+    const button = element('button', 'icon-button view-button');
+    button.type = 'button'; button.title = title; button.setAttribute('aria-label', title);
+    button.setAttribute('aria-pressed', 'false');
+    const ns = 'http://www.w3.org/2000/svg';
+    const icon = document.createElementNS(ns, 'svg');
+    icon.setAttribute('viewBox', '0 0 20 20'); icon.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', kind === 'diagram' ? 'M7 2.5h6v4H7zM2 13.5h6v4H2zM12 13.5h6v4h-6zM10 6.5V10M5 13.5V10h10v3.5' : 'M6 5.5v9M14 5.5v3a3 3 0 0 1-3 3H6M8 3.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM8 16.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM16 3.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z');
+    icon.append(path); button.append(icon);
+    return button;
+  }
+  async function loadHistory(doc) {
+    const request = ++historyRequest;
+    historyToolbar.replaceChildren(element('span', 'history-status', 'История…'));
+    try {
+      let revisions;
+      if (api.live()) {
+        const response = await fetch('/__history?' + new URLSearchParams({doc: doc.key}), {cache: 'no-store'});
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || 'Не удалось прочитать историю');
+        revisions = payload.revisions;
+      } else revisions = api.histories()[doc.key] || [];
+      if (request !== historyRequest || !historyOn || api.current()?.key !== doc.key) return;
+      const initial = revisions.find(revision => JSON.stringify(revision.data) !== JSON.stringify(api.current().data)) || revisions[0] || null;
+      selectedRevision = initial;
+      historyToolbar.replaceChildren();
+      if (!revisions.length) historyToolbar.append(element('span', 'history-status', 'Истории пока нет'));
+      else {
+        const picker = element('details', 'revision-picker');
+        const summary = element('summary');
+        const choices = element('div', 'revision-choices');
+        function select(revision) {
+          selectedRevision = revision;
+          summary.textContent = `${revision.hash.slice(0, 7)} · ${new Date(revision.date).toLocaleString('ru-RU')} · ${revision.subject}`;
+          picker.open = false; applyPresentation(api.current());
+        }
+        for (const revision of revisions) {
+          const button = element('button', '', `${revision.hash.slice(0, 7)} · ${revision.subject}`);
+          button.type = 'button'; button.addEventListener('click', () => select(revision)); choices.append(button);
+        }
+        picker.append(summary, choices); historyToolbar.append(picker); select(initial);
+      }
+      applyPresentation(api.current());
+    } catch (error) {
+      if (request === historyRequest && historyOn) historyToolbar.replaceChildren(element('span', 'history-status', error.message));
+    }
+  }
+  function render(doc) {
+    hidePreview(); clearDiagrams();
+    const same = viewDocumentKey === doc.key;
+    if (!same) { sectionViews.clear(); fullMode = false; historyOn = false; selectedRevision = null; historyRequest++; }
+    viewDocumentKey = doc.key;
+    renderConnections(doc);
+    const fields = [...diagramFields].filter(field => Array.isArray(doc.data[field]) && doc.data[field].length);
+    for (const field of fields) {
+      const heading = body.querySelector(`#field-${field}>.field-heading`);
+      if (!heading) continue;
+      const button = iconButton(`Схема: ${api.schemas()[doc.kind].properties[field].title}`, 'diagram');
+      button.classList.add('section-view-button'); button.dataset.field = field;
+      button.addEventListener('click', () => {
+        if (sectionViews.has(field)) sectionViews.delete(field); else sectionViews.add(field);
+        applyPresentation(api.current());
+      });
+      heading.append(button);
+    }
+    const controls = element('div', 'document-views');
+    if (doc.kind === 'uc' && doc.data.steps?.length) {
+      const full = iconButton('Сценарий целиком', 'diagram'); full.dataset.mode = 'full';
+      full.addEventListener('click', () => { fullMode = !fullMode; window.scrollTo({top: 0, behavior: 'instant'}); applyPresentation(api.current()); });
+      controls.append(full);
+    }
+    const history = iconButton('Изменения', 'history'); history.dataset.mode = 'history';
+    history.addEventListener('click', () => {
+      historyOn = !historyOn; historyToolbar.hidden = !historyOn;
+      if (historyOn) loadHistory(api.current()); else { historyRequest++; selectedRevision = null; historyToolbar.replaceChildren(); }
+      applyPresentation(api.current());
+    });
+    controls.append(history);
+    (header.querySelector('.document-title-row') || header).append(controls);
+    historyToolbar = element('div', 'history-toolbar'); historyToolbar.hidden = !historyOn;
+    header.append(historyToolbar);
+    applyPresentation(doc);
+    if (historyOn) loadHistory(doc);
+  }
+  return {render, reference, appendReferences, hidePreview, clearVisuals};
+}
+
+(() => {
+  'use strict';
+  let {schemas, documents, live, histories = {}} = JSON.parse(document.getElementById('document-data').textContent);
+  const navigation = document.getElementById('navigation');
+  const header = document.getElementById('document-header');
+  const body = document.getElementById('document-body');
+  const toc = document.getElementById('toc');
+  const sidebar = document.getElementById('sidebar');
+  const searchButton = document.getElementById('search-button');
+  const searchDialog = document.getElementById('search-dialog');
+  const searchInput = document.getElementById('search-input');
+  const searchResults = document.getElementById('search-results');
+  const clearSearch = document.getElementById('clear-search');
+  const searchSummary = document.getElementById('search-summary');
+  const sortButton = document.getElementById('sort-button');
+  const sortMenu = document.getElementById('sort-menu');
+  const refreshButton = document.getElementById('refresh-button');
+  const updateStatus = document.getElementById('update-status');
+  const resizer = document.getElementById('sidebar-resizer');
+  const metadataKeys = new Set(['id', 'title', 'status', 'area']);
+  const collator = new Intl.Collator('ru', {numeric: true, sensitivity: 'base'});
+  const expandedGroups = new Map();
+  const typeNames = {br: 'business-rules', uc: 'use-cases'};
+  const collectionNames = {all: 'Docs', examples: 'examples', documents: 'Docs'};
+  let currentDocument = null;
+  let sortKey = 'id';
+  let normalWidth = 250;
+  let framePending = false;
+  let etag = null;
+  let refreshing = false;
+  let updatedAt = Date.now();
+  let refreshError = null;
+  let renderedQuery = '';
+  let activeTerms = [];
+
+  const features = createDocumentFeatures({layout: positionPageControls, renderValue, element, urlFor, header, body, toc, documents: () => documents, schemas: () => schemas, current: () => currentDocument, title: documentTitle, records: textRecords, highlight: appendHighlighted, live: () => live, histories: () => histories, terms: () => activeTerms});
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function urlFor(params) {
+    return '#' + new URLSearchParams(params).toString();
+  }
+
+  function navigationDepth() {
+    return history.state?.docsNavigationDepth ?? 0;
+  }
+
+  function pushRoute(url) {
+    history.replaceState({...history.state, docsScrollY: window.scrollY}, '', location.href);
+    history.pushState({docsNavigationDepth: navigationDepth() + 1}, '', url);
+  }
+
+  function documentTitle(doc) {
+    return doc.data.title ?? doc.data.id;
+  }
+
+  function compareDocuments(a, b) {
+    const av = sortKey === 'title' ? documentTitle(a) : a.data[sortKey] ?? '';
+    const bv = sortKey === 'title' ? documentTitle(b) : b.data[sortKey] ?? '';
+    return collator.compare(av, bv) || collator.compare(a.data.id, b.data.id);
+  }
+
+  function group(label, key, count) {
+    const details = element('details');
+    details.open = expandedGroups.get(key) ?? true;
+    const summary = element('summary');
+    const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    chevron.setAttribute('viewBox', '0 0 16 16');
+    chevron.setAttribute('class', 'nav-chevron');
+    chevron.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M6 3.5 10 8 6 12.5');
+    chevron.append(path);
+    summary.append(chevron, element('span', 'nav-group-label', label));
+    summary.title = label;
+    summary.append(element('span', 'nav-count', String(count)));
+    details.append(summary);
+    details.addEventListener('toggle', () => {
+      if (details.isConnected) expandedGroups.set(key, details.open);
+    });
+    const children = element('div', 'nav-children');
+    details.append(children);
+    return {details, children};
+  }
+
+  function appendDocument(container, doc) {
+    const link = element('a', 'document-link');
+    link.href = urlFor({doc: doc.key});
+    link.title = `${doc.data.id} — ${documentTitle(doc)}`;
+    if (currentDocument?.key === doc.key) link.setAttribute('aria-current', 'page');
+    link.append(element('span', 'link-id', doc.data.id));
+    if ('title' in doc.data) link.append(element('span', 'link-title', doc.data.title ?? 'Не заполнено'));
+    container.append(link);
+  }
+
+  function renderNavigation() {
+    navigation.replaceChildren();
+    const root = {folders: new Map(), docs: []};
+    for (const name of ['business-rules', 'use-cases', 'examples']) root.folders.set(name, {folders: new Map(), docs: []});
+    for (const doc of documents) {
+      let node = root;
+      for (const folder of doc.key.split('/').slice(0, -1)) {
+        if (!node.folders.has(folder)) node.folders.set(folder, {folders: new Map(), docs: []});
+        node = node.folders.get(folder);
+      }
+      node.docs.push(doc);
+    }
+    function count(node) { return node.docs.length + [...node.folders.values()].reduce((sum, child) => sum + count(child), 0); }
+    function render(node, parent, prefix) {
+      for (const [name, child] of node.folders) {
+        const path = prefix ? `${prefix}/${name}` : name;
+        const folder = group(name, path, count(child));
+        parent.append(folder.details);
+        render(child, folder.children, path);
+      }
+      const entries = [...node.docs].sort(compareDocuments);
+      if (['area', 'status'].includes(sortKey)) {
+        const groups = new Map();
+        for (const doc of entries) {
+          const label = doc.data[sortKey] ?? (sortKey === 'area' ? 'Без области' : 'Без статуса');
+          if (!groups.has(label)) groups.set(label, []);
+          groups.get(label).push(doc);
+        }
+        for (const [label, docs] of groups) {
+          const inner = group(label, `${prefix}-${sortKey}-${label}`, docs.length);
+          parent.append(inner.details);
+          docs.forEach(doc => appendDocument(inner.children, doc));
+        }
+      } else entries.forEach(doc => appendDocument(parent, doc));
+    }
+    render(root, navigation, '');
+  }
+
+  function renderValue(container, value, schema, path) {
+    if (value === null) {
+      container.append(element('p', '', 'Не заполнено'));
+      return;
+    }
+    if (Array.isArray(value)) {
+      if (!value.length) {
+        container.append(element('p', '', 'Нет'));
+        return;
+      }
+      const structured = schema.items.type === 'object';
+      const references = path === 'related_rules' || path === 'business_rules';
+      const ordered = structured || path === 'requirements';
+      const list = element(ordered ? 'ol' : 'ul', structured ? 'structured-list' : references ? 'reference-list' : 'text-list');
+      for (const [index, item] of value.entries()) {
+        const row = element('li');
+        if (structured) {
+          const fields = element('dl', 'record-fields');
+          for (const [key, nestedValue] of Object.entries(item)) {
+            const property = schema.items.properties[key];
+            const field = element('div', 'record-field');
+            const label = element('dt', '', property.title);
+            const description = element('dd');
+            renderValue(description, nestedValue, property, `${path}.${index}.${key}`);
+            field.append(label, description);
+            fields.append(field);
+          }
+          row.append(fields);
+        } else {
+          row.dataset.searchPath = `${path}.${index}`;
+          const referenced = references && documents.find(doc => doc.data.id === item);
+          if (referenced) {
+            const link = element('a', 'reference-link');
+            link.href = urlFor({doc: referenced.key});
+            features.reference(link, referenced);
+            appendHighlighted(link, String(item), activeTerms);
+            row.append(link);
+          } else {
+            features.appendReferences(row, String(item), activeTerms);
+          }
+        }
+        list.append(row);
+      }
+      container.append(list);
+      return;
+    }
+    const paragraph = element('p');
+    paragraph.dataset.searchPath = path;
+    const stepRef = path.endsWith('.at') && /^steps\.(\d+)(?:\.(action|response))?$/.exec(String(value));
+    if (stepRef && currentDocument?.data.steps?.[Number(stepRef[1])]) {
+      const link = element('a', 'inline-reference', `Шаг ${Number(stepRef[1]) + 1} · ${stepRef[2] === 'action' ? 'действие участника' : 'ответ системы'}`);
+      link.href = urlFor({doc: currentDocument.key, section: 'steps', match: String(value)}); paragraph.append(link);
+    } else features.appendReferences(paragraph, String(value), activeTerms);
+    container.append(paragraph);
+  }
+
+  function breadcrumb(parts) {
+    const nav = element('nav', 'breadcrumb');
+    nav.setAttribute('aria-label', 'Путь документа');
+    for (const [index, part] of parts.entries()) {
+      if (index) nav.append(element('span', 'divider', '/'));
+      const link = element('a', '', part.label);
+      link.href = urlFor(part.params);
+      if (part.current) link.setAttribute('aria-current', 'page');
+      nav.append(link);
+    }
+    return nav;
+  }
+
+  function pathParts(path, isFile = false) {
+    const parts = [{label: 'Docs', params: {folder: ''}}];
+    const segments = path.split('/').filter(Boolean);
+    segments.forEach((label, index) => {
+      const value = segments.slice(0, index + 1).join('/');
+      parts.push({label, params: isFile && index === segments.length - 1 ? {doc: value} : {folder: value}});
+    });
+    parts.at(-1).current = true;
+    return parts;
+  }
+
+  function clearContent() {
+    features.hidePreview();
+    features.clearVisuals();
+    header.replaceChildren();
+    body.replaceChildren();
+    toc.replaceChildren();
+  }
+
+  function renderDocument(doc) {
+    currentDocument = doc;
+    const schema = schemas[doc.kind];
+    document.title = `${documentTitle(doc)} · Docs`;
+    clearContent();
+    header.append(breadcrumb(pathParts(doc.key, true)));
+    const identifier = element('div', 'document-id');
+    identifier.id = 'field-id';
+    appendHighlighted(identifier, doc.data.id, activeTerms);
+    header.append(identifier);
+    if ('title' in doc.data) {
+      const title = element('h1');
+      title.id = 'field-title';
+      appendHighlighted(title, doc.data.title ?? 'Не заполнено', activeTerms);
+      const titleRow = element('div', 'document-title-row');
+      titleRow.append(title);
+      header.append(titleRow);
+    }
+    const metadata = element('div', 'metadata');
+    if ('status' in doc.data) {
+      const statusClass = doc.data.status === 'согласовано' ? 'approved' : '';
+      const status = element('span', `status ${statusClass}`);
+      status.id = 'field-status';
+      appendHighlighted(status, doc.data.status ?? 'Не заполнено', activeTerms);
+      const item = element('span', 'metadata-item');
+      item.append(element('span', 'metadata-label', 'Статус:'), status);
+      metadata.append(item);
+    }
+    if ('area' in doc.data) {
+      const area = element('span', 'metadata-area');
+      area.append(element('span', 'metadata-label', 'Область:'));
+      const areaValue = element('span', 'area-chip');
+      areaValue.id = 'field-area';
+      appendHighlighted(areaValue, doc.data.area ?? 'Не заполнено', activeTerms);
+      area.append(areaValue);
+      metadata.append(area);
+    }
+    if (metadata.childElementCount) header.append(metadata);
+    for (const [key, value] of Object.entries(doc.data)) {
+      if (metadataKeys.has(key) || ['related_rules', 'business_rules'].includes(key)) continue;
+      const property = schema.properties[key];
+      const section = element('section', 'field-section');
+      section.id = `field-${key}`;
+      section.dataset.field = key;
+      const heading = element('div', 'field-heading');
+      heading.append(element('h2', '', property.title));
+      section.append(heading);
+      const content = element('div', 'field-content');
+      renderValue(content, value, property, key);
+      section.append(content);
+      body.append(section);
+      const link = element('a', 'toc-link', property.title);
+      link.href = urlFor({doc: doc.key, section: key, ...(renderedQuery ? {q: renderedQuery} : {})});
+      link.dataset.section = key;
+      toc.append(link);
+    }
+    features.render(doc);
+    renderNavigation();
+    markCurrentSection();
+  }
+
+  function renderCollection(folder = '') {
+    currentDocument = null;
+    clearContent();
+    document.querySelector('.contents').hidden = true;
+    const title = folder.split('/').at(-1) || 'Docs';
+    document.title = `${title} · Docs`;
+    header.append(breadcrumb(pathParts(folder)));
+    header.append(element('h1', '', title));
+    const items = documents.filter(doc => !folder || doc.key.startsWith(folder + '/')).sort(compareDocuments);
+    const list = element('ul', 'collection-list');
+    for (const doc of items) {
+      const item = element('li');
+      const link = element('a');
+      link.href = urlFor({doc: doc.key});
+      link.append(element('span', 'collection-id', doc.data.id));
+      if ('title' in doc.data) link.append(element('span', 'collection-title', doc.data.title ?? 'Не заполнено'));
+      item.append(link);
+      list.append(item);
+    }
+    body.append(items.length ? list : element('p', 'empty-state', 'Документов пока нет'));
+    renderNavigation();
+  }
+
+  function markCurrentSection() {
+    const sections = [...body.querySelectorAll('.field-section')];
+    if (!sections.length) return;
+    let active = sections[0].id.slice(6);
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= 125) active = section.id.slice(6);
+    }
+    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3) active = sections.at(-1).id.slice(6);
+    for (const link of toc.querySelectorAll('a')) {
+      if (link.dataset.section === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  function route(forceRender = false) {
+    const back = document.querySelector('.back-button');
+    if (back) {
+      back.disabled = navigationDepth() === 0;
+      back.hidden = back.disabled;
+    }
+    const params = new URLSearchParams(location.hash.slice(1));
+    const query = params.get('q') || '';
+    const queryChanged = query !== renderedQuery;
+    renderedQuery = query;
+    activeTerms = searchTerms(query);
+    if (params.has('folder') || params.has('collection') || params.has('kind')) {
+      renderCollection(params.get('folder') ?? (params.get('collection') === 'examples' ? 'examples' : typeNames[params.get('kind')] || ''));
+      if (!forceRender) window.scrollTo({top: history.state?.docsScrollY ?? 0, behavior: 'instant'});
+      return;
+    }
+    const requested = params.get('doc');
+    const doc = documents.find(entry => entry.key === requested) || documents[0];
+    if (doc && requested && requested !== doc.key) history.replaceState(history.state, '', urlFor({doc: doc.key}));
+    if (!doc) {
+      renderCollection('');
+      return;
+    }
+    const changed = currentDocument?.key !== doc.key;
+    if (changed || forceRender || queryChanged) renderDocument(doc);
+    if (forceRender) return;
+    const section = params.get('section');
+    const match = params.get('match');
+    const matchedNode = match ? [...body.querySelectorAll('[data-search-path]')].find(node => node.dataset.searchPath === match && node.getClientRects().length) : null;
+    const sectionNode = section ? document.getElementById(`field-${section}`) : null;
+    const target = match ? (matchedNode || sectionNode)?.querySelector('mark') || matchedNode || sectionNode : sectionNode;
+    if (target) {
+      document.querySelectorAll('.source-target').forEach(node => node.classList.remove('source-target'));
+      if (match) {
+        const spotlight = target.closest('.record-field,.text-list>li,.flow-node') || target;
+        spotlight.classList.add('source-target');
+        spotlight.setAttribute('tabindex', '-1'); spotlight.focus({preventScroll: true});
+        setTimeout(() => spotlight.classList.remove('source-target'), 5500);
+      }
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({behavior: changed || reduced ? 'instant' : 'smooth', block: match ? 'center' : 'start'});
+    } else {
+      window.scrollTo({top: history.state?.docsScrollY ?? 0, behavior: 'instant'});
+    }
+  }
+
+  function foldText(text) {
+    return String(text).normalize('NFC').toLocaleLowerCase('ru').replaceAll('ё', 'е');
+  }
+
+  function searchTerms(query) {
+    return [...new Set(foldText(query).trim().split(/\s+/).filter(Boolean))];
+  }
+
+  function matchRanges(text, terms) {
+    const original = String(text).normalize('NFC');
+    const folded = foldText(original);
+    const positions = [];
+    if (folded.length !== original.length) {
+      let offset = 0;
+      for (const character of original) {
+        const normalized = foldText(character);
+        for (let index = 0; index < normalized.length; index += 1) {
+          positions.push([offset, offset + character.length]);
+        }
+        offset += character.length;
+      }
+    }
+    const ranges = [];
+    for (const term of terms) {
+      let start = folded.indexOf(term);
+      while (start !== -1) {
+        const end = start + term.length;
+        ranges.push(positions.length ? [positions[start][0], positions[end - 1][1]] : [start, end]);
+        start = folded.indexOf(term, start + term.length);
+      }
+    }
+    ranges.sort((a, b) => a[0] - b[0]);
+    const merged = [];
+    for (const range of ranges) {
+      const previous = merged.at(-1);
+      if (previous && range[0] <= previous[1]) previous[1] = Math.max(previous[1], range[1]);
+      else merged.push([...range]);
+    }
+    return merged;
+  }
+
+  function appendHighlighted(container, value, terms) {
+    const text = String(value).normalize('NFC');
+    let position = 0;
+    for (const [start, end] of matchRanges(text, terms)) {
+      container.append(document.createTextNode(text.slice(position, start)));
+      container.append(element('mark', '', text.slice(start, end)));
+      position = end;
+    }
+    container.append(document.createTextNode(text.slice(position)));
+  }
+
+  function textRecords(doc) {
+    const records = [];
+    function collect(value, field, label, property, path) {
+      if (value === null) return;
+      if (Array.isArray(value)) {
+        for (const [index, item] of value.entries()) collect(item, field, label, property.items, `${path}.${index}`);
+      } else if (typeof value === 'object') {
+        for (const [key, nested] of Object.entries(value)) {
+          const nestedProperty = property.properties[key];
+          collect(nested, field, `${label} · ${nestedProperty.title}`, nestedProperty, `${path}.${key}`);
+        }
+      } else {
+        records.push({field, label, path, value: String(value)});
+      }
+    }
+    for (const [key, value] of Object.entries(doc.data)) {
+      const property = schemas[doc.kind].properties[key];
+      collect(value, key, property.title, property, key);
+    }
+    return records;
+  }
+
+  function openSearch() {
+    closeSortMenu();
+    searchInput.value = '';
+    renderSearchResults();
+    searchDialog.showModal();
+    searchInput.focus();
+  }
+
+  function selectSearchResult(doc, record) {
+    const params = {doc: doc.key, section: record.field, match: record.path, q: searchInput.value.trim()};
+    pushRoute(urlFor(params));
+    searchDialog.close();
+    route();
+    document.getElementById('content').focus({preventScroll: true});
+  }
+
+  function renderSearchResults() {
+    const query = searchInput.value.trim();
+    const terms = searchTerms(query);
+    searchResults.replaceChildren();
+    clearSearch.hidden = searchInput.value.length === 0;
+    if (!terms.length) {
+      searchSummary.textContent = 'Введите текст для поиска';
+      return;
+    }
+    const results = [];
+    for (const doc of documents) {
+      const records = textRecords(doc);
+      const fullText = foldText(records.map(record => record.value).join(' '));
+      if (!terms.every(term => fullText.includes(term))) continue;
+      const matches = records.filter(record => matchRanges(record.value, terms).length);
+      const title = foldText(documentTitle(doc));
+      const id = foldText(doc.data.id);
+      const score = (title.includes(foldText(query)) ? 100 : 0)
+        + (id.includes(foldText(query)) ? 120 : 0)
+        + terms.filter(term => title.includes(term)).length * 10;
+      results.push({doc, matches, score});
+    }
+    results.sort((a, b) => b.score - a.score || collator.compare(a.doc.data.id, b.doc.data.id));
+    searchSummary.textContent = results.length ? `Документов — ${results.length}` : 'Совпадений нет';
+    for (const {doc, matches} of results) {
+      const bodyMatches = matches.filter(record => !metadataKeys.has(record.field));
+      const record = (bodyMatches.length ? bodyMatches : matches)[0];
+      const count = matches.reduce((total, item) => total + matchRanges(item.value, terms).length, 0);
+      const card = element('button', 'search-result');
+      card.type = 'button';
+      card.dataset.document = doc.key;
+      const top = element('span', 'search-result-top');
+      const identifier = element('span', 'search-result-id');
+      appendHighlighted(identifier, doc.data.id, terms);
+      top.append(identifier, element('span', 'search-result-count', `Совпадений — ${count}`));
+      card.append(top);
+      const title = element('span', 'search-result-title');
+      appendHighlighted(title, documentTitle(doc), terms);
+      card.append(title);
+      const metadata = element('span', 'search-result-meta');
+      if (doc.data.status) {
+        const status = element('span', 'metadata-item');
+        status.append(element('span', 'metadata-label', 'Статус:'), element('span', doc.data.status === 'согласовано' ? 'search-status approved' : 'search-status', doc.data.status));
+        metadata.append(status);
+      }
+      if (doc.data.area) {
+        const area = element('span', 'metadata-item');
+        area.append(element('span', 'metadata-label', 'Область:'), element('span', 'area-chip', doc.data.area));
+        metadata.append(area);
+      }
+      if (metadata.childElementCount) card.append(metadata);
+      const preview = element('span', 'search-snippet');
+      preview.append(element('span', 'search-field', record.label));
+      const text = record.value.normalize('NFC');
+      const firstMatch = matchRanges(text, terms)[0];
+      const start = Math.max(0, firstMatch[0] - 65);
+      const end = Math.min(text.length, Math.max(start + 230, firstMatch[1] + 35));
+      if (start) preview.append(document.createTextNode('…'));
+      appendHighlighted(preview, text.slice(start, end), terms);
+      if (end < text.length) preview.append(document.createTextNode('…'));
+      card.append(preview);
+      card.addEventListener('click', () => selectSearchResult(doc, record));
+      searchResults.append(card);
+    }
+  }
+
+  function saveNavigationPreferences() {
+    try {
+      localStorage.setItem('docs-navigation', JSON.stringify({sortKey, normalWidth}));
+    } catch { /* Хранилище браузера необязательно для работы страницы. */ }
+  }
+
+  function updateWidth(width) {
+    normalWidth = Math.max(220, Math.min(440, width));
+    document.documentElement.style.setProperty('--sidebar-width', `${normalWidth}px`);
+    resizer.setAttribute('aria-valuenow', String(normalWidth));
+    positionPageControls();
+  }
+
+  function positionPageControls() {
+    const bounds = document.getElementById('content').getBoundingClientRect();
+    const narrow = window.matchMedia('(max-width:600px)').matches;
+    const leftEdge = narrow ? 12 : sidebar.getBoundingClientRect().right + 2;
+    const textLeft = bounds.left + (narrow ? 22 : 32);
+    const textRight = bounds.right - (narrow ? 22 : 32);
+    const back = document.querySelector('.back-button');
+    const up = document.getElementById('scroll-top');
+    if (narrow) back.style.top = `${bounds.top + window.scrollY + 22}px`;
+    else back.style.removeProperty('top');
+    back.style.left = `${Math.max(leftEdge, textLeft - (narrow ? 48 : 56))}px`;
+    up.style.left = `${Math.min(window.innerWidth - 48, textRight + 20)}px`;
+    up.hidden = window.scrollY < 480;
+  }
+
+  function closeSortMenu(returnFocus = false) {
+    sortMenu.hidden = true;
+    sortButton.setAttribute('aria-expanded', 'false');
+    if (returnFocus) sortButton.focus();
+  }
+
+  function updateTimestamp() {
+    if (refreshError) {
+      updateStatus.textContent = 'Ошибка обновления';
+      updateStatus.title = refreshError;
+      refreshButton.title = refreshError;
+      return;
+    }
+    const seconds = Math.max(0, Math.floor((Date.now() - updatedAt) / 1000));
+    const age = seconds < 2 ? 'только что' : seconds < 60 ? `${seconds} с назад` : `${Math.floor(seconds / 60)} мин назад`;
+    updateStatus.textContent = `Обновлено ${age}`;
+    updateStatus.removeAttribute('title');
+    refreshButton.title = 'Обновить документы';
+  }
+
+  async function refreshDocuments(force = false) {
+    if (refreshing) return;
+    if (!live) {
+      if (force) location.reload();
+      return;
+    }
+    refreshing = true;
+    refreshButton.classList.add('busy');
+    refreshButton.disabled = true;
+    try {
+      const response = await fetch('/__documents', {
+        headers: etag && !force ? {'If-None-Match': etag} : {}, cache: 'no-cache',
+      });
+      if (response.status !== 304) {
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || 'Ошибка чтения YAML');
+        const scroll = window.scrollY;
+        schemas = payload.schemas;
+        documents = payload.documents;
+        etag = response.headers.get('ETag');
+        route(true);
+        if (searchDialog.open) renderSearchResults();
+        window.scrollTo({top: scroll, behavior: 'instant'});
+        markCurrentSection();
+        updatedAt = Date.now();
+      } else if (force) {
+        updatedAt = Date.now();
+      }
+      refreshError = null;
+    } catch (error) {
+      refreshError = error.message;
+    } finally {
+      refreshing = false;
+      refreshButton.classList.remove('busy');
+      refreshButton.disabled = false;
+      updateTimestamp();
+    }
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem('docs-navigation') || '{}');
+    if (['id', 'title', 'status', 'area'].includes(saved.sortKey)) sortKey = saved.sortKey;
+    if (Number.isFinite(saved.normalWidth)) updateWidth(saved.normalWidth);
+  } catch { /* Используются исходные настройки. */ }
+  for (const button of sortMenu.querySelectorAll('button')) button.setAttribute('aria-checked', String(button.dataset.sort === sortKey));
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (link && link.hash && link.origin === location.origin && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      if (link.classList.contains('skip-link')) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) pushRoute(link.hash);
+      route();
+    }
+    if (!event.target.closest('.sort-control')) closeSortMenu();
+  });
+  sortButton.addEventListener('click', () => {
+    const open = sortMenu.hidden;
+    sortMenu.hidden = !open;
+    sortButton.setAttribute('aria-expanded', String(open));
+    if (open) sortMenu.querySelector('[aria-checked=true]').focus();
+  });
+  sortMenu.addEventListener('click', event => {
+    const button = event.target.closest('[data-sort]');
+    if (!button) return;
+    sortKey = button.dataset.sort;
+    for (const entry of sortMenu.querySelectorAll('button')) entry.setAttribute('aria-checked', String(entry === button));
+    renderNavigation();
+    if (!currentDocument) route(true);
+    saveNavigationPreferences();
+    closeSortMenu(true);
+  });
+  sortMenu.addEventListener('keydown', event => {
+    const buttons = [...sortMenu.querySelectorAll('button')];
+    const index = buttons.indexOf(document.activeElement);
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const delta = event.key === 'ArrowDown' ? 1 : -1;
+      buttons[(index + delta + buttons.length) % buttons.length].focus();
+    }
+  });
+  resizer.addEventListener('pointerdown', event => {
+    document.body.classList.add('resizing');
+    resizer.setPointerCapture(event.pointerId);
+  });
+  resizer.addEventListener('pointermove', event => {
+    if (!resizer.hasPointerCapture(event.pointerId)) return;
+    updateWidth(event.clientX - sidebar.getBoundingClientRect().left);
+  });
+  function finishResize() {
+    document.body.classList.remove('resizing');
+    saveNavigationPreferences();
+  }
+  resizer.addEventListener('pointerup', finishResize);
+  resizer.addEventListener('pointercancel', finishResize);
+  resizer.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === 'Home') updateWidth(220);
+    else if (event.key === 'End') updateWidth(440);
+    else updateWidth(normalWidth + (event.key === 'ArrowRight' ? 16 : -16));
+    saveNavigationPreferences();
+  });
+  document.getElementById('back-button').addEventListener('click', () => history.back());
+  document.getElementById('scroll-top').addEventListener('click', () => window.scrollTo({top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}));
+  window.addEventListener('resize', positionPageControls);
+  refreshButton.addEventListener('click', () => refreshDocuments(true));
+  window.addEventListener('hashchange', () => route());
+  window.addEventListener('popstate', () => route());
+  window.addEventListener('scroll', () => {
+    if (framePending) return;
+    framePending = true;
+    requestAnimationFrame(() => { markCurrentSection(); positionPageControls(); framePending = false; });
+  }, {passive: true});
+  searchButton.addEventListener('click', () => {
+    if (searchDialog.open) searchDialog.close();
+    else openSearch();
+  });
+  document.getElementById('close-search').addEventListener('click', () => searchDialog.close());
+  searchDialog.addEventListener('close', () => {
+    searchInput.value = '';
+    renderSearchResults();
+  });
+  clearSearch.addEventListener('click', () => {
+    searchInput.value = '';
+    renderSearchResults();
+    searchInput.focus();
+  });
+  searchDialog.addEventListener('click', event => {
+    const bounds = searchDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) searchDialog.close();
+  });
+  searchInput.addEventListener('input', renderSearchResults);
+  searchDialog.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      searchDialog.close();
+      return;
+    }
+    if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+    const buttons = [...searchResults.querySelectorAll('button')];
+    if (!buttons.length) return;
+    event.preventDefault();
+    const index = buttons.indexOf(document.activeElement);
+    const delta = event.key === 'ArrowDown' ? 1 : -1;
+    const next = index === -1 ? (delta > 0 ? 0 : buttons.length - 1) : (index + delta + buttons.length) % buttons.length;
+    buttons[next].focus();
+  });
+  searchInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter') searchResults.querySelector('button')?.click();
+  });
+  window.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (searchDialog.open) searchDialog.close();
+      else openSearch();
+    }
+    if (event.key === 'Escape' && !event.defaultPrevented && !sortMenu.hidden) closeSortMenu(true);
+  });
+  route();
+  positionPageControls();
+  updateTimestamp();
+  window.setInterval(updateTimestamp, 1000);
+  if (live && ['http:', 'https:'].includes(location.protocol)) {
+    refreshDocuments();
+    window.setInterval(() => refreshDocuments(), 2000);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Продуктовые документы",
+  "description": "null означает незаполненное поле. Пустой список означает подтверждённое отсутствие элементов.",
+  "$defs": {
+    "br": {
+      "title": "Бизнес-правило",
+      "type": "object",
+      "properties": {
+        "id": {
+          "title": "Идентификатор",
+          "description": "Постоянный сквозной ID в пределах продукта. BR и UC имеют отдельные последовательности номеров.",
+          "type": "string",
+          "pattern": "^BR-(?:[0-9]+|EXAMPLE-[0-9]+)$"
+        },
+        "title": {
+          "title": "Название",
+          "description": "Краткое название правила или пользовательского сценария.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "title": "Статус",
+          "description": "Статус согласования содержания документа.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "черновик",
+            "согласовано",
+            null
+          ]
+        },
+        "area": {
+          "title": "Предметная область",
+          "description": "Предметная область продукта. Область не привязана к frontend, backend или другому месту реализации.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "applies_when": {
+          "title": "Условия применения",
+          "description": "Для кого, к каким объектам и при каких условиях действует правило. Условия относятся ко всем положениям ниже.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "requirements": {
+          "title": "Требования",
+          "description": "Само бизнес-правило, разбитое на отдельные проверяемые положения. Каждый пункт определяет право, запрет, гарантию, предел или обязательное последствие. Существенные значения, единицы и границы указываются явно.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "exceptions": {
+          "title": "Исключения",
+          "description": "Согласованные отступления от основного правила и требования, которые действуют в этих обстоятельствах.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "condition": {
+                "title": "Условие",
+                "description": "При каких обстоятельствах действует исключение.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "requirement": {
+                "title": "Требование",
+                "description": "Какое положение изменяется и какое требование действует вместо него.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "condition",
+              "requirement"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "related_rules": {
+          "title": "Связанные правила",
+          "description": "ID других бизнес-правил, которые необходимо учитывать вместе с этим правилом.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^BR-(?:[0-9]+|EXAMPLE-[0-9]+)$"
+          }
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "uc": {
+      "title": "Use case",
+      "type": "object",
+      "properties": {
+        "id": {
+          "title": "Идентификатор",
+          "description": "Постоянный сквозной ID в пределах продукта. BR и UC имеют отдельные последовательности номеров.",
+          "type": "string",
+          "pattern": "^UC-(?:[0-9]+|EXAMPLE-[0-9]+)$"
+        },
+        "title": {
+          "title": "Название",
+          "description": "Краткое название правила или пользовательского сценария.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "title": "Статус",
+          "description": "Статус согласования содержания документа.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "черновик",
+            "согласовано",
+            null
+          ]
+        },
+        "area": {
+          "title": "Предметная область",
+          "description": "Предметная область продукта. Область не привязана к frontend, backend или другому месту реализации.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "actor": {
+          "title": "Основной участник",
+          "description": "Роль участника, который инициирует сценарий для достижения своей цели.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "participants": {
+          "title": "Другие участники",
+          "description": "Другие участвующие роли или внешние системы. Для каждого участника указывается его участие в сценарии.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "goal": {
+          "title": "Цель",
+          "description": "Какой результат хочет получить основной участник. Цель определяет границы одного сценария.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "trigger": {
+          "title": "Начало сценария",
+          "description": "Действие или событие, с которого начинается взаимодействие с системой.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inputs": {
+          "title": "Входные данные",
+          "description": "Данные, которые предоставляет участник. Для каждого значения указываются обязательность и предусмотренное поведение при отсутствии.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "preconditions": {
+          "title": "Предусловия",
+          "description": "Что уже должно быть истинно до начала сценария. Проверки, выполняемые во время сценария, описываются в его шагах и отказах.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "steps": {
+          "title": "Основной сценарий",
+          "description": "Последовательность действий участника и наблюдаемых реакций системы, ведущая к успешному результату.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "title": "Действие",
+                "description": "Что делает участник на этом шаге.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "response": {
+                "title": "Ответ системы",
+                "description": "Как система реагирует и какой результат наблюдает участник.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "action",
+              "response"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "alternatives": {
+          "title": "Альтернативные пути",
+          "description": "Другие допустимые пути. Для каждого указывается место ответвления, условие, поведение и итог или возврат в основной сценарий.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "title": "Место ответвления",
+                "description": "К какому действию или реакции основного сценария относится другой путь.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "condition": {
+                "title": "Условие",
+                "description": "При каком условии выбирается альтернативный путь.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "behavior": {
+                "title": "Поведение",
+                "description": "Действия участников и системы на этом пути.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "outcome": {
+                "title": "Результат",
+                "description": "Чем завершается путь или где он возвращается в основной сценарий.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "at",
+              "condition",
+              "behavior",
+              "outcome"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "failures": {
+          "title": "Отказы",
+          "description": "Продуктовые условия, при которых сценарий завершается отказом, и наблюдаемый результат для участника.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "title": "Место отказа",
+                "description": "Где сценарий может завершиться отказом.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "condition": {
+                "title": "Условие",
+                "description": "Какое условие приводит к отказу.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "response": {
+                "title": "Ответ системы",
+                "description": "Что наблюдает участник при отказе.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "at",
+              "condition",
+              "response"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "success": {
+          "title": "Результат успеха",
+          "description": "Что гарантировано после успешного завершения сценария. Результат должен допускать проверку.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "failure_guarantees": {
+          "title": "Гарантии при отказе",
+          "description": "Что сохраняется или отменяется при отказе и какие частичные результаты допустимы.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "business_rules": {
+          "title": "Бизнес-правила",
+          "description": "ID бизнес-правил, действующих в этом сценарии.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^BR-(?:[0-9]+|EXAMPLE-[0-9]+)$"
+          }
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/br"
+    },
+    {
+      "$ref": "#/$defs/uc"
+    }
+  ]
+}
