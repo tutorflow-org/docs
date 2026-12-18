@@ -8,9 +8,38 @@ function createDocumentFeatures(api) {
   document.body.append(preview);
   let previewTimer, leaveTimer, previewAnchor;
   let viewDocumentKey = null, historyOn = false, selectedRevision = null, historyRequest = 0;
-  let historyToolbar = null, fullMode = false, fullView = null;
+  const historyToolbar = element('div', 'history-popover');
+  historyToolbar.hidden = true;
+  historyToolbar.setAttribute('role', 'region');
+  historyToolbar.setAttribute('aria-label', 'История изменений');
+  document.body.append(historyToolbar);
+  let fullMode = false, fullView = null, historyAnchor = null;
+  let historyShowTimer, historyHideTimer, loadedHistoryKey = null;
+  function hideHistory() {
+    clearTimeout(historyShowTimer); clearTimeout(historyHideTimer);
+    historyToolbar.hidden = true;
+    historyAnchor?.removeAttribute('aria-describedby'); historyAnchor = null;
+  }
+  historyToolbar.id = 'commit-history-preview';
+  function showHistory(button, doc) {
+    clearTimeout(historyShowTimer); clearTimeout(historyHideTimer);
+    historyShowTimer = setTimeout(() => {
+      if (!button.isConnected) return;
+      historyAnchor = button; button.setAttribute('aria-describedby', historyToolbar.id);
+      historyToolbar.hidden = false;
+      const bounds = button.getBoundingClientRect();
+      historyToolbar.style.left = `${Math.max(12, Math.min(innerWidth - 360, bounds.right - 348))}px`;
+      historyToolbar.style.top = `${Math.min(bounds.bottom + 10, innerHeight - 200)}px`;
+      if (loadedHistoryKey !== doc.key) loadHistory(doc);
+    }, 350);
+  }
+  historyToolbar.addEventListener('pointerenter', () => clearTimeout(historyHideTimer));
+  historyToolbar.addEventListener('pointerleave', hideHistory);
+  window.addEventListener('scroll', hideHistory, {passive: true});
+  window.addEventListener('resize', hideHistory);
+  window.addEventListener('keydown', event => { if (event.key === 'Escape') hideHistory(); });
   const sectionViews = new Set();
-  const diagramFields = new Set(['steps', 'alternatives', 'failures', 'exceptions']);
+  const diagramFields = new Set(['steps', 'alternatives', 'failures']);
   let previewSerial = 0, diagramSerial = 0;
   const diagramObservers = [];
   function clearDiagrams() { for (const observer of diagramObservers.splice(0)) observer.disconnect(); }
@@ -124,15 +153,20 @@ function createDocumentFeatures(api) {
       if (!container.isConnected) return;
       svg.querySelectorAll(':scope>path').forEach(path => path.remove());
       const base = container.getBoundingClientRect();
+      if (!base.width || !base.height) return;
+      const gap = 7 * base.width / (container.offsetWidth || base.width);
       svg.setAttribute('viewBox', `0 0 ${base.width} ${base.height}`);
       for (const [from, to, direction] of edges) {
         const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
         const side = direction === true && b.left > a.right;
         const lateral = direction === 'left' || direction === 'right';
-        const x1 = (lateral ? (direction === 'left' ? a.left : a.right) : side ? a.right : a.left + a.width / 2) - base.left;
-        const y1 = (side || lateral ? a.top + a.height / 2 : a.bottom) - base.top;
-        const x2 = (lateral ? (direction === 'left' ? b.right : b.left) : side ? b.left : b.left + b.width / 2) - base.left;
-        const y2 = (side || lateral ? b.top + b.height / 2 : b.top) - base.top;
+        let x1 = (lateral ? (direction === 'left' ? a.left : a.right) : side ? a.right : a.left + a.width / 2) - base.left;
+        let y1 = (side || lateral ? a.top + a.height / 2 : a.bottom) - base.top;
+        let x2 = (lateral ? (direction === 'left' ? b.right : b.left) : side ? b.left : b.left + b.width / 2) - base.left;
+        let y2 = (side || lateral ? b.top + b.height / 2 : b.top) - base.top;
+        if (lateral) { x1 += direction === 'left' ? -gap : gap; x2 += direction === 'left' ? gap : -gap; }
+        else if (side) { x1 += gap; x2 -= gap; }
+        else { y1 += gap; y2 -= gap; }
         const middle = (y1 + y2) / 2;
         const path = document.createElementNS(ns, 'path');
         path.setAttribute('d', lateral ? `M${x1} ${y1}H${(x1+x2)/2}V${y2}H${x2}` : side ? `M${x1} ${y1}H${x2}` : `M${x1} ${y1}V${middle}H${x2}V${y2}`);
@@ -565,35 +599,39 @@ function createDocumentFeatures(api) {
         if (!response.ok) throw new Error(payload.error || 'Не удалось прочитать историю');
         revisions = payload.revisions;
       } else revisions = api.histories()[doc.key] || [];
-      if (request !== historyRequest || !historyOn || api.current()?.key !== doc.key) return;
-      const initial = revisions.find(revision => JSON.stringify(revision.data) !== JSON.stringify(api.current().data)) || revisions[0] || null;
+      if (request !== historyRequest || api.current()?.key !== doc.key) return;
+      loadedHistoryKey = doc.key;
+      const initial = revisions.find(revision => revision.hash === selectedRevision?.hash) || revisions.find(revision => JSON.stringify(revision.data) !== JSON.stringify(api.current().data)) || revisions[0] || null;
       selectedRevision = initial;
       historyToolbar.replaceChildren();
       if (!revisions.length) historyToolbar.append(element('span', 'history-status', 'Истории пока нет'));
       else {
-        const picker = element('details', 'revision-picker');
-        const summary = element('summary');
-        const choices = element('div', 'revision-choices');
-        function select(revision) {
-          selectedRevision = revision;
-          summary.textContent = `${revision.hash.slice(0, 7)} · ${new Date(revision.date).toLocaleString('ru-RU')} · ${revision.subject}`;
-          picker.open = false; applyPresentation(api.current());
-        }
+        const choices = element('div', 'commit-choices');
         for (const revision of revisions) {
-          const button = element('button', '', `${revision.hash.slice(0, 7)} · ${revision.subject}`);
-          button.type = 'button'; button.addEventListener('click', () => select(revision)); choices.append(button);
+          const button = element('button', 'commit-choice'); button.type = 'button';
+          button.setAttribute('aria-pressed', String(revision.hash === selectedRevision?.hash));
+          const metadata = element('span', 'commit-metadata');
+          metadata.append(element('span', 'commit-date', new Date(revision.date).toLocaleString('ru-RU', {timeZone: 'Asia/Krasnoyarsk'})), element('span', 'commit-author', revision.author || 'Автор не указан'));
+          const subject = element('span', 'commit-subject', revision.subject); subject.title = revision.subject;
+          button.append(metadata, subject, element('span', 'commit-hash', revision.hash.slice(0, 7)));
+          button.addEventListener('click', () => {
+            selectedRevision = revision; historyOn = true;
+            choices.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+            hideHistory(); applyPresentation(api.current());
+          });
+          choices.append(button);
         }
-        picker.append(summary, choices); historyToolbar.append(picker); select(initial);
+        historyToolbar.append(choices);
       }
-      applyPresentation(api.current());
+      if (historyOn) applyPresentation(api.current());
     } catch (error) {
-      if (request === historyRequest && historyOn) historyToolbar.replaceChildren(element('span', 'history-status', error.message));
+      if (request === historyRequest) historyToolbar.replaceChildren(element('span', 'history-status', error.message));
     }
   }
   function render(doc) {
-    hidePreview(); clearDiagrams();
+    hidePreview(); hideHistory(); clearDiagrams();
     const same = viewDocumentKey === doc.key;
-    if (!same) { sectionViews.clear(); fullMode = false; historyOn = false; selectedRevision = null; historyRequest++; }
+    if (!same) { sectionViews.clear(); fullMode = false; historyOn = false; selectedRevision = null; loadedHistoryKey = null; historyRequest++; }
     viewDocumentKey = doc.key;
     renderConnections(doc);
     const fields = [...diagramFields].filter(field => Array.isArray(doc.data[field]) && doc.data[field].length);
@@ -615,17 +653,23 @@ function createDocumentFeatures(api) {
       controls.append(full);
     }
     const history = iconButton('Изменения', 'history'); history.dataset.mode = 'history';
+    history.addEventListener('pointerenter', () => showHistory(history, api.current()));
+    history.addEventListener('pointerleave', event => {
+      clearTimeout(historyShowTimer);
+      if (!historyToolbar.contains(event.relatedTarget) && document.activeElement !== history) historyHideTimer = setTimeout(hideHistory, 180);
+    });
+    history.addEventListener('focusin', () => showHistory(history, api.current()));
+    history.addEventListener('focusout', event => { if (!historyToolbar.contains(event.relatedTarget)) hideHistory(); });
     history.addEventListener('click', () => {
-      historyOn = !historyOn; historyToolbar.hidden = !historyOn;
-      if (historyOn) loadHistory(api.current()); else { historyRequest++; selectedRevision = null; historyToolbar.replaceChildren(); }
+      hideHistory();
+      historyOn = !historyOn;
+      if (historyOn) loadHistory(api.current()); else { historyRequest++; selectedRevision = null; loadedHistoryKey = null; }
       applyPresentation(api.current());
     });
     controls.append(history);
     (header.querySelector('.document-title-row') || header).append(controls);
-    historyToolbar = element('div', 'history-toolbar'); historyToolbar.hidden = !historyOn;
-    header.append(historyToolbar);
     applyPresentation(doc);
     if (historyOn) loadHistory(doc);
   }
-  return {render, reference, appendReferences, hidePreview, clearVisuals};
+  return {render, reference, appendReferences, hidePreview, clearVisuals, hideHistory};
 }

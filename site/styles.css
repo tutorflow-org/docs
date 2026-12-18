@@ -191,12 +191,6 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .preview-heading:hover strong {text-decoration:underline;text-underline-offset:3px}
 .preview-meta {display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .document-preview p {font-size:14px;line-height:1.75;color:#55555e;margin:0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-.revision-picker {margin:20px 0;border-bottom:1px solid var(--border)}
-.revision-picker>summary {display:block;font-size:13px;font-weight:450;line-height:1.7;overflow-wrap:anywhere;padding:10px 0}
-.revision-picker>summary::after {content:'⌄';margin-left:10px;color:#85858e}
-.revision-choices {max-height:240px;overflow:auto;padding-bottom:10px}
-.revision-choices button {display:block;width:100%;border:0;border-radius:4px;padding:8px 10px;text-align:left;background:transparent;font-size:13px;line-height:1.6;color:#55555e}
-.revision-choices button:hover {background:#f4f4f5}
 .diff-before del {background:#fbe2e2;color:#8f3030;text-decoration:none}
 .diff-after ins {background:#def1e4;color:#245e37;text-decoration:none}
 @media(max-width:600px) {
@@ -231,8 +225,6 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .decision-outline polygon {fill:#faf9f5;stroke:#d9d3c4;stroke-width:1.2;vector-effect:non-scaling-stroke}
 .flow-condition:hover .decision-outline polygon {stroke:#99917a}
 .flow-failure .flow-boundary {border-radius:28px}
-.history-toolbar {display:flex;align-items:center;gap:12px;min-width:0;margin:-16px 0 28px;font-size:12px;color:#71717a}
-.history-toolbar .revision-picker {margin:0;width:100%}
 .inline-field-diff {margin:4px 0 0;min-width:0}
 .diff-before,.diff-after {min-width:0}
 .metadata-inline-diff {margin:0 0 28px}
@@ -249,14 +241,10 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .diff-unified .diff-line {position:relative;display:block;padding:4px 12px 4px 26px;white-space:break-spaces;text-align:left;overflow-wrap:anywhere;line-height:inherit}
 .diff-unified .diff-before {background:#fff1f1;color:#553b3b}
 .diff-unified .diff-after {background:#edf9f0;color:#354b3c}
-.diff-unified .diff-line::before {position:absolute;left:8px;top:4px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;line-height:inherit}
-.diff-unified .diff-before::before {content:'−';color:#a75353}
-.diff-unified .diff-after::before {content:'+';color:#43815a}
 .diff-unified del {background:#f4bebe;color:#6d2424;text-decoration:none;white-space:break-spaces}
 .diff-unified ins {background:#b6e4c3;color:#235d35;text-decoration:none;white-space:break-spaces}
 .diff-unified .flow-edge-label:has(.diff-line-pair) {max-width:92%;padding:0;text-align:left}
 .diff-unified .flow-condition .diff-line {padding:4px 7px 4px 17px}
-.diff-unified .flow-condition .diff-line::before {left:4px}
 
 .preview-meta {display:flex;flex-wrap:nowrap;gap:12px;align-items:center}
 .preview-meta .metadata-item {min-width:0;gap:6px;white-space:nowrap;font-size:12px}
@@ -272,8 +260,6 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .connection-link:hover .reference-link {background:#e8e8ec;color:#333}
 .flow-start .node-content {text-align:center}
 .flow-start {max-width:230px}
-.source-target {background:#fff4cd!important;box-shadow:inset 3px 0 #d9ac3a;border-radius:4px;transition:background .18s ease;scroll-margin-top:70px}
-.record-field.source-target {padding:8px 12px;margin-left:-12px;margin-right:-12px}
 .diagram-canvas {position:relative;min-width:0;border:1px solid #e8e8ec;border-radius:7px;overflow:hidden;background:#fff;margin:12px 0}
 .diagram-viewport {position:relative;height:min(620px,70dvh);min-height:320px;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(#e7e7ec .7px,transparent .7px);background-size:18px 18px}
 .diagram-viewport.panning {cursor:grabbing;user-select:none}
@@ -289,7 +275,6 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .full-scenario-mode main {max-width:none;padding-bottom:24px}
 .full-scenario-mode .contents {display:none}
 .full-scenario-mode .metadata {margin-bottom:20px}
-.full-scenario-mode .history-toolbar {margin-top:0;margin-bottom:16px}
 .full-scenario-view {min-width:0}
 .full-canvas {margin:0}
 .full-canvas .diagram-viewport {height:calc(100dvh - 260px);min-height:460px}
@@ -312,3 +297,18 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .full-lane-right {left:1120px}
 .full-scenario-mode main {padding-left:52px}
 @media(max-width:600px) {.full-scenario-mode main {padding-left:22px}}
+
+.diff-unified .diff-line {padding:0;margin:3px 0;background:transparent;color:inherit;border:0;box-shadow:none}
+.diff-unified .flow-condition .diff-line {padding:0}
+.source-highlight {background:#fff0ac;color:inherit;border:0;border-radius:2px;box-shadow:none;padding:0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.source-highlight ins,.source-highlight del {background:transparent!important;color:inherit!important}
+.history-popover {position:fixed;z-index:28;width:min(348px,calc(100vw - 24px));max-height:min(420px,calc(100dvh - 40px));overflow:auto;padding:6px;border:1px solid #e3e3e7;border-radius:8px;background:#fff;box-shadow:0 8px 32px #00000012}
+.history-popover .history-status {display:block;padding:12px;font-size:13px;color:#777783}
+.commit-choices {display:flex;flex-direction:column;gap:3px}
+.commit-choice {display:block;width:100%;padding:11px 12px;border:0;border-radius:5px;text-align:left;background:transparent;color:#55555e;line-height:1.6}
+.commit-choice:hover,.commit-choice[aria-pressed=true] {background:#f4f4f5}
+.commit-metadata {display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:#55555e}
+.commit-author {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.commit-date {flex:none}
+.commit-subject {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;margin-top:5px;color:#777783}
+.commit-hash {display:block;font:10px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#9999a1;margin-top:3px}

@@ -218,6 +218,7 @@
 
   function clearContent() {
     features.hidePreview();
+    features.hideHistory();
     features.clearVisuals();
     header.replaceChildren();
     body.replaceChildren();
@@ -354,12 +355,13 @@
     const sectionNode = section ? document.getElementById(`field-${section}`) : null;
     const target = match ? (matchedNode || sectionNode)?.querySelector('mark') || matchedNode || sectionNode : sectionNode;
     if (target) {
-      document.querySelectorAll('.source-target').forEach(node => node.classList.remove('source-target'));
+      document.querySelectorAll('mark.source-highlight').forEach(mark => mark.replaceWith(...mark.childNodes));
       if (match) {
-        const spotlight = target.closest('.record-field,.text-list>li,.flow-node') || target;
-        spotlight.classList.add('source-target');
-        spotlight.setAttribute('tabindex', '-1'); spotlight.focus({preventScroll: true});
-        setTimeout(() => spotlight.classList.remove('source-target'), 5500);
+        const text = target.querySelector?.('.diff-after') || target;
+        const mark = element('mark', 'source-highlight');
+        mark.append(...text.childNodes); text.append(mark);
+        target.setAttribute('tabindex', '-1'); target.focus({preventScroll: true});
+        setTimeout(() => { if (mark.isConnected) mark.replaceWith(...mark.childNodes); }, 5500);
       }
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       target.scrollIntoView({behavior: changed || reduced ? 'instant' : 'smooth', block: match ? 'center' : 'start'});
@@ -589,13 +591,16 @@
         const payload = await response.json();
         if (!response.ok) throw new Error(payload.error || 'Ошибка чтения YAML');
         const scroll = window.scrollY;
+        const changed = JSON.stringify(documents) !== JSON.stringify(payload.documents) || JSON.stringify(schemas) !== JSON.stringify(payload.schemas);
         schemas = payload.schemas;
         documents = payload.documents;
         etag = response.headers.get('ETag');
-        route(true);
-        if (searchDialog.open) renderSearchResults();
-        window.scrollTo({top: scroll, behavior: 'instant'});
-        markCurrentSection();
+        if (changed) {
+          route(true);
+          if (searchDialog.open) renderSearchResults();
+          window.scrollTo({top: scroll, behavior: 'instant'});
+          markCurrentSection();
+        }
         updatedAt = Date.now();
       } else if (force) {
         updatedAt = Date.now();

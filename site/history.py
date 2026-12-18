@@ -22,7 +22,7 @@ def document_history(relative):
         raise ValueError('Некорректный путь документа')
     if not git('rev-parse', '--verify', 'HEAD').returncode == 0:
         return []
-    log = git('log', '--follow', '--max-count=30', '--format=%x1e%H%x1f%aI%x1f%s',
+    log = git('log', '--follow', '--max-count=30', '--format=%x1e%H%x1f%aI%x1f%an%x1f%s',
               '--name-status', '--', relative)
     if log.returncode:
         raise ValueError('Не удалось прочитать Git-историю документа')
@@ -31,7 +31,7 @@ def document_history(relative):
         lines = [line for line in block.splitlines() if line.strip()]
         if not lines:
             continue
-        commit, date, subject = lines[0].split('\x1f', 2)
+        commit, date, author, subject = lines[0].split('\x1f', 3)
         changed_path = relative
         for line in lines[1:]:
             parts = line.split('\t')
@@ -47,5 +47,5 @@ def document_history(relative):
             continue
         if not isinstance(data, dict):
             continue
-        revisions.append({'hash': commit, 'date': date, 'subject': subject, 'data': data})
+        revisions.append({'hash': commit, 'date': date, 'author': author, 'subject': subject, 'data': data})
     return revisions

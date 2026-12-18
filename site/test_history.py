@@ -46,6 +46,7 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual([item['data']['title'] for item in revisions], ['После', 'До', 'До'])
         self.assertEqual(len(revisions[0]['hash']), 40)
         self.assertEqual(revisions[0]['subject'], 'Новое название')
+        self.assertEqual(revisions[0]['author'], 'Fixture')
 
     def test_rejects_external_paths(self):
         for path in ['../secret.yaml', '/tmp/secret.yaml', 'site/app.js']:
