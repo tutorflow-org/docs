@@ -34,34 +34,27 @@ class DocumentLoader(yaml.SafeLoader):
 def load_documents():
     schema = json.loads((ROOT / 'schemas/documents.json').read_text())
     documents = []
-    sources = [('documents', 'br', ROOT / 'business-rules'),
-               ('documents', 'uc', ROOT / 'use-cases'),
-               ('examples', None, ROOT / 'examples')]
-    for collection, fixed_kind, directory in sources:
-        for path in sorted(directory.rglob('*')):
-            if path.suffix not in {'.yaml', '.yml'}:
-                continue
-            relative = path.relative_to(ROOT).as_posix()
-            try:
-                data = yaml.load(path.read_text(), Loader=DocumentLoader)
-            except yaml.YAMLError as error:
-                raise ValueError(f'{relative}\n{error}') from error
-            identifier = data.get('id', '') if isinstance(data, dict) else ''
-            kind = fixed_kind or ('br' if isinstance(identifier, str) and identifier.startswith('BR-') else 'uc')
-            validator = Draft202012Validator(schema['$defs'][kind])
-            errors = sorted(validator.iter_errors(data), key=lambda error: str(error.path))
-            if errors:
-                details = '\n'.join(f'{list(error.path)}: {error.message}' for error in errors)
-                raise ValueError(f'{relative}\n{details}')
-            if kind == 'uc':
-                validate_step_references(data, relative)
-            is_example = '-EXAMPLE-' in data['id']
-            if (collection == 'examples') != is_example:
-                raise ValueError(f'{relative}: используйте EXAMPLE-ID только в папке examples')
-            if data.get('status') == 'согласовано' and has_unfilled_fields(data):
-                raise ValueError(f'{relative}: согласованный документ содержит null или пустой текст')
-            documents.append({'key': relative, 'kind': kind,
-                              'collection': collection, 'data': data})
+    for path in sorted((ROOT / 'docs').rglob('*')):
+        if path.suffix not in {'.yaml', '.yml'}:
+            continue
+        relative = path.relative_to(ROOT).as_posix()
+        try:
+            data = yaml.load(path.read_text(), Loader=DocumentLoader)
+        except yaml.YAMLError as error:
+            raise ValueError(f'{relative}\n{error}') from error
+        identifier = data.get('id', '') if isinstance(data, dict) else ''
+        kind = 'br' if isinstance(identifier, str) and identifier.startswith('BR-') else 'uc'
+        validator = Draft202012Validator(schema['$defs'][kind])
+        errors = sorted(validator.iter_errors(data), key=lambda error: str(error.path))
+        if errors:
+            details = '\n'.join(f'{list(error.path)}: {error.message}' for error in errors)
+            raise ValueError(f'{relative}\n{details}')
+        if kind == 'uc':
+            validate_step_references(data, relative)
+        if data.get('status') == 'согласовано' and has_unfilled_fields(data):
+            raise ValueError(f'{relative}: согласованный документ содержит null или пустой текст')
+        documents.append({'key': relative, 'kind': kind,
+                          'collection': 'documents', 'data': data})
     ids = [doc['data']['id'] for doc in documents]
     if len(ids) != len(set(ids)):
         raise ValueError('Повторяющийся ID документа')
@@ -90,12 +83,12 @@ def has_unfilled_fields(value):
 
 def render_page(payload):
     embedded = json.dumps(payload, ensure_ascii=False).replace('<', '\\u003c')
-    page = (ROOT / 'site/page.html').read_text()
-    icon = (ROOT / 'site/icon.svg').read_text()
+    page = (ROOT / 'scripts/page.html').read_text()
+    icon = (ROOT / 'scripts/icon.svg').read_text()
     page = page.replace('/* ICON */', 'data:image/svg+xml,' + quote(icon))
     page = page.replace('/* LOGO */', icon.replace('<svg ', '<svg class="docs-mark" aria-hidden="true" '))
-    page = page.replace('/* STYLES */', (ROOT / 'site/styles.css').read_text())
-    page = page.replace('/* SCRIPT */', (ROOT / 'site/diff.js').read_text() + '\n' + (ROOT / 'site/canvas.js').read_text() + '\n' + (ROOT / 'site/features.js').read_text() + '\n' + (ROOT / 'site/home.js').read_text() + '\n' + (ROOT / 'site/app.js').read_text())
+    page = page.replace('/* STYLES */', (ROOT / 'scripts/styles.css').read_text())
+    page = page.replace('/* SCRIPT */', (ROOT / 'scripts/diff.js').read_text() + '\n' + (ROOT / 'scripts/canvas.js').read_text() + '\n' + (ROOT / 'scripts/features.js').read_text() + '\n' + (ROOT / 'scripts/home.js').read_text() + '\n' + (ROOT / 'scripts/app.js').read_text())
     return page.replace('/* DATA */', embedded)
 
 

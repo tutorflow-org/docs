@@ -53,7 +53,7 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(set(pending['title']['hash']), {'0'})
 
     def test_rejects_external_paths(self):
-        for path in ['../secret.yaml', '/tmp/secret.yaml', 'site/app.js']:
+        for path in ['../secret.yaml', '/tmp/secret.yaml', 'scripts/app.js']:
             with self.assertRaises(ValueError):
                 history.document_history(path)
 

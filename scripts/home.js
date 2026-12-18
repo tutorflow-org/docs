@@ -21,7 +21,7 @@ function createDocsHome(api) {
     const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     icon.setAttribute('viewBox', '0 0 20 20'); icon.setAttribute('aria-hidden', 'true');
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', 'M5 3.5h10v13l-5-3-5 3z'); icon.append(path); button.append(icon);
+    path.setAttribute('d', 'M4 2.5h12v15l-6-3.5L4 17.5z'); icon.append(path); button.append(icon);
     button.addEventListener('click', event => {
       event.stopPropagation();
       const saved = personal.bookmarks.includes(doc.data.id);
@@ -75,7 +75,7 @@ function createDocsHome(api) {
     section('recent', 'Недавно просмотренные', recent, 'Открытые документы появятся здесь.', docCard);
     section('bookmarks', 'Закладки', bookmarks, 'Отметьте нужные документы флажком.', docCard);
     section('drafts', 'На согласовании', drafts, 'Черновиков пока нет.', docCard);
-    const block = section('changed', 'Недавно изменённые', activity.files || [], 'Коммитов пока нет.', file => {
+    const block = section('changed', 'Недавно изменённые', activity.files || [], 'Изменений спецификаций пока нет.', file => {
       const doc = docs.find(entry => entry.key === file.path);
       if (doc) return docCard(doc);
       const row = element('li', 'activity-file');
@@ -84,9 +84,18 @@ function createDocsHome(api) {
       return row;
     });
     if (activity.commit) {
-      const commit = element('span', 'activity-commit', activity.commit.hash.slice(0,7));
-      commit.title = `${activity.commit.subject} · ${activity.commit.author} · ${new Date(activity.commit.date).toLocaleString('ru-RU', {timeZone:'Asia/Krasnoyarsk'})}`;
-      block.querySelector('.home-heading').insertBefore(commit, block.querySelector('.show-all'));
+      const metadata = activity.commit;
+      const fullDate = new Date(metadata.date).toLocaleString('ru-RU', {timeZone:'Asia/Krasnoyarsk'});
+      const compactDate = new Date(metadata.date).toLocaleString('ru-RU', {timeZone:'Asia/Krasnoyarsk', day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+      const summary = element('div', 'activity-summary');
+      summary.title = `${metadata.hash} · ${fullDate} · ${metadata.author} · ${metadata.subject}`;
+      const hash = element('span', 'activity-commit', metadata.hash.slice(0,7));
+      hash.title = metadata.hash;
+      const date = element('time', 'activity-date', compactDate); date.dateTime = metadata.date; date.title = fullDate;
+      const author = element('span', 'activity-author', metadata.author); author.title = metadata.author;
+      const subject = element('span', 'activity-subject', metadata.subject); subject.title = metadata.subject;
+      summary.append(hash, date, author, subject);
+      block.querySelector('.home-heading').insertBefore(summary, block.querySelector('.show-all'));
     }
   }
   window.addEventListener('storage', event => { if (event.key === 'docs-personal') {

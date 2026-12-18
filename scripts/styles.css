@@ -371,3 +371,25 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
   .show-all {font-size:11px}
   .activity-file {padding:12px!important;gap:10px}
 }
+
+.home-heading h2 {line-height:26px;flex:none}
+.activity-summary {display:flex;align-items:center;gap:8px;min-width:0;flex:1;height:26px;font-size:12px;line-height:26px;color:#92929b}
+.activity-summary>.activity-commit {display:inline-flex;align-items:center;height:26px;line-height:26px;flex:none}
+.activity-date {flex:none;white-space:nowrap}
+.activity-author {max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.activity-subject {flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bookmark-button svg,#bookmarks-button svg {width:22px;height:22px;stroke-width:1.5}
+.nav-bookmark {width:30px;height:30px;right:3px;border-radius:5px}
+.nav-bookmark:hover,.nav-bookmark:focus-visible {background:#e5e5eb;color:#33333b}
+.nav-document .document-link {padding-right:38px}
+@media(max-width:850px) {
+  [data-home-section=changed] .home-heading {flex-wrap:wrap}
+  [data-home-section=changed] .activity-summary {order:3;flex-basis:100%}
+}
+.home-section {container-type:inline-size}
+@container(max-width:600px) {
+  [data-home-section=changed] .home-heading {flex-wrap:wrap}
+  [data-home-section=changed] .activity-summary {order:3;flex-basis:100%}
+}
+.bookmark-button,#bookmarks-button {padding:0}
+.bookmark-button svg,#bookmarks-button svg {flex:none}

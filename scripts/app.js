@@ -116,7 +116,7 @@
       return;
     }
     const root = {folders: new Map(), docs: []};
-    for (const name of ['business-rules', 'use-cases', 'examples']) root.folders.set(name, {folders: new Map(), docs: []});
+    if (!documents.length) { navigation.append(element('p', 'nav-empty', 'В docs/ пока нет спецификаций.')); return; }
     for (const doc of documents) {
       let node = root;
       for (const folder of doc.key.split('/').slice(0, -1)) {

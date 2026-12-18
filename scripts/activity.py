@@ -1,11 +1,18 @@
-"""Файлы последнего коммита, включая исходники сайта."""
+"""Спецификации из последнего затронувшего их коммита."""
+
+from pathlib import PurePosixPath
 
 from history import git
 
 
+def is_specification(path):
+    parts = PurePosixPath(path)
+    return len(parts.parts) > 1 and parts.parts[0] == 'docs' and parts.suffix in {'.yaml', '.yml'}
+
+
 def latest_changes():
-    info = git('log', '-1', '--format=%H%x1f%P%x1f%aI%x1f%an%x1f%s')
-    if info.returncode:
+    info = git('log', '-1', '--format=%H%x1f%P%x1f%aI%x1f%an%x1f%s', '--', ':(glob)docs/**/*.yaml', ':(glob)docs/**/*.yml')
+    if info.returncode or not info.stdout.strip():
         return {'commit': None, 'files': []}
     commit, parents, date, author, subject = info.stdout.strip().split('\x1f', 4)
     base = [parents.split()[0], commit] if parents else ['--root', commit]
@@ -24,6 +31,10 @@ def latest_changes():
             index += 1
         path = parts[index]
         index += 1
+        if not is_specification(path):
+            if previous is not None and is_specification(previous):
+                files.append({'path': previous, 'status': 'D'})
+            continue
         entry = {'path': path, 'status': status[0]}
         if previous is not None:
             entry['previous_path'] = previous
