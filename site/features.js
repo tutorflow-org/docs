@@ -15,6 +15,7 @@ function createDocumentFeatures(api) {
   document.body.append(historyToolbar);
   let fullMode = false, fullView = null, historyAnchor = null;
   let historyShowTimer, historyHideTimer, loadedHistoryKey = null;
+  let currentAttribution = {};
   function hideHistory() {
     clearTimeout(historyShowTimer); clearTimeout(historyHideTimer);
     historyToolbar.hidden = true;
@@ -167,9 +168,12 @@ function createDocumentFeatures(api) {
         if (lateral) { x1 += direction === 'left' ? -gap : gap; x2 += direction === 'left' ? gap : -gap; }
         else if (side) { x1 += gap; x2 -= gap; }
         else { y1 += gap; y2 -= gap; }
+        const tolerance = .75 * base.width / (container.offsetWidth || base.width);
+        if (Math.abs(x1 - x2) < tolerance) x2 = x1;
+        if (Math.abs(y1 - y2) < tolerance) y2 = y1;
         const middle = (y1 + y2) / 2;
         const path = document.createElementNS(ns, 'path');
-        path.setAttribute('d', lateral ? `M${x1} ${y1}H${(x1+x2)/2}V${y2}H${x2}` : side ? `M${x1} ${y1}H${x2}` : `M${x1} ${y1}V${middle}H${x2}V${y2}`);
+        path.setAttribute('d', lateral && y1 === y2 ? `M${x1} ${y1}H${x2}` : !lateral && !side && x1 === x2 ? `M${x1} ${y1}V${y2}` : lateral ? `M${x1} ${y1}H${(x1+x2)/2}V${y2}H${x2}` : side ? `M${x1} ${y1}H${x2}` : `M${x1} ${y1}V${middle}H${x2}V${y2}`);
         path.setAttribute('marker-end', `url(#${id})`);
         svg.append(path);
       }
@@ -336,7 +340,8 @@ function createDocumentFeatures(api) {
         let bottom = 40;
         for (const entry of sideGroups[side]) {
           const source = entry.source?.getBoundingClientRect();
-          const desired = source ? (source.top - base.top + source.height / 2) / scale - entry.condition.offsetHeight / 2 : main.offsetHeight + 80;
+          const conditionTop = (entry.condition.getBoundingClientRect().top - entry.group.getBoundingClientRect().top) / scale;
+          const desired = source ? (source.top - base.top + source.height / 2) / scale - conditionTop - entry.condition.offsetHeight / 2 : main.offsetHeight + 80;
           const top = Math.max(40, desired, bottom);
           entry.group.style.top = `${top}px`;
           bottom = top + entry.group.offsetHeight + 48; height = Math.max(height, bottom);
@@ -457,7 +462,20 @@ function createDocumentFeatures(api) {
     }
     return structuredClone(after);
   }
-  function highlightUnified(container, beforeValue, afterValue, field, hasBefore, hasAfter) {
+  function lineCommit(line, metadata, sourceNode) {
+    const pending = !metadata || /^0+$/.test(metadata.hash || '');
+    const date = pending ? '' : new Date(metadata.date).toLocaleString('ru-RU', {timeZone: 'Asia/Krasnoyarsk', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'});
+    const note = element('span', 'line-commit', pending ? 'Не закоммичено' : `${metadata.author} · ${date}`);
+    note.title = pending ? 'Изменения рабочей копии' : `${metadata.subject} · ${metadata.hash.slice(0,7)}`;
+    if (!sourceNode.closest('a')) {
+      note.setAttribute('role', 'button'); note.tabIndex = 0;
+      const open = event => { event.preventDefault(); event.stopPropagation(); showHistory(note, api.current()); };
+      note.addEventListener('click', open);
+      note.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') open(event); });
+    }
+    line.append(note);
+  }
+  function highlightUnified(container, beforeValue, afterValue, field, hasBefore, hasAfter, paths = {}) {
     const before = hasBefore ? flattened(beforeValue, field) : new Map();
     const after = hasAfter ? flattened(afterValue, field) : new Map();
     for (const path of new Set([...before.keys(), ...after.keys()])) {
@@ -476,8 +494,15 @@ function createDocumentFeatures(api) {
         if (before.has(path) && after.has(path)) characterDiff(oldText, newText, left, right);
         else if (before.has(path)) left.append(element('del', '', oldText));
         else right.append(element('ins', '', newText));
-        if (before.has(path)) pair.append(left);
-        if (after.has(path)) pair.append(right);
+        const suffix = path.slice(field.length);
+        if (before.has(path)) {
+          lineCommit(left, selectedRevision?.attribution?.[(paths.beforePath || field) + suffix], node);
+          pair.append(left);
+        }
+        if (after.has(path)) {
+          lineCommit(right, currentAttribution[(paths.afterPath || field) + suffix], node);
+          pair.append(right);
+        }
         node.replaceChildren(pair);
         if (!after.has(path)) node.dataset.searchPath = `before:${path}`;
       }
@@ -507,7 +532,7 @@ function createDocumentFeatures(api) {
       for (const node of row.querySelectorAll('[data-search-path]')) node.dataset.searchPath = node.dataset.searchPath.replace(`${field}.0`, `${field}.${index}`);
       if (row.dataset.searchPath) row.dataset.searchPath = `${field}.${index}`;
       list.append(row);
-      highlightUnified(row, hasBefore ? before[pair.before] : undefined, hasAfter ? after[pair.after] : undefined, `${field}.${index}`, hasBefore, hasAfter);
+      highlightUnified(row, hasBefore ? before[pair.before] : undefined, hasAfter ? after[pair.after] : undefined, `${field}.${index}`, hasBefore, hasAfter, {beforePath: `${field}.${pair.before}`, afterPath: `${field}.${pair.after}`});
     }
   }
   function fieldComparison(doc, field, diagrams) {
@@ -598,7 +623,8 @@ function createDocumentFeatures(api) {
         const payload = await response.json();
         if (!response.ok) throw new Error(payload.error || 'Не удалось прочитать историю');
         revisions = payload.revisions;
-      } else revisions = api.histories()[doc.key] || [];
+        currentAttribution = payload.attribution || {};
+      } else { revisions = api.histories()[doc.key] || []; currentAttribution = api.attributions()[doc.key] || {}; }
       if (request !== historyRequest || api.current()?.key !== doc.key) return;
       loadedHistoryKey = doc.key;
       const initial = revisions.find(revision => revision.hash === selectedRevision?.hash) || revisions.find(revision => JSON.stringify(revision.data) !== JSON.stringify(api.current().data)) || revisions[0] || null;
@@ -631,7 +657,7 @@ function createDocumentFeatures(api) {
   function render(doc) {
     hidePreview(); hideHistory(); clearDiagrams();
     const same = viewDocumentKey === doc.key;
-    if (!same) { sectionViews.clear(); fullMode = false; historyOn = false; selectedRevision = null; loadedHistoryKey = null; historyRequest++; }
+    if (!same) { sectionViews.clear(); fullMode = false; historyOn = false; selectedRevision = null; loadedHistoryKey = null; currentAttribution = {}; historyRequest++; }
     viewDocumentKey = doc.key;
     renderConnections(doc);
     const fields = [...diagramFields].filter(field => Array.isArray(doc.data[field]) && doc.data[field].length);
@@ -653,13 +679,6 @@ function createDocumentFeatures(api) {
       controls.append(full);
     }
     const history = iconButton('Изменения', 'history'); history.dataset.mode = 'history';
-    history.addEventListener('pointerenter', () => showHistory(history, api.current()));
-    history.addEventListener('pointerleave', event => {
-      clearTimeout(historyShowTimer);
-      if (!historyToolbar.contains(event.relatedTarget) && document.activeElement !== history) historyHideTimer = setTimeout(hideHistory, 180);
-    });
-    history.addEventListener('focusin', () => showHistory(history, api.current()));
-    history.addEventListener('focusout', event => { if (!historyToolbar.contains(event.relatedTarget)) hideHistory(); });
     history.addEventListener('click', () => {
       hideHistory();
       historyOn = !historyOn;

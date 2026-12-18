@@ -47,6 +47,10 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(len(revisions[0]['hash']), 40)
         self.assertEqual(revisions[0]['subject'], 'Новое название')
         self.assertEqual(revisions[0]['author'], 'Fixture')
+        self.assertEqual(revisions[0]['attribution']['title']['hash'], revisions[0]['hash'])
+        self.assertEqual(revisions[0]['attribution']['id']['hash'], revisions[-1]['hash'])
+        pending = history.document_attribution('renamed.yaml')
+        self.assertEqual(set(pending['title']['hash']), {'0'})
 
     def test_rejects_external_paths(self):
         for path in ['../secret.yaml', '/tmp/secret.yaml', 'site/app.js']:

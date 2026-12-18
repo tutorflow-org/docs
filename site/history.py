@@ -47,5 +47,54 @@ def document_history(relative):
             continue
         if not isinstance(data, dict):
             continue
-        revisions.append({'hash': commit, 'date': date, 'author': author, 'subject': subject, 'data': data})
+        revisions.append({'hash': commit, 'date': date, 'author': author, 'subject': subject, 'data': data, 'attribution': document_attribution(changed_path, snapshot.stdout, commit)})
     return revisions
+
+
+def document_attribution(relative, text=None, revision=None):
+    """Связывает значения YAML с коммитами их строк через git blame."""
+    import re
+    from datetime import datetime, timezone
+
+    path = Path(relative)
+    if path.is_absolute() or '..' in path.parts or path.suffix not in {'.yaml', '.yml'}:
+        raise ValueError('Некорректный путь документа')
+    if text is None:
+        text = (ROOT / path).read_text()
+    args = ['blame', '--line-porcelain']
+    if revision:
+        args.append(revision)
+    result = git(*args, '--', relative)
+    if result.returncode:
+        return {}
+    lines = {}
+    current = None
+    for line in result.stdout.splitlines():
+        match = re.fullmatch(r'([0-9a-f]{40,64}) \d+ (\d+)(?: \d+)?', line)
+        if match:
+            current = {'hash': match[1], 'line': int(match[2])}
+        elif current is not None:
+            if line.startswith('author '): current['author'] = line[7:]
+            elif line.startswith('author-time '): current['time'] = int(line[12:])
+            elif line.startswith('summary '): current['subject'] = line[8:]
+            elif line.startswith('\t'):
+                current['date'] = datetime.fromtimestamp(current.get('time', 0), timezone.utc).isoformat()
+                lines[current['line']] = {key: value for key, value in current.items() if key != 'line'}
+                current = None
+    try:
+        root = yaml.compose(text, Loader=DocumentLoader)
+    except yaml.YAMLError:
+        return {}
+    attribution = {}
+    def walk(node, key=''):
+        if isinstance(node, yaml.MappingNode):
+            for name, value in node.value:
+                walk(value, f'{key}.{name.value}' if key else name.value)
+        elif isinstance(node, yaml.SequenceNode):
+            for index, value in enumerate(node.value): walk(value, f'{key}.{index}')
+        elif isinstance(node, yaml.ScalarNode):
+            end = node.end_mark.line + (1 if node.end_mark.column else 0)
+            candidates = [lines[number] for number in range(node.start_mark.line + 1, max(node.start_mark.line + 2, end + 1)) if number in lines]
+            if candidates: attribution[key] = max(candidates, key=lambda value: value.get('time', 0))
+    if root: walk(root)
+    return attribution

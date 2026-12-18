@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  let {schemas, documents, live, histories = {}} = JSON.parse(document.getElementById('document-data').textContent);
+  let {schemas, documents, live, histories = {}, attributions = {}} = JSON.parse(document.getElementById('document-data').textContent);
   const navigation = document.getElementById('navigation');
   const header = document.getElementById('document-header');
   const body = document.getElementById('document-body');
@@ -33,7 +33,7 @@
   let renderedQuery = '';
   let activeTerms = [];
 
-  const features = createDocumentFeatures({layout: positionPageControls, renderValue, element, urlFor, header, body, toc, documents: () => documents, schemas: () => schemas, current: () => currentDocument, title: documentTitle, records: textRecords, highlight: appendHighlighted, live: () => live, histories: () => histories, terms: () => activeTerms});
+  const features = createDocumentFeatures({layout: positionPageControls, renderValue, element, urlFor, header, body, toc, documents: () => documents, schemas: () => schemas, current: () => currentDocument, title: documentTitle, records: textRecords, highlight: appendHighlighted, live: () => live, histories: () => histories, attributions: () => attributions, terms: () => activeTerms});
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -228,7 +228,7 @@
   function renderDocument(doc) {
     currentDocument = doc;
     const schema = schemas[doc.kind];
-    document.title = `${documentTitle(doc)} · Docs`;
+    document.title = 'Docs';
     clearContent();
     header.append(breadcrumb(pathParts(doc.key, true)));
     const identifier = element('div', 'document-id');
@@ -291,7 +291,7 @@
     clearContent();
     document.querySelector('.contents').hidden = true;
     const title = folder.split('/').at(-1) || 'Docs';
-    document.title = `${title} · Docs`;
+    document.title = 'Docs';
     header.append(breadcrumb(pathParts(folder)));
     header.append(element('h1', '', title));
     const items = documents.filter(doc => !folder || doc.key.startsWith(folder + '/')).sort(compareDocuments);
@@ -359,7 +359,7 @@
       if (match) {
         const text = target.querySelector?.('.diff-after') || target;
         const mark = element('mark', 'source-highlight');
-        mark.append(...text.childNodes); text.append(mark);
+        mark.append(...[...text.childNodes].filter(node => !node.classList?.contains('line-commit'))); text.prepend(mark);
         target.setAttribute('tabindex', '-1'); target.focus({preventScroll: true});
         setTimeout(() => { if (mark.isConnected) mark.replaceWith(...mark.childNodes); }, 5500);
       }

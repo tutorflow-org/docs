@@ -5,7 +5,7 @@ import hashlib
 import json
 import yaml
 from urllib.parse import parse_qs, urlsplit
-from history import document_history
+from history import document_history, document_attribution
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 from build import ROOT, load_documents, render_page
@@ -24,7 +24,7 @@ class DocumentationHandler(SimpleHTTPRequestHandler):
                 if relative not in {doc['key'] for doc in payload['documents']}:
                     self.send_body(404, 'application/json', json.dumps({'error': 'Документ не найден'}, ensure_ascii=False))
                     return
-                self.send_body(200, 'application/json', json.dumps({'revisions': document_history(relative)}, ensure_ascii=False))
+                self.send_body(200, 'application/json', json.dumps({'revisions': document_history(relative), 'attribution': document_attribution(relative)}, ensure_ascii=False))
             except (ValueError, OSError, yaml.YAMLError) as error:
                 self.send_body(422, 'application/json', json.dumps({'error': str(error)}, ensure_ascii=False))
             return

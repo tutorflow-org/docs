@@ -312,3 +312,11 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .commit-date {flex:none}
 .commit-subject {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;margin-top:5px;color:#777783}
 .commit-hash {display:block;font:10px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#9999a1;margin-top:3px}
+
+.line-commit {display:inline;margin-left:10px;font:11px/1.6 'Golos Text',sans-serif;color:#777783;opacity:0;white-space:nowrap;transition:opacity .12s ease;user-select:none}
+.diff-line:hover>.line-commit,.diff-line-pair:focus-within .line-commit,.flow-node:focus-visible .line-commit {opacity:.55}
+.line-commit[role=button] {cursor:pointer}
+.line-commit:hover,.line-commit:focus-visible {opacity:.9!important}
+.flow-connectors>path {stroke-linejoin:miter;stroke-linecap:butt}
+.sidebar-title {display:flex;align-items:center;gap:9px}
+.docs-mark {display:block;width:23px;height:23px;flex:none}
