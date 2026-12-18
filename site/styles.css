@@ -324,3 +324,50 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .document-link:focus-visible {background:#f0f0f2}
 .connection-link:focus-visible .reference-link {background:#e8e8ec;color:#333}
 .flow-node:focus-visible {border-color:#a1a1aa;background:#fafafa}
+
+/* Document rows use separators at rest and a card outline on hover. */
+.collection-list {gap:0}
+.collection-list>li {position:relative;padding:3px 0}
+.collection-list>li+li {border-top:1px solid var(--border)}
+.collection-list a {border:1px solid transparent;background:transparent}
+.collection-list a:hover,.collection-list a:focus-visible {border-color:#dedee4;background:#fafafa}
+.card-document>a {padding-right:48px}
+.bookmark-button svg {width:17px;height:17px}
+.bookmark-button[aria-pressed=true] {color:#454551}
+.bookmark-button[aria-pressed=true] svg {fill:#454551}
+.nav-document {position:relative;min-width:0}
+.nav-document .document-link {padding-right:34px}
+.nav-document:hover .document-link {background:#f0f0f2;outline:1px solid #e0e0e6;outline-offset:-1px}
+.nav-bookmark {position:absolute;right:3px;top:50%;transform:translateY(-50%);width:26px;height:28px;opacity:0}
+.nav-document:hover .nav-bookmark,.nav-document:focus-within .nav-bookmark,.nav-bookmark[aria-pressed=true] {opacity:1}
+.card-bookmark {position:absolute;right:10px;top:50%;transform:translateY(-50%);opacity:0}
+.card-document:hover .card-bookmark,.card-document:focus-within .card-bookmark,.card-bookmark[aria-pressed=true] {opacity:1}
+.document-title-row {gap:8px}
+.active-bookmark {margin-top:4px}
+#bookmarks-button[aria-pressed=true] {color:#454551;background:#ececf0}
+#bookmarks-button[aria-pressed=true] svg {fill:#454551}
+.nav-empty {font-size:13px;color:#92929b;margin:10px 8px}
+.home-section {margin:0 0 34px}
+.home-heading {display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.home-heading h2 {font-size:18px;font-weight:550;letter-spacing:-.25px}
+.home-heading .show-all {margin-left:auto}
+.show-all {border:0;padding:0;background:transparent;color:#777783;font-size:12px;line-height:1.6;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.show-all:hover {color:#333}
+.home-empty {font-size:14px;color:#92929b;margin:6px 0 0}
+.activity-file {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px!important;border-radius:6px;outline:1px solid transparent;outline-offset:-1px}
+.activity-file:hover {outline-color:#dedee4;background:#fafafa}
+.activity-path {font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#55555e;overflow-wrap:anywhere;min-width:0}
+.activity-file-status {font-size:12px;color:#92929b;flex:none}
+.activity-commit {font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#92929b}
+.sidebar-heading {height:32px;min-height:32px;align-items:center}
+.sidebar-title {height:32px;line-height:1;align-items:center;gap:8px;min-width:0}
+.sidebar-title>span {display:flex;align-items:center;height:32px;line-height:1}
+.sidebar-toolbar {height:32px;align-items:center}
+.docs-mark {width:22px;height:22px}
+.current-version-title {display:block;font-size:13px;color:#33333b;font-weight:500}
+@media(max-width:600px) {
+  .home-heading {gap:8px}
+  .home-heading h2 {font-size:17px}
+  .show-all {font-size:11px}
+  .activity-file {padding:12px!important;gap:10px}
+}

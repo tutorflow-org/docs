@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  let {schemas, documents, live, histories = {}, attributions = {}} = JSON.parse(document.getElementById('document-data').textContent);
+  let {schemas, documents, live, histories = {}, attributions = {}, activity = {commit:null,files:[]}} = JSON.parse(document.getElementById('document-data').textContent);
   const navigation = document.getElementById('navigation');
   const header = document.getElementById('document-header');
   const body = document.getElementById('document-body');
@@ -34,6 +34,12 @@
   let activeTerms = [];
 
   const features = createDocumentFeatures({layout: positionPageControls, renderValue, element, urlFor, header, body, toc, documents: () => documents, schemas: () => schemas, current: () => currentDocument, title: documentTitle, records: textRecords, highlight: appendHighlighted, live: () => live, histories: () => histories, attributions: () => attributions, terms: () => activeTerms});
+
+  const home = createDocsHome({element, urlFor, documents: () => documents, activity: () => activity, compare: compareDocuments, title: documentTitle, reference: features.reference, personalChanged() {
+    renderNavigation();
+    const params = new URLSearchParams(location.hash.slice(1));
+    if (!currentDocument && (params.get('folder') || '') === '') route(true);
+  }});
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -95,11 +101,20 @@
     if (currentDocument?.key === doc.key) link.setAttribute('aria-current', 'page');
     link.append(element('span', 'link-id', doc.data.id));
     if ('title' in doc.data) link.append(element('span', 'link-title', doc.data.title ?? 'Не заполнено'));
-    container.append(link);
+    const row = element('div', 'nav-document');
+    row.append(link, home.bookmarkButton(doc, 'nav-bookmark'));
+    container.append(row);
   }
 
   function renderNavigation() {
     navigation.replaceChildren();
+    home.updateFilter();
+    if (home.bookmarksOnly()) {
+      const saved = documents.filter(home.isBookmarked).sort(compareDocuments);
+      if (!saved.length) navigation.append(element('p', 'nav-empty', 'Нет закладок'));
+      saved.forEach(doc => appendDocument(navigation, doc));
+      return;
+    }
     const root = {folders: new Map(), docs: []};
     for (const name of ['business-rules', 'use-cases', 'examples']) root.folders.set(name, {folders: new Map(), docs: []});
     for (const doc of documents) {
@@ -226,7 +241,9 @@
   }
 
   function renderDocument(doc) {
+    const visited = currentDocument?.key !== doc.key;
     currentDocument = doc;
+    if (visited) home.visit(doc);
     const schema = schemas[doc.kind];
     document.title = 'Docs';
     clearContent();
@@ -240,7 +257,7 @@
       title.id = 'field-title';
       appendHighlighted(title, doc.data.title ?? 'Не заполнено', activeTerms);
       const titleRow = element('div', 'document-title-row');
-      titleRow.append(title);
+      titleRow.append(title, home.bookmarkButton(doc, 'active-bookmark'));
       header.append(titleRow);
     }
     const metadata = element('div', 'metadata');
@@ -294,17 +311,10 @@
     document.title = 'Docs';
     header.append(breadcrumb(pathParts(folder)));
     header.append(element('h1', '', title));
+    if (!folder) { home.renderHome(body); renderNavigation(); return; }
     const items = documents.filter(doc => !folder || doc.key.startsWith(folder + '/')).sort(compareDocuments);
     const list = element('ul', 'collection-list');
-    for (const doc of items) {
-      const item = element('li');
-      const link = element('a');
-      link.href = urlFor({doc: doc.key});
-      link.append(element('span', 'collection-id', doc.data.id));
-      if ('title' in doc.data) link.append(element('span', 'collection-title', doc.data.title ?? 'Не заполнено'));
-      item.append(link);
-      list.append(item);
-    }
+    for (const doc of items) list.append(home.docCard(doc));
     body.append(items.length ? list : element('p', 'empty-state', 'Документов пока нет'));
     renderNavigation();
   }
@@ -334,6 +344,7 @@
     const queryChanged = query !== renderedQuery;
     renderedQuery = query;
     activeTerms = searchTerms(query);
+    if (!params.size) { renderCollection(''); return; }
     if (params.has('folder') || params.has('collection') || params.has('kind')) {
       renderCollection(params.get('folder') ?? (params.get('collection') === 'examples' ? 'examples' : typeNames[params.get('kind')] || ''));
       if (!forceRender) window.scrollTo({top: history.state?.docsScrollY ?? 0, behavior: 'instant'});
@@ -591,11 +602,13 @@
         const payload = await response.json();
         if (!response.ok) throw new Error(payload.error || 'Ошибка чтения YAML');
         const scroll = window.scrollY;
+        const activityChanged = JSON.stringify(activity) !== JSON.stringify(payload.activity);
+        activity = payload.activity || {commit:null,files:[]};
         const changed = JSON.stringify(documents) !== JSON.stringify(payload.documents) || JSON.stringify(schemas) !== JSON.stringify(payload.schemas);
         schemas = payload.schemas;
         documents = payload.documents;
         etag = response.headers.get('ETag');
-        if (changed) {
+        if (changed || (activityChanged && !currentDocument)) {
           route(true);
           if (searchDialog.open) renderSearchResults();
           window.scrollTo({top: scroll, behavior: 'instant'});

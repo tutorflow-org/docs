@@ -34,6 +34,15 @@ function createDocumentFeatures(api) {
       if (loadedHistoryKey !== doc.key) loadHistory(doc);
     }, 350);
   }
+  function historyAnchorEvents(control) {
+    control.addEventListener('pointerenter', () => showHistory(control, api.current()));
+    control.addEventListener('pointerleave', event => {
+      clearTimeout(historyShowTimer);
+      if (!historyToolbar.contains(event.relatedTarget) && document.activeElement !== control) historyHideTimer = setTimeout(hideHistory, 180);
+    });
+    control.addEventListener('focusin', () => showHistory(control, api.current()));
+    control.addEventListener('focusout', event => { if (!historyToolbar.contains(event.relatedTarget)) hideHistory(); });
+  }
   historyToolbar.addEventListener('pointerenter', () => clearTimeout(historyHideTimer));
   historyToolbar.addEventListener('pointerleave', hideHistory);
   window.addEventListener('scroll', hideHistory, {passive: true});
@@ -473,6 +482,7 @@ function createDocumentFeatures(api) {
       note.addEventListener('click', open);
       note.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') open(event); });
     }
+    historyAnchorEvents(note);
     line.append(note);
   }
   function highlightUnified(container, beforeValue, afterValue, field, hasBefore, hasAfter, paths = {}) {
@@ -633,9 +643,18 @@ function createDocumentFeatures(api) {
       if (!revisions.length) historyToolbar.append(element('span', 'history-status', 'Истории пока нет'));
       else {
         const choices = element('div', 'commit-choices');
+        const current = element('button', 'commit-choice current-version'); current.type = 'button';
+        current.setAttribute('aria-pressed', String(!historyOn));
+        current.append(element('span', 'current-version-title', 'Текущая версия'), element('span', 'commit-subject', 'Закрыть сравнение'));
+        current.addEventListener('click', () => {
+          historyOn = false; selectedRevision = null;
+          choices.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button === current)));
+          hideHistory(); applyPresentation(api.current());
+        });
+        choices.append(current);
         for (const revision of revisions) {
           const button = element('button', 'commit-choice'); button.type = 'button';
-          button.setAttribute('aria-pressed', String(revision.hash === selectedRevision?.hash));
+          button.setAttribute('aria-pressed', String(historyOn && revision.hash === selectedRevision?.hash));
           const metadata = element('span', 'commit-metadata');
           metadata.append(element('span', 'commit-date', new Date(revision.date).toLocaleString('ru-RU', {timeZone: 'Asia/Krasnoyarsk'})), element('span', 'commit-author', revision.author || 'Автор не указан'));
           const subject = element('span', 'commit-subject', revision.subject); subject.title = revision.subject;
@@ -679,6 +698,7 @@ function createDocumentFeatures(api) {
       controls.append(full);
     }
     const history = iconButton('Изменения', 'history'); history.dataset.mode = 'history';
+    historyAnchorEvents(history);
     history.addEventListener('click', () => {
       hideHistory();
       historyOn = !historyOn;
