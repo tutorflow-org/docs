@@ -6,15 +6,12 @@ import json
 import yaml
 from urllib.parse import parse_qs, urlsplit
 from history import document_history, document_attribution
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from build import ROOT, load_documents, render_page
+from build import load_documents, render_page
 
 
-class DocumentationHandler(SimpleHTTPRequestHandler):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=str(ROOT), **kwargs)
-
+class DocumentationHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         route = urlsplit(self.path).path
         if route == '/__history':
@@ -29,7 +26,8 @@ class DocumentationHandler(SimpleHTTPRequestHandler):
                 self.send_body(422, 'application/json', json.dumps({'error': str(error)}, ensure_ascii=False))
             return
         if route not in {'/', '/index.html', '/__documents'}:
-            return super().do_GET()
+            self.send_body(404, 'application/json', json.dumps({'error': 'Страница не найдена'}, ensure_ascii=False))
+            return
         try:
             payload = load_documents()
             payload['live'] = True
@@ -48,6 +46,8 @@ class DocumentationHandler(SimpleHTTPRequestHandler):
         else:
             self.send_body(200, 'text/html', render_page(payload))
 
+    do_HEAD = do_GET
+
     def send_body(self, status, content_type, content, etag=None):
         encoded = content.encode('utf-8')
         self.send_response(status)
@@ -57,7 +57,8 @@ class DocumentationHandler(SimpleHTTPRequestHandler):
         if etag:
             self.send_header('ETag', etag)
         self.end_headers()
-        self.wfile.write(encoded)
+        if self.command != 'HEAD':
+            self.wfile.write(encoded)
 
     def log_message(self, message, *args):
         if args and str(args[1]) not in {'200', '304'}:
