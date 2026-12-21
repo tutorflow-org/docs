@@ -1,5 +1,5 @@
 function createDocsHome(api) {
-  const {element, urlFor} = api;
+  const {urlFor} = api;
   const expanded = new Set();
   let personal = {bookmarks: [], recent: [], bookmarksOnly: false};
   function restore() {
@@ -13,15 +13,10 @@ function createDocsHome(api) {
   function save() { try { localStorage.setItem('docs-personal', JSON.stringify(personal)); } catch { /* Storage is optional. */ } }
   restore();
   function bookmarkButton(doc, className = '') {
-    const button = element('button', `icon-button bookmark-button ${className}`);
-    button.type = 'button'; button.dataset.bookmarkId = doc.data.id;
+    const button = createIconButton(`Закладка: ${doc.data.id}`, 'M4 2.5h12v15l-6-3.5L4 17.5z', `bookmark-button ${className}`);
+    button.dataset.bookmarkId = doc.data.id;
     button.setAttribute('aria-pressed', String(personal.bookmarks.includes(doc.data.id)));
-    button.setAttribute('aria-label', `Закладка: ${doc.data.id}`);
     button.title = personal.bookmarks.includes(doc.data.id) ? 'Убрать из закладок' : 'Добавить в закладки';
-    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    icon.setAttribute('viewBox', '0 0 20 20'); icon.setAttribute('aria-hidden', 'true');
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', 'M4 2.5h12v15l-6-3.5L4 17.5z'); icon.append(path); button.append(icon);
     button.addEventListener('click', event => {
       event.stopPropagation();
       const saved = personal.bookmarks.includes(doc.data.id);

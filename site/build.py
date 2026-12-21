@@ -26,7 +26,8 @@ def render_page(payload):
     page = page.replace('/* ICON */', 'data:image/svg+xml,' + quote(icon))
     page = page.replace('/* LOGO */', icon.replace('<svg ', '<svg class="docs-mark" aria-hidden="true" '))
     page = page.replace('/* STYLES */', (ROOT / 'site/styles.css').read_text())
-    page = page.replace('/* SCRIPT */', (ROOT / 'site/diff.js').read_text() + '\n' + (ROOT / 'site/canvas.js').read_text() + '\n' + (ROOT / 'site/features.js').read_text() + '\n' + (ROOT / 'site/home.js').read_text() + '\n' + (ROOT / 'site/app.js').read_text())
+    scripts = ['dom.js', 'diff.js', 'canvas.js', 'features.js', 'home.js', 'app.js']
+    page = page.replace('/* SCRIPT */', '\n'.join((ROOT / 'site' / name).read_text() for name in scripts))
     return page.replace('/* DATA */', embedded)
 
 

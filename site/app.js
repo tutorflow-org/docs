@@ -21,7 +21,6 @@
   const collator = new Intl.Collator('ru', {numeric: true, sensitivity: 'base'});
   const expandedGroups = new Map();
   const typeNames = {br: 'business-rules', uc: 'use-cases'};
-  const collectionNames = {all: 'Docs', examples: 'examples', documents: 'Docs'};
   let currentDocument = null;
   let sortKey = 'id';
   let normalWidth = 250;
@@ -33,20 +32,13 @@
   let renderedQuery = '';
   let activeTerms = [];
 
-  const features = createDocumentFeatures({layout: positionPageControls, renderValue, element, urlFor, header, body, toc, documents: () => documents, schemas: () => schemas, current: () => currentDocument, title: documentTitle, records: textRecords, highlight: appendHighlighted, live: () => live, histories: () => histories, attributions: () => attributions, terms: () => activeTerms});
+  const features = createDocumentFeatures({layout: positionPageControls, renderValue, urlFor, header, body, toc, documents: () => documents, schemas: () => schemas, current: () => currentDocument, title: documentTitle, records: textRecords, highlight: appendHighlighted, live: () => live, histories: () => histories, attributions: () => attributions, terms: () => activeTerms});
 
-  const home = createDocsHome({element, urlFor, documents: () => documents, activity: () => activity, compare: compareDocuments, title: documentTitle, reference: features.reference, personalChanged() {
+  const home = createDocsHome({urlFor, documents: () => documents, activity: () => activity, compare: compareDocuments, title: documentTitle, reference: features.reference, personalChanged() {
     renderNavigation();
     const params = new URLSearchParams(location.hash.slice(1));
     if (!currentDocument && (params.get('folder') || '') === '') route(true);
   }});
-
-  function element(tag, className, text) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  }
 
   function urlFor(params) {
     return '#' + new URLSearchParams(params).toString();
@@ -75,13 +67,7 @@
     const details = element('details');
     details.open = expandedGroups.get(key) ?? true;
     const summary = element('summary');
-    const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    chevron.setAttribute('viewBox', '0 0 16 16');
-    chevron.setAttribute('class', 'nav-chevron');
-    chevron.setAttribute('aria-hidden', 'true');
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', 'M6 3.5 10 8 6 12.5');
-    chevron.append(path);
+    const chevron = svgElement('svg', {viewBox: '0 0 16 16', class: 'nav-chevron', 'aria-hidden': 'true'}, svgElement('path', {d: 'M6 3.5 10 8 6 12.5'}));
     summary.append(chevron, element('span', 'nav-group-label', label));
     summary.title = label;
     summary.append(element('span', 'nav-count', String(count)));

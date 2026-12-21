@@ -1,4 +1,4 @@
-function createDiagramCanvas(element, content, options = {}) {
+function createDiagramCanvas(content, options = {}) {
   const root = element('div', `diagram-canvas${options.full ? ' full-canvas' : ''}`);
   const viewport = element('div', 'diagram-viewport');
   viewport.tabIndex = 0;
@@ -38,9 +38,7 @@ function createDiagramCanvas(element, content, options = {}) {
     center: 'M10 2v3M10 15v3M2 10h3M15 10h3M10 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8'
   };
   function button(label, icon, action) {
-    const control = element('button', 'icon-button'); control.type = 'button'; control.title = label; control.setAttribute('aria-label', label);
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 20 20'); svg.setAttribute('aria-hidden', 'true');
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', shapes[icon]); svg.append(path); control.append(svg);
+    const control = createIconButton(label, shapes[icon]);
     control.addEventListener('click', action); toolbar.append(control);
   }
   button('Уменьшить', 'minus', () => zoom(1 / 1.2));

@@ -86,7 +86,7 @@ def read_collection(root=ROOT, collection='docs'):
     """Продуктовые документы и примеры проверяются как независимые коллекции."""
     root = Path(root)
     schema = json.loads((root / 'schemas/documents.json').read_text(encoding='utf-8'))
-    documents, errors, locations = [], [], {}
+    documents, errors, locations, sources = [], [], {}, {}
     for path in yaml_files(root / collection):
         relative = path.relative_to(root).as_posix()
         try:
@@ -130,12 +130,12 @@ def read_collection(root=ROOT, collection='docs'):
         if identifier in locations:
             report(('id',), f'повторяющийся ID; уже объявлен в {locations[identifier]}')
         locations[identifier] = relative
+        sources[relative] = lines
         documents.append({'key': relative, 'kind': kind, 'collection': 'documents', 'data': data})
 
     ids = set(locations)
     for doc in documents:
-        text = (root / doc['key']).read_text(encoding='utf-8')
-        lines = source_lines(text)
+        lines = sources[doc['key']]
         for field, value in scalar_values(doc['data']):
             if field == ('id',) or not isinstance(value, str):
                 continue

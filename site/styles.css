@@ -12,9 +12,9 @@ a:focus-visible {text-decoration:underline;text-underline-offset:3px}
 .layout {min-height:100vh}
 .reading-layout {margin-left:var(--sidebar-width);margin-right:244px;min-height:100vh}
 .sidebar {position:fixed;left:0;top:0;width:var(--sidebar-width);height:100dvh;min-width:0;border-right:1px solid var(--border);padding:20px 12px 12px;display:flex;flex-direction:column;background:#fafafa;z-index:6}
-.sidebar-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 3px 23px}
+.sidebar-heading {display:flex;justify-content:space-between;gap:8px;margin:0 3px 23px}
 .sidebar-title {flex:1;font-size:16px;font-weight:600;letter-spacing:-.3px;white-space:nowrap}
-.sidebar-toolbar {display:flex;align-items:center;gap:3px}
+.sidebar-toolbar {display:flex;gap:3px}
 .icon-button {width:var(--control-height);height:var(--control-height);display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;border-radius:5px;background:transparent;color:#777;font-size:20px;line-height:1}
 .icon-button:hover {background:#f2f2f2;color:#222}
 .icon-button svg,.search-input-row svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
@@ -63,7 +63,7 @@ h1 {font-size:32px;line-height:1.25;font-weight:600;letter-spacing:-.8px;margin:
 .metadata-label {color:#71717a}
 .area-chip {background:#f0f0f2;color:#55555e}
 .field-section {padding:0;margin:0 0 40px;scroll-margin-top:28px}
-.field-heading {display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:18px}
+.field-heading {display:flex;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:18px}
 h2 {font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-.3px;margin:0}
 .field-section p {margin:0;line-height:1.75;color:#37373d;font-size:16px;overflow-wrap:anywhere;white-space:pre-wrap}
 .field-section ul,.field-section ol {padding-left:22px;margin:0;color:#37373d;font-size:16px;line-height:1.75}
@@ -96,9 +96,9 @@ h2 {font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-.3px;margin:0
 .toc-link:hover {color:#333}
 .toc-link[aria-current=location] {color:#25252b;border-left-color:#55555e}
 .empty-state {font-size:15px;color:#71717a;margin-top:20px}
-.collection-list {list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.collection-list a {display:block;padding:14px 16px;border:0;border-radius:6px;background:#fafafa;transition:background .12s ease}
-.collection-list a:hover,.collection-list a:focus-visible {background:#f0f0f2;text-decoration:none}
+.collection-list {list-style:none;padding:0;margin:0;display:grid}
+.collection-list a {display:block;padding:14px 16px;border-radius:6px;transition:background .12s ease}
+.collection-list a:hover,.collection-list a:focus-visible {text-decoration:none}
 .collection-id {display:block;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#71717a}
 .collection-title {display:block;margin-top:4px;font-size:16px;font-weight:500;line-height:1.55}
 .skip-link {position:fixed;left:15px;top:-100px;z-index:20;background:#fff;border:1px solid #ddd;padding:8px 15px}
@@ -149,29 +149,29 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 }
 @media(prefers-reduced-motion:reduce) {*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
-.document-title-row {display:flex;align-items:flex-start;gap:16px;margin-bottom:20px}
+.document-title-row {display:flex;align-items:flex-start;margin-bottom:20px}
 .document-title-row h1 {flex:1;min-width:0;margin:0}
 .document-views {display:flex;align-items:center;gap:4px;flex:none;padding-top:4px;margin-left:auto}
 .view-button {color:#85858e}
 .view-button:hover,.view-button[aria-expanded=true] {background:#f0f0f2;color:#33333b}
 .view-button svg {width:18px;height:18px}
-.scenario-flow {position:relative;display:flex;flex-direction:column;gap:48px;margin-top:24px}
-.flow-node {position:relative;z-index:1;display:flex;flex-direction:column;gap:7px;min-width:0;padding:16px;background:#fff;border:1px solid #dedee3;border-radius:7px;text-decoration:none}
+.scenario-flow {position:relative;display:flex;flex-direction:column;margin-top:24px}
+.flow-node {position:relative;z-index:1;display:flex;flex-direction:column;gap:7px;min-width:0;padding:16px;background:#fff;border:1px solid #dedee3;text-decoration:none}
 .flow-node:hover {border-color:#a1a1aa;background:#fafafa}
 .flow-label {font-size:12px;color:#71717a;line-height:1.5}
 .flow-text {font-size:14px;line-height:1.7;color:#37373d;white-space:pre-wrap;overflow-wrap:anywhere}
 .flow-boundary {background:#f8f8f9}
-.scenario-flow>.flow-boundary {width:76%;align-self:center}
+.scenario-flow>.flow-boundary {align-self:center}
 .flow-success {border-color:#dbe8df;background:#f6faf7}
 .flow-connectors {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
 .flow-connectors path {fill:none;stroke:#a7a7b3;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 .flow-connectors marker path {stroke-width:1.3}
-.branch-chain {position:relative;display:flex;flex-direction:column;gap:32px}
-.flow-branches {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.branch-chain {position:relative;display:flex;flex-direction:column}
+.flow-branches {display:grid}
 .flow-branch {min-width:0}
 .flow-branch-at {display:block;font-size:12px;line-height:1.6;color:#71717a;margin-bottom:12px}
 .flow-branch-at:hover {text-decoration:underline}
-.flow-condition {background:#faf9f5;border-color:#e8e3d6}
+.flow-condition {border-color:#e8e3d6}
 .flow-failure .flow-boundary {background:#fcf8f8;border-color:#ecdede}
 .inline-reference {font-size:.85em;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;text-decoration:underline;text-decoration-color:#c5c5ce;text-underline-offset:3px;white-space:nowrap;color:#515165}
 .inline-reference:hover {color:#222;text-decoration-color:#555}
@@ -179,16 +179,16 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .field-section .connection-list {list-style:none;padding:0}
 .connection-list li {position:relative}
 .connection-list li+li {margin-top:12px}
-.connection-link {display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.6;padding:6px 0}
+.connection-link {align-items:center;font-size:15px;line-height:1.6}
 .reference-source {position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .section-alias {display:block;position:relative;scroll-margin-top:28px}
 .unresolved-reference {font-size:13px;color:#8f5353}
-.document-preview {position:fixed;z-index:25;width:min(380px,calc(100vw - 24px));padding:20px;border:1px solid #e3e3e7;border-radius:9px;background:#fff;box-shadow:0 8px 32px #00000012}
+.document-preview {position:fixed;z-index:25;padding:20px;border:1px solid #e3e3e7;border-radius:9px;background:#fff;box-shadow:0 8px 32px #00000012}
 .preview-heading {display:block;line-height:1.5;font-size:16px}
 .preview-heading .document-id {display:block;font-size:11px;margin:0 0 8px}
 .preview-heading strong {font-weight:550}
 .preview-heading:hover strong {color:#222}
-.preview-meta {display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.preview-meta {margin:14px 0}
 .document-preview p {font-size:14px;line-height:1.75;color:#55555e;margin:0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .diff-before del {background:#fbe2e2;color:#8f3030;text-decoration:none}
 .diff-after ins {background:#def1e4;color:#245e37;text-decoration:none}
@@ -197,7 +197,6 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
   .flow-branches {grid-template-columns:1fr;gap:28px}
   .connection-link {align-items:flex-start;flex-direction:column;gap:6px}
 }
-
 
 /* Inline document views. */
 .view-button[aria-pressed=true],.view-button[aria-pressed=mixed] {background:#f0f0f2;color:#33333b}
@@ -237,13 +236,12 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 
 /* Unified inline Git diff, with character-level highlights. */
 .diff-unified .diff-line-pair {display:block;margin:4px 0;white-space:break-spaces}
-.diff-unified .diff-line {position:relative;display:block;padding:4px 12px 4px 26px;white-space:break-spaces;text-align:left;overflow-wrap:anywhere;line-height:inherit}
+.diff-unified .diff-line {position:relative;display:block;white-space:break-spaces;text-align:left;overflow-wrap:anywhere;line-height:inherit}
 .diff-unified .diff-before {background:#fff1f1;color:#553b3b}
 .diff-unified .diff-after {background:#edf9f0;color:#354b3c}
 .diff-unified del {background:#f4bebe;color:#6d2424;text-decoration:none;white-space:break-spaces}
 .diff-unified ins {background:#b6e4c3;color:#235d35;text-decoration:none;white-space:break-spaces}
 .diff-unified .flow-edge-label:has(.diff-line-pair) {max-width:92%;padding:0;text-align:left}
-.diff-unified .flow-condition .diff-line {padding:4px 7px 4px 17px}
 
 .preview-meta {display:flex;flex-wrap:nowrap;gap:12px;align-items:center}
 .preview-meta .metadata-item {min-width:0;gap:6px;white-space:nowrap;font-size:12px}
@@ -317,8 +315,8 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .line-commit[role=button] {cursor:pointer}
 .line-commit:hover,.line-commit:focus-visible {opacity:.9!important}
 .flow-connectors>path {stroke-linejoin:miter;stroke-linecap:butt}
-.sidebar-title {display:flex;align-items:center;gap:9px}
-.docs-mark {display:block;width:23px;height:23px;flex:none}
+.sidebar-title {display:flex}
+.docs-mark {display:block;flex:none}
 
 :is(.connection-link,.reference-link,.document-link,.flow-node,.preview-heading):focus-visible {text-decoration:none}
 .document-link:focus-visible {background:#f0f0f2}
@@ -336,9 +334,8 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .bookmark-button[aria-pressed=true] {color:#454551}
 .bookmark-button[aria-pressed=true] svg {fill:#454551}
 .nav-document {position:relative;min-width:0}
-.nav-document .document-link {padding-right:34px}
 .nav-document:hover .document-link {background:#f0f0f2;outline:1px solid #e0e0e6;outline-offset:-1px}
-.nav-bookmark {position:absolute;right:3px;top:50%;transform:translateY(-50%);width:26px;height:28px;opacity:0}
+.nav-bookmark {position:absolute;top:50%;transform:translateY(-50%);opacity:0}
 .nav-document:hover .nav-bookmark,.nav-document:focus-within .nav-bookmark,.nav-bookmark[aria-pressed=true] {opacity:1}
 .card-bookmark {position:absolute;right:10px;top:50%;transform:translateY(-50%);opacity:0}
 .card-document:hover .card-bookmark,.card-document:focus-within .card-bookmark,.card-bookmark[aria-pressed=true] {opacity:1}

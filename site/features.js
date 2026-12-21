@@ -1,5 +1,5 @@
 function createDocumentFeatures(api) {
-  const {element, urlFor, header, body, toc} = api;
+  const {urlFor, header, body, toc} = api;
   const preview = element('div', 'document-preview');
   preview.id = 'document-preview';
   preview.setAttribute('role', 'region');
@@ -147,17 +147,9 @@ function createDocumentFeatures(api) {
     return link;
   }
   function connectFlow(container, edges) {
-    const ns = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('class', 'flow-connectors');
-    svg.setAttribute('aria-hidden', 'true');
+    const svg = svgElement('svg', {class: 'flow-connectors', 'aria-hidden': 'true'});
     const id = `flow-tip-${++diagramSerial}`;
-    const defs = document.createElementNS(ns, 'defs');
-    const marker = document.createElementNS(ns, 'marker');
-    for (const [key, value] of Object.entries({id, viewBox: '0 0 8 8', refX: '7', refY: '4', markerWidth: '7', markerHeight: '7', orient: 'auto'})) marker.setAttribute(key, value);
-    const tip = document.createElementNS(ns, 'path');
-    tip.setAttribute('d', 'M1 1 7 4 1 7');
-    marker.append(tip); defs.append(marker); svg.append(defs);
+    svg.append(svgElement('defs', {}, svgElement('marker', {id, viewBox: '0 0 8 8', refX: '7', refY: '4', markerWidth: '7', markerHeight: '7', orient: 'auto'}, svgElement('path', {d: 'M1 1 7 4 1 7'}))));
     container.prepend(svg);
     function draw() {
       if (!container.isConnected) return;
@@ -181,7 +173,7 @@ function createDocumentFeatures(api) {
         if (Math.abs(x1 - x2) < tolerance) x2 = x1;
         if (Math.abs(y1 - y2) < tolerance) y2 = y1;
         const middle = (y1 + y2) / 2;
-        const path = document.createElementNS(ns, 'path');
+        const path = svgElement('path');
         path.setAttribute('d', lateral && y1 === y2 ? `M${x1} ${y1}H${x2}` : !lateral && !side && x1 === x2 ? `M${x1} ${y1}V${y2}` : lateral ? `M${x1} ${y1}H${(x1+x2)/2}V${y2}H${x2}` : side ? `M${x1} ${y1}H${x2}` : `M${x1} ${y1}V${middle}H${x2}V${y2}`);
         path.setAttribute('marker-end', `url(#${id})`);
         svg.append(path);
@@ -205,15 +197,7 @@ function createDocumentFeatures(api) {
     }
     node.append(content);
     if (extra.includes('flow-condition')) {
-      const ns = 'http://www.w3.org/2000/svg';
-      const shape = document.createElementNS(ns, 'svg');
-      shape.setAttribute('class', 'decision-outline');
-      shape.setAttribute('viewBox', '0 0 100 100');
-      shape.setAttribute('preserveAspectRatio', 'none');
-      shape.setAttribute('aria-hidden', 'true');
-      const outline = document.createElementNS(ns, 'polygon');
-      outline.setAttribute('points', '50,0.5 99.5,50 50,99.5 0.5,50');
-      shape.append(outline); node.prepend(shape);
+      node.prepend(svgElement('svg', {class: 'decision-outline', viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true'}, svgElement('polygon', {points: '50,0.5 99.5,50 50,99.5 0.5,50'})));
       const observer = new ResizeObserver(() => {
         const group = node.closest('.flow-branches');
         const contents = group ? [...group.querySelectorAll('.flow-condition>.node-content')] : [content];
@@ -284,15 +268,14 @@ function createDocumentFeatures(api) {
       chain.append(behavior, transition(doc, `${path}.outcome`, ''), outcome);
       edges.push([condition, behavior, false], [behavior, outcome, false]);
     } else {
-      const key = field === 'exceptions' ? 'requirement' : 'response';
-      const response = flowNode(doc, `${path}.${key}`, field === 'exceptions' ? 'Требование' : 'Отказ', branch[key], field === 'failures' ? 'flow-boundary' : '');
+      const response = flowNode(doc, `${path}.response`, 'Отказ', branch.response, 'flow-boundary');
       chain.append(response); edges.push([condition, response, false]);
     }
     group.append(chain); connectFlow(chain, edges);
     return {group, condition};
   }
   function canvas(content, full = false) {
-    return createDiagramCanvas(element, content, {full, observe: observer => diagramObservers.push(observer)});
+    return createDiagramCanvas(content, {full, observe: observer => diagramObservers.push(observer)});
   }
   function renderSectionDiagram(container, doc, field) {
     const world = element('div', 'diagram-content section-diagram');
@@ -611,16 +594,10 @@ function createDocumentFeatures(api) {
     renderFullScenario(doc);
     requestAnimationFrame(api.layout);
   }
-  function iconButton(title, kind) {
-    const button = element('button', 'icon-button view-button');
-    button.type = 'button'; button.title = title; button.setAttribute('aria-label', title);
+  function viewButton(title, kind) {
+    const path = kind === 'diagram' ? 'M7 2.5h6v4H7zM2 13.5h6v4H2zM12 13.5h6v4h-6zM10 6.5V10M5 13.5V10h10v3.5' : 'M6 5.5v9M14 5.5v3a3 3 0 0 1-3 3H6M8 3.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM8 16.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM16 3.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z';
+    const button = createIconButton(title, path, 'view-button');
     button.setAttribute('aria-pressed', 'false');
-    const ns = 'http://www.w3.org/2000/svg';
-    const icon = document.createElementNS(ns, 'svg');
-    icon.setAttribute('viewBox', '0 0 20 20'); icon.setAttribute('aria-hidden', 'true');
-    const path = document.createElementNS(ns, 'path');
-    path.setAttribute('d', kind === 'diagram' ? 'M7 2.5h6v4H7zM2 13.5h6v4H2zM12 13.5h6v4h-6zM10 6.5V10M5 13.5V10h10v3.5' : 'M6 5.5v9M14 5.5v3a3 3 0 0 1-3 3H6M8 3.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM8 16.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM16 3.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z');
-    icon.append(path); button.append(icon);
     return button;
   }
   async function loadHistory(doc) {
@@ -683,7 +660,7 @@ function createDocumentFeatures(api) {
     for (const field of fields) {
       const heading = body.querySelector(`#field-${field}>.field-heading`);
       if (!heading) continue;
-      const button = iconButton(`Схема: ${api.schemas()[doc.kind].properties[field].title}`, 'diagram');
+      const button = viewButton(`Схема: ${api.schemas()[doc.kind].properties[field].title}`, 'diagram');
       button.classList.add('section-view-button'); button.dataset.field = field;
       button.addEventListener('click', () => {
         if (sectionViews.has(field)) sectionViews.delete(field); else sectionViews.add(field);
@@ -693,11 +670,11 @@ function createDocumentFeatures(api) {
     }
     const controls = element('div', 'document-views');
     if (doc.kind === 'uc' && doc.data.steps?.length) {
-      const full = iconButton('Сценарий целиком', 'diagram'); full.dataset.mode = 'full';
+      const full = viewButton('Сценарий целиком', 'diagram'); full.dataset.mode = 'full';
       full.addEventListener('click', () => { fullMode = !fullMode; window.scrollTo({top: 0, behavior: 'instant'}); applyPresentation(api.current()); });
       controls.append(full);
     }
-    const history = iconButton('Изменения', 'history'); history.dataset.mode = 'history';
+    const history = viewButton('Изменения', 'history'); history.dataset.mode = 'history';
     historyAnchorEvents(history);
     history.addEventListener('click', () => {
       hideHistory();
