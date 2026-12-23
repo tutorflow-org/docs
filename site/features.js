@@ -456,16 +456,14 @@ function createDocumentFeatures(api) {
   }
   function lineCommit(line, metadata, sourceNode) {
     const pending = !metadata || /^0+$/.test(metadata.hash || '');
-    const date = pending ? '' : new Date(metadata.date).toLocaleString('ru-RU', {timeZone: 'Asia/Krasnoyarsk', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'});
-    const note = element('span', 'line-commit', pending ? 'Не закоммичено' : `${metadata.author} · ${date}`);
-    note.title = pending ? 'Изменения рабочей копии' : `${metadata.subject} · ${metadata.hash.slice(0,7)}`;
+    const note = element('span', 'line-commit', pending ? 'Не закоммичено' : commitCaption(metadata));
+    note.title = pending ? 'Изменения рабочей копии' : commitTooltip(metadata);
     if (!sourceNode.closest('a')) {
       note.setAttribute('role', 'button'); note.tabIndex = 0;
       const open = event => { event.preventDefault(); event.stopPropagation(); showHistory(note, api.current()); };
       note.addEventListener('click', open);
       note.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') open(event); });
     }
-    historyAnchorEvents(note);
     line.append(note);
   }
   function highlightUnified(container, beforeValue, afterValue, field, hasBefore, hasAfter, paths = {}) {
@@ -632,10 +630,8 @@ function createDocumentFeatures(api) {
         for (const revision of revisions) {
           const button = element('button', 'commit-choice'); button.type = 'button';
           button.setAttribute('aria-pressed', String(historyOn && revision.hash === selectedRevision?.hash));
-          const metadata = element('span', 'commit-metadata');
-          metadata.append(element('span', 'commit-date', new Date(revision.date).toLocaleString('ru-RU', {timeZone: 'Asia/Krasnoyarsk'})), element('span', 'commit-author', revision.author || 'Автор не указан'));
-          const subject = element('span', 'commit-subject', revision.subject); subject.title = revision.subject;
-          button.append(metadata, subject, element('span', 'commit-hash', revision.hash.slice(0, 7)));
+          button.append(element('span', 'commit-metadata', commitCaption(revision)));
+          button.title = commitTooltip(revision);
           button.addEventListener('click', () => {
             selectedRevision = revision; historyOn = true;
             choices.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));

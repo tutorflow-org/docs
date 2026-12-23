@@ -13,7 +13,7 @@ function createDocsHome(api) {
   function save() { try { localStorage.setItem('docs-personal', JSON.stringify(personal)); } catch { /* Storage is optional. */ } }
   restore();
   function bookmarkButton(doc, className = '') {
-    const button = createIconButton(`Закладка: ${doc.data.id}`, 'M4 2.5h12v15l-6-3.5L4 17.5z', `bookmark-button ${className}`);
+    const button = createIconButton(`Закладка: ${doc.data.id}`, 'M5 3h10v14l-5-3-5 3z', `bookmark-button ${className}`);
     button.dataset.bookmarkId = doc.data.id;
     button.setAttribute('aria-pressed', String(personal.bookmarks.includes(doc.data.id)));
     button.title = personal.bookmarks.includes(doc.data.id) ? 'Убрать из закладок' : 'Добавить в закладки';
@@ -74,22 +74,15 @@ function createDocsHome(api) {
       const doc = docs.find(entry => entry.key === file.path);
       if (doc) return docCard(doc);
       const row = element('li', 'activity-file');
-      row.append(element('span', 'activity-path', file.path), element('span', 'activity-file-status', {A:'Добавлен',M:'Изменён',D:'Удалён',R:'Переименован',C:'Скопирован'}[file.status] || 'Изменён'));
-      if (file.previous_path) row.title = `${file.previous_path} → ${file.path}`;
+      row.append(element('span', 'activity-path', docsPath(file.path)), element('span', 'activity-file-status', {A:'Добавлен',M:'Изменён',D:'Удалён',R:'Переименован',C:'Скопирован'}[file.status] || 'Изменён'));
+      if (file.previous_path) row.title = `${docsPath(file.previous_path)} → ${docsPath(file.path)}`;
       return row;
     });
     if (activity.commit) {
       const metadata = activity.commit;
-      const fullDate = new Date(metadata.date).toLocaleString('ru-RU', {timeZone:'Asia/Krasnoyarsk'});
-      const compactDate = new Date(metadata.date).toLocaleString('ru-RU', {timeZone:'Asia/Krasnoyarsk', day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-      const summary = element('div', 'activity-summary');
-      summary.title = `${metadata.hash} · ${fullDate} · ${metadata.author} · ${metadata.subject}`;
-      const hash = element('span', 'activity-commit', metadata.hash.slice(0,7));
-      hash.title = metadata.hash;
-      const date = element('time', 'activity-date', compactDate); date.dateTime = metadata.date; date.title = fullDate;
-      const author = element('span', 'activity-author', metadata.author); author.title = metadata.author;
-      const subject = element('span', 'activity-subject', metadata.subject); subject.title = metadata.subject;
-      summary.append(hash, date, author, subject);
+      const summary = element('span', 'activity-summary', commitCaption(metadata));
+      summary.title = commitTooltip(metadata);
+      summary.tabIndex = 0;
       block.querySelector('.home-heading').insertBefore(summary, block.querySelector('.show-all'));
     }
   }

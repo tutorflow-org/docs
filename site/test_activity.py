@@ -34,7 +34,7 @@ class ActivityTests(unittest.TestCase):
 
     def test_code_and_example_commits_do_not_replace_specification_commit(self):
         (self.root / 'docs/rule.yml').write_text('id: BR-001\n')
-        self.commit('Specification change')
+        self.commit('Specification change\n\nDetailed description')
         (self.root / 'examples').mkdir()
         (self.root / 'examples/rule.yaml').write_text('id: BR-EXAMPLE-001\n')
         (self.root / 'docs/README.md').write_text('Not a specification\n')
@@ -42,6 +42,7 @@ class ActivityTests(unittest.TestCase):
         self.commit('Code and examples only')
         activity = latest_changes()
         self.assertEqual(activity['commit']['subject'], 'Specification change')
+        self.assertEqual(activity['commit']['description'], 'Detailed description')
         self.assertEqual([entry['path'] for entry in activity['files']], ['docs/rule.yml'])
 
     def test_rename_and_deletion_are_preserved(self):

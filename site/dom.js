@@ -19,3 +19,17 @@ function createIconButton(label, path, className = '') {
   button.append(svgElement('svg', {viewBox: '0 0 20 20', 'aria-hidden': 'true'}, svgElement('path', {d: path})));
   return button;
 }
+
+function docsPath(path) {
+  return path === 'docs' ? '' : path.replace(/^docs\//, '');
+}
+
+function commitCaption(metadata) {
+  const date = new Date(metadata.date).toLocaleDateString('ru-RU', {timeZone: 'Asia/Krasnoyarsk'});
+  return `${date} · ${metadata.author || 'Автор не указан'}`;
+}
+
+function commitTooltip(metadata) {
+  const date = new Date(metadata.date).toLocaleString('ru-RU', {timeZone: 'Asia/Krasnoyarsk'});
+  return [metadata.hash, date, metadata.author || 'Автор не указан', metadata.subject, metadata.description].filter(Boolean).join('\n');
+}

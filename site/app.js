@@ -41,7 +41,9 @@
   }});
 
   function urlFor(params) {
-    return '#' + new URLSearchParams(params).toString();
+    const route = new URLSearchParams(params);
+    if (route.has('doc')) route.set('doc', docsPath(route.get('doc')));
+    return '#' + route.toString();
   }
 
   function navigationDepth() {
@@ -102,10 +104,10 @@
       return;
     }
     const root = {folders: new Map(), docs: []};
-    if (!documents.length) { navigation.append(element('p', 'nav-empty', 'В docs/ пока нет спецификаций.')); return; }
+    if (!documents.length) { navigation.append(element('p', 'nav-empty', 'Пока нет спецификаций.')); return; }
     for (const doc of documents) {
       let node = root;
-      for (const folder of doc.key.split('/').slice(0, -1)) {
+      for (const folder of docsPath(doc.key).split('/').slice(0, -1)) {
         if (!node.folders.has(folder)) node.folders.set(folder, {folders: new Map(), docs: []});
         node = node.folders.get(folder);
       }
@@ -207,11 +209,11 @@
   }
 
   function pathParts(path, isFile = false) {
-    const parts = [{label: 'Docs', params: {folder: ''}}];
-    const segments = path.split('/').filter(Boolean);
+    const parts = [{label: 'Главная', params: {folder: ''}}];
+    const segments = (isFile ? docsPath(path) : path).split('/').filter(Boolean);
     segments.forEach((label, index) => {
       const value = segments.slice(0, index + 1).join('/');
-      parts.push({label, params: isFile && index === segments.length - 1 ? {doc: value} : {folder: value}});
+      parts.push({label, params: isFile && index === segments.length - 1 ? {doc: path} : {folder: value}});
     });
     parts.at(-1).current = true;
     return parts;
@@ -293,12 +295,12 @@
     currentDocument = null;
     clearContent();
     document.querySelector('.contents').hidden = true;
-    const title = folder.split('/').at(-1) || 'Docs';
+    const title = folder.split('/').at(-1) || 'Главная';
     document.title = 'Docs';
-    header.append(breadcrumb(pathParts(folder)));
+    if (folder) header.append(breadcrumb(pathParts(folder)));
     header.append(element('h1', '', title));
     if (!folder) { home.renderHome(body); renderNavigation(); return; }
-    const items = documents.filter(doc => !folder || doc.key.startsWith(folder + '/')).sort(compareDocuments);
+    const items = documents.filter(doc => !folder || docsPath(doc.key).startsWith(folder + '/')).sort(compareDocuments);
     const list = element('ul', 'collection-list');
     for (const doc of items) list.append(home.docCard(doc));
     body.append(items.length ? list : element('p', 'empty-state', 'Документов пока нет'));
@@ -332,13 +334,24 @@
     activeTerms = searchTerms(query);
     if (!params.size) { renderCollection(''); return; }
     if (params.has('folder') || params.has('collection') || params.has('kind')) {
-      renderCollection(params.get('folder') ?? (params.get('collection') === 'examples' ? 'examples' : typeNames[params.get('kind')] || ''));
+      let folder = params.get('folder') ?? (params.get('collection') === 'examples' ? 'examples' : typeNames[params.get('kind')] || '');
+      if (folder && !documents.some(doc => docsPath(doc.key).startsWith(folder + '/'))) {
+        const relative = docsPath(folder);
+        if (relative !== folder) {
+          folder = relative;
+          history.replaceState(history.state, '', urlFor({folder}));
+        }
+      }
+      renderCollection(folder);
       if (!forceRender) window.scrollTo({top: history.state?.docsScrollY ?? 0, behavior: 'instant'});
       return;
     }
     const requested = params.get('doc');
-    const doc = documents.find(entry => entry.key === requested) || documents[0];
-    if (doc && requested && requested !== doc.key) history.replaceState(history.state, '', urlFor({doc: doc.key}));
+    const doc = documents.find(entry => docsPath(entry.key) === requested) || documents.find(entry => entry.key === requested) || documents[0];
+    if (doc && requested && requested !== docsPath(doc.key)) {
+      params.set('doc', docsPath(doc.key));
+      history.replaceState(history.state, '', '#' + params.toString());
+    }
     if (!doc) {
       renderCollection('');
       return;

@@ -1,6 +1,7 @@
 """Читает версии одного YAML из Git, не изменяя репозиторий."""
 
 import subprocess
+from functools import lru_cache
 from pathlib import Path
 
 import yaml
@@ -14,6 +15,14 @@ def git(*args):
                               text=True, timeout=8, check=False)
     except subprocess.TimeoutExpired as error:
         raise ValueError('Git не ответил вовремя. Повторите открытие истории.') from error
+
+
+@lru_cache(maxsize=256)
+def commit_description(commit):
+    if not commit or not commit.strip('0'):
+        return ''
+    result = git('show', '-s', '--format=%b', commit)
+    return result.stdout.strip() if result.returncode == 0 else ''
 
 
 def document_history(relative):
@@ -47,7 +56,7 @@ def document_history(relative):
             continue
         if not isinstance(data, dict):
             continue
-        revisions.append({'hash': commit, 'date': date, 'author': author, 'subject': subject, 'data': data, 'attribution': document_attribution(changed_path, snapshot.stdout, commit)})
+        revisions.append({'hash': commit, 'date': date, 'author': author, 'subject': subject, 'description': commit_description(commit), 'data': data, 'attribution': document_attribution(changed_path, snapshot.stdout, commit)})
     return revisions
 
 
@@ -95,6 +104,8 @@ def document_attribution(relative, text=None, revision=None):
         elif isinstance(node, yaml.ScalarNode):
             end = node.end_mark.line + (1 if node.end_mark.column else 0)
             candidates = [lines[number] for number in range(node.start_mark.line + 1, max(node.start_mark.line + 2, end + 1)) if number in lines]
-            if candidates: attribution[key] = max(candidates, key=lambda value: value.get('time', 0))
+            if candidates:
+                metadata = max(candidates, key=lambda value: value.get('time', 0))
+                attribution[key] = {**metadata, 'description': commit_description(metadata['hash'])}
     if root: walk(root)
     return attribution

@@ -15,9 +15,9 @@ a:focus-visible {text-decoration:underline;text-underline-offset:3px}
 .sidebar-heading {display:flex;justify-content:space-between;gap:8px;margin:0 3px 23px}
 .sidebar-title {flex:1;font-size:16px;font-weight:600;letter-spacing:-.3px;white-space:nowrap}
 .sidebar-toolbar {display:flex;gap:3px}
-.icon-button {width:var(--control-height);height:var(--control-height);display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;border-radius:5px;background:transparent;color:#777;font-size:20px;line-height:1}
+.icon-button {width:var(--control-height);height:var(--control-height);display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;border-radius:5px;background:transparent;color:#777;padding:0;line-height:1}
 .icon-button:hover {background:#f2f2f2;color:#222}
-.icon-button svg,.search-input-row svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.icon-button svg,.search-input-row svg {width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .sort-control {position:relative;display:flex}
 .sort-menu {position:absolute;top:calc(100% + 6px);right:0;z-index:10;min-width:172px;padding:5px;background:#fff;border:1px solid #e3e3e3;border-radius:8px;box-shadow:0 6px 24px #0000000d}
 .sort-menu button {border:0;background:transparent;display:flex;align-items:center;gap:12px;width:100%;height:var(--control-height);padding:0 10px;text-align:left;font-size:13px;border-radius:4px;color:#444}
@@ -43,8 +43,7 @@ summary:hover {background:#fafafa}
 .link-title {display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sidebar-footer {padding:12px 3px 0;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:5px;border-top:1px solid var(--border)}
 #update-status {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:#777780;line-height:1.5}
-#refresh-button {font-size:23px}
-#refresh-button.busy span {animation:spin 1s linear infinite}
+#refresh-button.busy svg {animation:spin 1s linear infinite}
 @keyframes spin {to{transform:rotate(360deg)}}
 #sidebar-resizer {position:absolute;top:0;right:-4px;bottom:0;width:8px;cursor:col-resize;touch-action:none;z-index:4}
 #sidebar-resizer:hover,#sidebar-resizer:focus-visible {background:#ddd8}
@@ -81,7 +80,6 @@ h2 {font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-.3px;margin:0
 .record-field dd {margin:0;min-width:0}
 .page-control {position:fixed;z-index:7;width:36px;height:36px;border-radius:50%;background:transparent;color:#777}
 .page-control:hover,.page-control:focus-visible {background:#f0f0f0;color:#222}
-.page-control svg {width:18px;height:18px}
 .back-button {top:28px}
 .back-button:disabled {display:none}
 #scroll-top {bottom:24px}
@@ -154,7 +152,6 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .document-views {display:flex;align-items:center;gap:4px;flex:none;padding-top:4px;margin-left:auto}
 .view-button {color:#85858e}
 .view-button:hover,.view-button[aria-expanded=true] {background:#f0f0f2;color:#33333b}
-.view-button svg {width:18px;height:18px}
 .scenario-flow {position:relative;display:flex;flex-direction:column;margin-top:24px}
 .flow-node {position:relative;z-index:1;display:flex;flex-direction:column;gap:7px;min-width:0;padding:16px;background:#fff;border:1px solid #dedee3;text-decoration:none}
 .flow-node:hover {border-color:#a1a1aa;background:#fafafa}
@@ -264,8 +261,6 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .diagram-content {position:relative;background:#fff;padding:24px;min-width:0}
 .diagram-content.section-diagram {padding:28px}
 .canvas-toolbar {position:absolute;z-index:5;right:10px;bottom:10px;display:flex;align-items:center;gap:2px;padding:4px;border:1px solid #e4e4e9;border-radius:6px;background:#ffffffed;box-shadow:0 2px 8px #00000006}
-.canvas-toolbar .icon-button {width:28px;height:28px}
-.canvas-toolbar svg {width:16px;height:16px}
 .canvas-percent {height:28px;min-width:43px;padding:0 5px;border:0;border-radius:4px;background:transparent;color:#777783;font:11px/1 ui-monospace,SFMono-Regular,Consolas,monospace}
 .canvas-percent:hover {background:#f0f0f2;color:#333}
 .full-scenario-mode .reading-layout {margin-right:0}
@@ -284,7 +279,6 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .full-flow-graph .flow-connectors {z-index:0}
 @media(max-width:600px) {
   .canvas-toolbar {left:6px;right:auto;bottom:6px;gap:0}
-  .canvas-toolbar .icon-button {width:26px;height:28px}
   .canvas-percent {min-width:38px}
   .full-canvas .diagram-viewport {height:65dvh;min-height:420px}
 }
@@ -304,11 +298,8 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .commit-choices {display:flex;flex-direction:column;gap:3px}
 .commit-choice {display:block;width:100%;padding:11px 12px;border:0;border-radius:5px;text-align:left;background:transparent;color:#55555e;line-height:1.6}
 .commit-choice:hover,.commit-choice[aria-pressed=true] {background:#f4f4f5}
-.commit-metadata {display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:#55555e}
-.commit-author {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.commit-date {flex:none}
+.commit-metadata {display:block;font-size:12px;color:#55555e;white-space:normal;overflow-wrap:anywhere}
 .commit-subject {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;margin-top:5px;color:#777783}
-.commit-hash {display:block;font:10px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#9999a1;margin-top:3px}
 
 .line-commit {display:inline;margin-left:10px;font:11px/1.6 'Golos Text',sans-serif;color:#777783;opacity:0;white-space:nowrap;transition:opacity .12s ease;user-select:none}
 .diff-line:hover>.line-commit,.diff-line-pair:focus-within .line-commit,.flow-node:focus-visible .line-commit {opacity:.55}
@@ -330,7 +321,6 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .collection-list a {border:1px solid transparent;background:transparent}
 .collection-list a:hover,.collection-list a:focus-visible {border-color:#dedee4;background:#fafafa}
 .card-document>a {padding-right:48px}
-.bookmark-button svg {width:17px;height:17px}
 .bookmark-button[aria-pressed=true] {color:#454551}
 .bookmark-button[aria-pressed=true] svg {fill:#454551}
 .nav-document {position:relative;min-width:0}
@@ -345,7 +335,7 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 #bookmarks-button[aria-pressed=true] svg {fill:#454551}
 .nav-empty {font-size:13px;color:#92929b;margin:10px 8px}
 .home-section {margin:0 0 34px}
-.home-heading {display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.home-heading {display:flex;align-items:baseline;gap:12px;margin:0 0 10px;flex-wrap:wrap}
 .home-heading h2 {font-size:18px;font-weight:550;letter-spacing:-.25px}
 .home-heading .show-all {margin-left:auto}
 .show-all {border:0;padding:0;background:transparent;color:#777783;font-size:12px;line-height:1.6;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
@@ -355,7 +345,6 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 .activity-file:hover {outline-color:#dedee4;background:#fafafa}
 .activity-path {font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#55555e;overflow-wrap:anywhere;min-width:0}
 .activity-file-status {font-size:12px;color:#92929b;flex:none}
-.activity-commit {font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#92929b}
 .sidebar-heading {height:32px;min-height:32px;align-items:center}
 .sidebar-title {height:32px;line-height:1;align-items:center;gap:8px;min-width:0}
 .sidebar-title>span {display:flex;align-items:center;height:32px;line-height:1}
@@ -370,23 +359,9 @@ mark {background:#fff0ac;color:inherit;border-radius:2px;padding:0}
 }
 
 .home-heading h2 {line-height:26px;flex:none}
-.activity-summary {display:flex;align-items:center;gap:8px;min-width:0;flex:1;height:26px;font-size:12px;line-height:26px;color:#92929b}
-.activity-summary>.activity-commit {display:inline-flex;align-items:center;height:26px;line-height:26px;flex:none}
-.activity-date {flex:none;white-space:nowrap}
-.activity-author {max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
-.activity-subject {flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bookmark-button svg,#bookmarks-button svg {width:22px;height:22px;stroke-width:1.5}
+.activity-summary {min-width:0;max-width:100%;font-size:12px;line-height:1.4;color:#777783;overflow-wrap:anywhere;opacity:0;transition:opacity .12s ease;cursor:default}
+.home-heading:hover .activity-summary,.home-heading:focus-within .activity-summary {opacity:1}
+@media (hover:none) {.activity-summary {opacity:1}}
 .nav-bookmark {width:30px;height:30px;right:3px;border-radius:5px}
 .nav-bookmark:hover,.nav-bookmark:focus-visible {background:#e5e5eb;color:#33333b}
 .nav-document .document-link {padding-right:38px}
-@media(max-width:850px) {
-  [data-home-section=changed] .home-heading {flex-wrap:wrap}
-  [data-home-section=changed] .activity-summary {order:3;flex-basis:100%}
-}
-.home-section {container-type:inline-size}
-@container(max-width:600px) {
-  [data-home-section=changed] .home-heading {flex-wrap:wrap}
-  [data-home-section=changed] .activity-summary {order:3;flex-basis:100%}
-}
-.bookmark-button,#bookmarks-button {padding:0}
-.bookmark-button svg,#bookmarks-button svg {flex:none}

@@ -2,7 +2,7 @@
 
 from pathlib import PurePosixPath
 
-from history import git
+from history import commit_description, git
 
 
 def is_specification(path):
@@ -39,4 +39,4 @@ def latest_changes():
         if previous is not None:
             entry['previous_path'] = previous
         files.append(entry)
-    return {'commit': {'hash': commit, 'date': date, 'author': author, 'subject': subject}, 'files': files}
+    return {'commit': {'hash': commit, 'date': date, 'author': author, 'subject': subject, 'description': commit_description(commit)}, 'files': files}
