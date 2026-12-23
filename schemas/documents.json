@@ -389,6 +389,131 @@
         "id"
       ],
       "additionalProperties": false
+    },
+    "product": {
+      "title": "Продукт",
+      "type": "object",
+      "properties": {
+        "id": {
+          "title": "Идентификатор",
+          "description": "Одно описание продукта на репозиторий; постоянный ID без номера.",
+          "const": "PRODUCT",
+          "type": "string"
+        },
+        "title": {
+          "title": "Название",
+          "description": "Название продукта.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "title": "Статус",
+          "description": "Статус согласования содержания документа.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "черновик",
+            "согласовано",
+            null
+          ]
+        },
+        "problem": {
+          "title": "Проблема",
+          "description": "Какую проблему решает продукт и чем неудобен существующий способ её решения.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "audience": {
+          "title": "Аудитория",
+          "description": "Группы пользователей и их потребности, без сценариев и полномочий.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "segment": {
+                "title": "Группа пользователей",
+                "description": "Для кого продукт: группа и контекст использования.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "need": {
+                "title": "Потребность",
+                "description": "Чего хочет достичь эта группа; не последовательность действий.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "segment",
+              "need"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "value": {
+          "title": "Ценность",
+          "description": "Какой полезный результат даёт продукт и чем он лучше текущего способа решения проблемы.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scope": {
+          "title": "Границы ответственности",
+          "description": "Крупные задачи и части процесса, за которые отвечает продукт. Конкретное поведение задают BR/UC.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "out_of_scope": {
+          "title": "За пределами продукта",
+          "description": "Явно исключённые задачи и части процесса, а не отложенные задачи разработки.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "constraints": {
+          "title": "Ограничения продукта",
+          "description": "Принятые внешние ограничения, влияющие на продуктовые решения. Не техническая архитектура и не копия бизнес-правил.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
     }
   },
   "oneOf": [
@@ -397,6 +522,9 @@
     },
     {
       "$ref": "#/$defs/uc"
+    },
+    {
+      "$ref": "#/$defs/product"
     }
   ]
 }

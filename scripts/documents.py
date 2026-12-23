@@ -8,7 +8,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
-REFERENCE = re.compile(r'(?<![\w-])(?:BR|UC)-(?:EXAMPLE-)?[0-9]+(?![\w-])')
+REFERENCE = re.compile(r'(?<![\w-])(?:(?:BR|UC)-(?:EXAMPLE-)?[0-9]+|PRODUCT)(?![\w-])')
 STEP = re.compile(r'steps\.(\d+)\.(action|response)')
 
 
@@ -103,7 +103,7 @@ def read_collection(root=ROOT, collection='docs'):
             errors.append(f'{relative}:{line}: {label}: {message}')
 
         identifier = data.get('id', '') if isinstance(data, dict) else ''
-        kind = 'br' if isinstance(identifier, str) and identifier.startswith('BR-') else 'uc'
+        kind = 'product' if identifier == 'PRODUCT' else 'br' if isinstance(identifier, str) and identifier.startswith('BR-') else 'uc'
         failures = list(Draft202012Validator(schema['$defs'][kind]).iter_errors(data))
         for error in sorted(failures, key=lambda item: str(item.path)):
             report(error.path, error.message)
@@ -119,8 +119,8 @@ def read_collection(root=ROOT, collection='docs'):
             for field, value in scalar_values(data):
                 if value is None or isinstance(value, str) and not value.strip():
                     report(field, 'согласованное поле не заполнено')
-            main = 'requirements' if kind == 'br' else 'steps'
-            if not data.get(main):
+            main = {'br': 'requirements', 'uc': 'steps'}.get(kind)
+            if main and not data.get(main):
                 report((main,), 'нужен хотя бы один пункт')
         if kind == 'uc':
             try:

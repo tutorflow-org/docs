@@ -83,7 +83,7 @@ function createDocumentFeatures(api) {
       meta.append(item);
     }
     preview.append(meta);
-    const excerpt = doc.kind === 'br' ? doc.data.requirements?.[0] : doc.data.goal;
+    const excerpt = doc.kind === 'br' ? doc.data.requirements?.[0] : doc.kind === 'product' ? doc.data.value : doc.data.goal;
     if (excerpt) preview.append(element('p', '', excerpt));
     preview.hidden = false;
     previewAnchor = link;
@@ -398,11 +398,11 @@ function createDocumentFeatures(api) {
     toc.append(link);
   }
   function referencedIds(text) {
-    return String(text).match(/(?<![\w-])(?:BR|UC)-(?:EXAMPLE-)?\d+(?![\w-])/g) || [];
+    return String(text).match(/(?<![\w-])(?:(?:BR|UC)-(?:EXAMPLE-)?\d+|PRODUCT)(?![\w-])/g) || [];
   }
   function appendReferences(container, value, terms) {
     const text = String(value);
-    const regex = /(?<![\w-])(?:BR|UC)-(?:EXAMPLE-)?\d+(?![\w-])/g;
+    const regex = /(?<![\w-])(?:(?:BR|UC)-(?:EXAMPLE-)?\d+|PRODUCT)(?![\w-])/g;
     let position = 0;
     for (const match of text.matchAll(regex)) {
       api.highlight(container, text.slice(position, match.index), terms);

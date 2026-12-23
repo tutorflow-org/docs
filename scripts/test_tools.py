@@ -61,6 +61,43 @@ class ToolsTests(unittest.TestCase):
         _, records = read_collection(self.root)
         self.assertEqual(len(records), 1)
 
+    def test_product_is_unique_and_does_not_affect_rule_numbering(self):
+        product = yaml.safe_load((SOURCE / 'docs/product.yaml').read_text())
+        self.write(product, 'docs/product.yaml')
+        _, records = read_collection(self.root)
+        self.assertEqual(records[0]['kind'], 'product')
+        self.assertEqual(create_document(self.root, 'br', 'Правило')[0], 'BR-001')
+        self.write(product, 'docs/nested/another-product.yaml')
+        with self.assertRaises(DocumentError) as error:
+            read_collection(self.root)
+        self.assertIn('повторяющийся ID', str(error.exception))
+
+    def test_product_approval_requires_all_fields_and_filled_values(self):
+        product = yaml.safe_load((SOURCE / 'docs/product.yaml').read_text())
+        product['status'] = 'согласовано'
+        self.write(product, 'docs/product.yaml')
+        with self.assertRaises(DocumentError):
+            read_collection(self.root)
+        product.update(title='Учебный продукт', problem='Разрозненные материалы.',
+                       audience=[{'segment': 'Преподаватели', 'need': 'Собирать материалы в одном месте.'}],
+                       value='Материалы доступны группе в одном месте.',
+                       scope=['Организация учебных материалов.'], out_of_scope=[], constraints=[])
+        self.write(product, 'docs/product.yaml')
+        self.assertEqual(len(read_collection(self.root)[1]), 1)
+        product.pop('constraints')
+        self.write(product, 'docs/product.yaml')
+        with self.assertRaises(DocumentError):
+            read_collection(self.root)
+
+    def test_product_reference_is_resolved(self):
+        self.rule['requirements'].append('Контекст продукта описан в PRODUCT.')
+        self.write(self.rule)
+        with self.assertRaises(DocumentError):
+            read_collection(self.root)
+        product = yaml.safe_load((SOURCE / 'docs/product.yaml').read_text())
+        self.write(product, 'docs/product.yaml')
+        self.assertEqual(len(read_collection(self.root)[1]), 2)
+
     def test_broken_text_and_explicit_links_report_source(self):
         for field in ('requirements', 'related_rules'):
             with self.subTest(field=field):
