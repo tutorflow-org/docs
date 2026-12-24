@@ -645,6 +645,9 @@
     }
     if (!event.target.closest('.sort-control')) closeSortMenu();
   });
+  document.getElementById('collapse-all-button').addEventListener('click', () => {
+    for (const folder of navigation.querySelectorAll('details[open]')) folder.open = false;
+  });
   sortButton.addEventListener('click', () => {
     const open = sortMenu.hidden;
     sortMenu.hidden = !open;
