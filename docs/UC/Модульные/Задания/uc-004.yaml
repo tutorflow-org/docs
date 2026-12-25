@@ -3,7 +3,7 @@ title: Собрать тест из карточек
 status: черновик
 area: Задания
 actor: Репетитор
-participants: null
+participants: []
 goal: Подготовить тест для дальнейшего использования.
 trigger: Репетитор решает составить тест.
 inputs:
