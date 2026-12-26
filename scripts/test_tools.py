@@ -73,20 +73,23 @@ class ToolsTests(unittest.TestCase):
         self.assertIn('повторяющийся ID', str(error.exception))
 
     def test_product_approval_requires_all_fields_and_filled_values(self):
-        product = yaml.safe_load((SOURCE / 'docs/product.yaml').read_text())
-        product['status'] = 'согласовано'
-        self.write(product, 'docs/product.yaml')
-        with self.assertRaises(DocumentError):
-            read_collection(self.root)
-        product.update(title='Учебный продукт', problem='Разрозненные материалы.',
-                       audience=[{'segment': 'Преподаватели', 'need': 'Собирать материалы в одном месте.'}],
-                       value='Материалы доступны группе в одном месте.',
-                       scope=['Организация учебных материалов.'], out_of_scope=[], constraints=[])
+        product = {
+            'id': 'PRODUCT', 'status': 'согласовано', 'title': 'Учебный продукт',
+            'problem': 'Разрозненные материалы.',
+            'audience': [{'segment': 'Преподаватели', 'need': 'Собирать материалы в одном месте.'}],
+            'value': 'Материалы доступны группе в одном месте.',
+            'scope': ['Организация учебных материалов.'], 'out_of_scope': [], 'constraints': [],
+        }
         self.write(product, 'docs/product.yaml')
         self.assertEqual(len(read_collection(self.root)[1]), 1)
+        for title in (None, '   '):
+            with self.subTest(title=title):
+                self.write({**product, 'title': title}, 'docs/product.yaml')
+                with self.assertRaisesRegex(DocumentError, 'title: согласованное поле не заполнено'):
+                    read_collection(self.root)
         product.pop('constraints')
         self.write(product, 'docs/product.yaml')
-        with self.assertRaises(DocumentError):
+        with self.assertRaisesRegex(DocumentError, 'constraints: в согласованном документе отсутствует поле'):
             read_collection(self.root)
 
     def test_product_reference_is_resolved(self):
